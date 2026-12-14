@@ -1,6 +1,13 @@
 'use strict';
 
 (() => {
+  const picker = document.querySelector('.language-picker');
+  const trigger = picker?.querySelector('summary');
+  trigger?.addEventListener('click', event => {
+    event.preventDefault();
+    picker.open = !picker.open;
+  });
+
   const choices = [...document.querySelectorAll('.language-picker a[hreflang]')];
   const cookieName = 'dxcluster_lang';
   const secure = location.protocol === 'https:' ? '; Secure' : '';

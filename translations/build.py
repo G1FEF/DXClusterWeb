@@ -229,7 +229,7 @@ def policy_sections(page, messages):
     return "\n".join(sections)
 
 
-def render_page(template, page, language, messages, catalog):
+def render_page(template, page, language, messages, catalog, asset_urls):
     template = PAGE_LINK.sub(lambda match: page_path(match[1].split(".")[0], language), template)
     template = template.replace("<!--site-language-picker-->", language_picker(page, language))
     links = []
@@ -239,6 +239,7 @@ def render_page(template, page, language, messages, catalog):
     template = template.replace("<!--site-footer-links-->", "\n          ".join(links))
     values = {
         **messages,
+        **asset_urls,
         "site-lang": language,
         "footer-home": "#top" if page == "index" else page_path("index", language),
         "about-path": page_path("about", language),
@@ -254,19 +255,22 @@ def main():
     messages = json.loads((SOURCE / "messages.json").read_text(encoding="utf-8"))
     template_dir = SOURCE / "templates"
     footer = (template_dir / "footer.html").read_text(encoding="utf-8").rstrip()
-    stylesheet_revision = sha256((SITE / "style.css").read_bytes()).hexdigest()[:12]
+    assets = {"stylesheet-url": "style.css", "language-script-url": "language.js"}
+    asset_urls = {
+        key: f"{name}?v={sha256((SITE / name).read_bytes()).hexdigest()[:12]}"
+        for key, name in assets.items()
+    }
     templates = {}
     for page in PAGES:
         template_name = "policy" if page in POLICY_SECTIONS else page
         template = (template_dir / f"{template_name}.html").read_text(encoding="utf-8")
-        template = template.replace("  <!--site-footer-->", footer)
-        templates[page] = template.replace("{{stylesheet-url}}", f"style.css?v={stylesheet_revision}")
+        templates[page] = template.replace("  <!--site-footer-->", footer)
     output = {}
     for language in LANGUAGES:
         catalog = load_catalog(language, messages)
         rendered = render_messages(language, messages, catalog)
         for page, template in templates.items():
-            output[page_path(page, language)] = render_page(template, page, language, rendered, catalog)
+            output[page_path(page, language)] = render_page(template, page, language, rendered, catalog, asset_urls)
     for path, contents in output.items():
         (SITE / path).write_text(contents, encoding="utf-8")
     (SITE / "sitemap.xml").write_text(sitemap(), encoding="utf-8")

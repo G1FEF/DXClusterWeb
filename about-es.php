@@ -47,8 +47,8 @@ $fields = $contact['fields'];
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DXCluster.net">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["AboutPage", "ContactPage"], "@id": "https://www.dxcluster.net/about-es.php#webpage", "url": "https://www.dxcluster.net/about-es.php", "name": "Acerca del sitio | DXCluster.net", "description": "Información sobre DXCluster.net, sus colaboradores voluntarios y cómo contactar con ellos.", "inLanguage": "es", "isPartOf": {"@id": "https://www.dxcluster.net/#website"}}]}</script>
-  <link rel="stylesheet" href="style.css?v=71ec3a2b2ac3">
-  <script src="language.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=758eb72ec200">
+  <script src="language.js?v=223fd6647864" defer></script>
 </head>
 <body id="top" class="policy-page">
   <a class="skip-link" href="#main">Saltar al contenido</a>

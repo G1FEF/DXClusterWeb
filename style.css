@@ -249,6 +249,7 @@ code {
   z-index: 3;
   inset-block-start: calc(100% + .4rem);
   inset-inline-end: 0;
+  display: none;
   inline-size: min(19rem, 100vw - 2rem);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .1rem .35rem;
