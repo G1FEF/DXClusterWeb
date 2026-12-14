@@ -43,7 +43,7 @@ $fields = $contact['fields'];
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DXCluster.net">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["AboutPage", "ContactPage"], "@id": "https://www.dxcluster.net/about-fr.php#webpage", "url": "https://www.dxcluster.net/about-fr.php", "name": "À propos du site | DXCluster.net", "description": "Présentation de DXCluster.net, de son équipe bénévole et des moyens de la contacter.", "inLanguage": "fr", "isPartOf": {"@id": "https://www.dxcluster.net/#website"}}]}</script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=957c2d90e218">
   <script src="language.js" defer></script>
 </head>
 <body id="top" class="policy-page">
@@ -90,7 +90,7 @@ $fields = $contact['fields'];
       <p>Le site est maintenu collectivement par des radioamateurs. Pour toute communication au sujet du site, utilisez le formulaire de contact ci-dessous. Toute personne peut s’en servir pour proposer un ajout ou une correction.</p>
       <p>Nous avons utilisé l’intelligence artificielle pour traduire le site. Certaines traductions attendent encore une relecture complète et peuvent contenir des erreurs ou des omissions. Si vous en repérez, signalez-les à l’aide du formulaire ci-dessous.</p>
 
-      <section id="contact-form" aria-labelledby="contact-title">
+      <section id="contact-form" class="contact-section" aria-labelledby="contact-title">
         <h2 id="contact-title">Formulaire de contact</h2>
         <p>Veuillez écrire en anglais. L’équipe qui tient le site parle uniquement anglais.</p>
         <?php if ($contact['status'] === 'sent'): ?>
@@ -129,12 +129,12 @@ $fields = $contact['fields'];
               <textarea id="contact-message" name="message" rows="7"
                         maxlength="<?= DXCLUSTER_CONTACT_LIMITS['message'] ?>" required><?= dxcluster_contact_escape($fields['message']) ?></textarea>
             </div>
-            <div class="contact-wide contact-captcha">
-              <label for="contact-captcha">Calcul de contrôle : <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span></label>
-              <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
-                     autocomplete="off" required>
-            </div>
-            <div class="contact-wide">
+            <div class="contact-wide contact-actions">
+              <div class="contact-captcha">
+                <label for="contact-captcha">Calcul de contrôle : <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span></label>
+                <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
+                       autocomplete="off" required>
+              </div>
               <button type="submit" class="button button-primary">Envoyer le message</button>
             </div>
           </form>

@@ -43,7 +43,7 @@ $fields = $contact['fields'];
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DXCluster.net">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["AboutPage", "ContactPage"], "@id": "https://www.dxcluster.net/about-ja.php#webpage", "url": "https://www.dxcluster.net/about-ja.php", "name": "このサイトについて | DXCluster.net", "description": "DXCluster.netの紹介、ボランティアの運営者と連絡方法。", "inLanguage": "ja", "isPartOf": {"@id": "https://www.dxcluster.net/#website"}}]}</script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=957c2d90e218">
   <script src="language.js" defer></script>
 </head>
 <body id="top" class="policy-page">
@@ -90,7 +90,7 @@ $fields = $contact['fields'];
       <p>このサイトはアマチュア無線家が協力して運営しています。サイトに関するご連絡は、すべて下のお問い合わせフォームからお送りください。どなたでもフォームを使って情報の追加や訂正を提案できます。</p>
       <p>サイトの翻訳にはAIを使用しています。一部の訳文は確認が完了しておらず、誤りや抜けがある場合があります。気づいた点は下のフォームでお知らせください。</p>
 
-      <section id="contact-form" aria-labelledby="contact-title">
+      <section id="contact-form" class="contact-section" aria-labelledby="contact-title">
         <h2 id="contact-title">お問い合わせフォーム</h2>
         <p>英語でご記入ください。サイト運営者が対応できる言語は英語のみです。</p>
         <?php if ($contact['status'] === 'sent'): ?>
@@ -129,12 +129,12 @@ $fields = $contact['fields'];
               <textarea id="contact-message" name="message" rows="7"
                         maxlength="<?= DXCLUSTER_CONTACT_LIMITS['message'] ?>" required><?= dxcluster_contact_escape($fields['message']) ?></textarea>
             </div>
-            <div class="contact-wide contact-captcha">
-              <label for="contact-captcha">計算チェック： <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span></label>
-              <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
-                     autocomplete="off" required>
-            </div>
-            <div class="contact-wide">
+            <div class="contact-wide contact-actions">
+              <div class="contact-captcha">
+                <label for="contact-captcha">計算チェック： <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span></label>
+                <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
+                       autocomplete="off" required>
+              </div>
               <button type="submit" class="button button-primary">送信する</button>
             </div>
           </form>

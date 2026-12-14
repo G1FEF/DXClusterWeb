@@ -1,6 +1,7 @@
 """Generate the English and localized pages in the site root."""
 
 from collections import Counter
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -237,11 +238,13 @@ def main():
     messages = json.loads((SOURCE / "messages.json").read_text(encoding="utf-8"))
     template_dir = SOURCE / "templates"
     footer = (template_dir / "footer.html").read_text(encoding="utf-8").rstrip()
+    stylesheet_revision = sha256((SITE / "style.css").read_bytes()).hexdigest()[:12]
     templates = {}
     for page in PAGES:
         template_name = "policy" if page in POLICY_SECTIONS else page
         template = (template_dir / f"{template_name}.html").read_text(encoding="utf-8")
-        templates[page] = template.replace("  <!--site-footer-->", footer)
+        template = template.replace("  <!--site-footer-->", footer)
+        templates[page] = template.replace("{{stylesheet-url}}", f"style.css?v={stylesheet_revision}")
     output = {}
     for language in LANGUAGES:
         catalog = load_catalog(language, messages)

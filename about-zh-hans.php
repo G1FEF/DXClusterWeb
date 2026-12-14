@@ -43,7 +43,7 @@ $fields = $contact['fields'];
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DXCluster.net">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["AboutPage", "ContactPage"], "@id": "https://www.dxcluster.net/about-zh-hans.php#webpage", "url": "https://www.dxcluster.net/about-zh-hans.php", "name": "关于 | DXCluster.net", "description": "了解 DXCluster.net、志愿维护者以及联系他们的方法。", "inLanguage": "zh-Hans", "isPartOf": {"@id": "https://www.dxcluster.net/#website"}}]}</script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=957c2d90e218">
   <script src="language.js" defer></script>
 </head>
 <body id="top" class="policy-page">
@@ -90,7 +90,7 @@ $fields = $contact['fields'];
       <p>本站由业余无线电爱好者共同维护。有关本站的所有来信，请通过下方联系表单提交。任何人都可以使用表单建议增补或更正。</p>
       <p>本站使用人工智能进行翻译。部分译文仍有待完整审校，可能存在错误或遗漏。如有发现，请通过下方表单报告。</p>
 
-      <section id="contact-form" aria-labelledby="contact-title">
+      <section id="contact-form" class="contact-section" aria-labelledby="contact-title">
         <h2 id="contact-title">联系表单</h2>
         <p>请用英语填写。网站维护者只会英语。</p>
         <?php if ($contact['status'] === 'sent'): ?>
@@ -129,12 +129,12 @@ $fields = $contact['fields'];
               <textarea id="contact-message" name="message" rows="7"
                         maxlength="<?= DXCLUSTER_CONTACT_LIMITS['message'] ?>" required><?= dxcluster_contact_escape($fields['message']) ?></textarea>
             </div>
-            <div class="contact-wide contact-captcha">
-              <label for="contact-captcha">算术验证： <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span></label>
-              <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
-                     autocomplete="off" required>
-            </div>
-            <div class="contact-wide">
+            <div class="contact-wide contact-actions">
+              <div class="contact-captcha">
+                <label for="contact-captcha">算术验证： <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span></label>
+                <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
+                       autocomplete="off" required>
+              </div>
               <button type="submit" class="button button-primary">发送留言</button>
             </div>
           </form>

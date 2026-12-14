@@ -43,7 +43,7 @@ $fields = $contact['fields'];
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DXCluster.net">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["AboutPage", "ContactPage"], "@id": "https://www.dxcluster.net/about-tr.php#webpage", "url": "https://www.dxcluster.net/about-tr.php", "name": "Site hakkında | DXCluster.net", "description": "DXCluster.net, gönüllü site yöneticileri ve onlarla iletişim kurma yolları.", "inLanguage": "tr", "isPartOf": {"@id": "https://www.dxcluster.net/#website"}}]}</script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=957c2d90e218">
   <script src="language.js" defer></script>
 </head>
 <body id="top" class="policy-page">
@@ -90,7 +90,7 @@ $fields = $contact['fields'];
       <p>Siteyi amatör telsizciler birlikte yürütür. Web sitesiyle ilgili tüm yazışmalar için aşağıdaki iletişim formunu kullanın. Herkes form aracılığıyla ekleme veya düzeltme önerebilir.</p>
       <p>Siteyi çevirmek için yapay zekâ kullandık. Bazı çeviriler henüz tümüyle gözden geçirilmediği için hata veya eksik içerebilir. Karşılaştığınız sorunları lütfen aşağıdaki formu kullanarak bildirin.</p>
 
-      <section id="contact-form" aria-labelledby="contact-title">
+      <section id="contact-form" class="contact-section" aria-labelledby="contact-title">
         <h2 id="contact-title">İletişim formu</h2>
         <p>Lütfen İngilizce yazın. Siteyi yürüten ekip yalnızca İngilizce konuşur.</p>
         <?php if ($contact['status'] === 'sent'): ?>
@@ -129,12 +129,12 @@ $fields = $contact['fields'];
               <textarea id="contact-message" name="message" rows="7"
                         maxlength="<?= DXCLUSTER_CONTACT_LIMITS['message'] ?>" required><?= dxcluster_contact_escape($fields['message']) ?></textarea>
             </div>
-            <div class="contact-wide contact-captcha">
-              <label for="contact-captcha">İşlem kontrolü: <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span></label>
-              <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
-                     autocomplete="off" required>
-            </div>
-            <div class="contact-wide">
+            <div class="contact-wide contact-actions">
+              <div class="contact-captcha">
+                <label for="contact-captcha">İşlem kontrolü: <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span></label>
+                <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
+                       autocomplete="off" required>
+              </div>
               <button type="submit" class="button button-primary">Mesajı gönder</button>
             </div>
           </form>

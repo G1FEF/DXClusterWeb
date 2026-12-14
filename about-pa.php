@@ -43,7 +43,7 @@ $fields = $contact['fields'];
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DXCluster.net">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["AboutPage", "ContactPage"], "@id": "https://www.dxcluster.net/about-pa.php#webpage", "url": "https://www.dxcluster.net/about-pa.php", "name": "ਸਾਈਟ ਬਾਰੇ | DXCluster.net", "description": "DXCluster.net, ਇਸ ਦੀ ਦੇਖਭਾਲ ਕਰਨ ਵਾਲੇ ਸਵੈਸੇਵਕਾਂ ਅਤੇ ਉਨ੍ਹਾਂ ਨਾਲ ਸੰਪਰਕ ਕਰਨ ਬਾਰੇ ਜਾਣਕਾਰੀ।", "inLanguage": "pa-Guru", "isPartOf": {"@id": "https://www.dxcluster.net/#website"}}]}</script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=957c2d90e218">
   <script src="language.js" defer></script>
 </head>
 <body id="top" class="policy-page">
@@ -90,7 +90,7 @@ $fields = $contact['fields'];
       <p>ਸ਼ੌਕੀਨ ਰੇਡੀਓ ਆਪਰੇਟਰ ਮਿਲ ਕੇ ਸਾਈਟ ਦੀ ਦੇਖਭਾਲ ਕਰਦੇ ਹਨ। ਵੈੱਬਸਾਈਟ ਬਾਰੇ ਹਰ ਤਰ੍ਹਾਂ ਦੀ ਗੱਲਬਾਤ ਲਈ ਹੇਠਾਂ ਦਿੱਤਾ ਸੰਪਰਕ ਫਾਰਮ ਵਰਤੋ। ਕੋਈ ਵੀ ਇਸ ਫਾਰਮ ਰਾਹੀਂ ਨਵੀਂ ਜਾਣਕਾਰੀ ਜੋੜਨ ਜਾਂ ਸੋਧ ਕਰਨ ਦਾ ਸੁਝਾਅ ਦੇ ਸਕਦਾ ਹੈ।</p>
       <p>ਸਾਈਟ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਲਈ ਕ੍ਰਿਤ੍ਰਿਮ ਬੁੱਧੀ (AI) ਵਰਤੀ ਗਈ ਹੈ। ਕੁਝ ਅਨੁਵਾਦਾਂ ਦੀ ਪੂਰੀ ਜਾਂਚ ਅਜੇ ਬਾਕੀ ਹੈ, ਇਸ ਲਈ ਉਨ੍ਹਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਛੁੱਟੀ ਹੋਈ ਜਾਣਕਾਰੀ ਹੋ ਸਕਦੀ ਹੈ। ਅਜਿਹਾ ਕੁਝ ਮਿਲੇ ਤਾਂ ਹੇਠਾਂ ਦਿੱਤੇ ਫਾਰਮ ਰਾਹੀਂ ਦੱਸੋ।</p>
 
-      <section id="contact-form" aria-labelledby="contact-title">
+      <section id="contact-form" class="contact-section" aria-labelledby="contact-title">
         <h2 id="contact-title">ਸੰਪਰਕ ਫਾਰਮ</h2>
         <p>ਕਿਰਪਾ ਕਰਕੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਲਿਖੋ। ਸਾਈਟ ਦੇ ਦੇਖਭਾਲਕਰਤਾ ਸਿਰਫ਼ ਅੰਗਰੇਜ਼ੀ ਬੋਲਦੇ ਹਨ।</p>
         <?php if ($contact['status'] === 'sent'): ?>
@@ -129,12 +129,12 @@ $fields = $contact['fields'];
               <textarea id="contact-message" name="message" rows="7"
                         maxlength="<?= DXCLUSTER_CONTACT_LIMITS['message'] ?>" required><?= dxcluster_contact_escape($fields['message']) ?></textarea>
             </div>
-            <div class="contact-wide contact-captcha">
-              <label for="contact-captcha">ਗਣਿਤ ਦਾ ਸਵਾਲ: <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span></label>
-              <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
-                     autocomplete="off" required>
-            </div>
-            <div class="contact-wide">
+            <div class="contact-wide contact-actions">
+              <div class="contact-captcha">
+                <label for="contact-captcha">ਗਣਿਤ ਦਾ ਸਵਾਲ: <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span></label>
+                <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
+                       autocomplete="off" required>
+              </div>
               <button type="submit" class="button button-primary">ਸੁਨੇਹਾ ਭੇਜੋ</button>
             </div>
           </form>

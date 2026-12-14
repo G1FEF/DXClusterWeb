@@ -4,7 +4,7 @@ Home, Protocol, Cookies, Privacy, and Terms of Use are static HTML pages. About 
 
 Edit layout and links in `templates/`, English text and literal inline code in `messages.json`, and translated text in `locales/`. Keep numbered placeholders such as `{1}` in each translation. They insert the original commands and protocol values and can move to suit the translated sentence.
 
-Run `python3 translations/build.py` from the site root to regenerate all 72 pages and `sitemap.xml`. The builder uses Python’s standard library. Serve the generated HTML and PHP pages with `style.css`, `language.js`, the `flags/` directory, `contact-form.php`, and `contact-config.php`.
+Run `python3 translations/build.py` from the site root to regenerate all 72 pages and `sitemap.xml`. Rebuild after editing `style.css` so the page links reflect the new stylesheet version. The builder uses Python’s standard library. Serve the generated HTML and PHP pages with `style.css`, `language.js`, the `flags/` directory, `contact-form.php`, and `contact-config.php`.
 
 The language menu links to the same page in each language. A first-party preference cookie restores the chosen language when someone returns to the bare homepage. All language URLs can be used directly and the menu works with JavaScript disabled.
 
