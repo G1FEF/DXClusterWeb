@@ -1,4 +1,4 @@
-"""Generate the English and localized static pages in the site root."""
+"""Generate the English and localized pages in the site root."""
 
 from collections import Counter
 from html import escape
@@ -10,65 +10,163 @@ import re
 SOURCE = Path(__file__).resolve().parent
 SITE = SOURCE.parent
 ORIGIN = "https://www.dxcluster.net/"
+SITE_NAME = "DXCluster.net"
+SOCIAL_IMAGE = ORIGIN + "social-preview.png"
 LANGUAGES = {
-    "zh-Hans": ("zh-hans", "简体中文", "语言"),
-    "es": ("es", "Español", "Idioma"),
-    "en": ("en", "English", "Language"),
-    "hi": ("hi", "हिन्दी", "भाषा"),
-    "pt": ("pt", "Português", "Idioma"),
-    "bn": ("bn", "বাংলা", "ভাষা"),
-    "pa-Guru": ("pa", "ਪੰਜਾਬੀ", "ਭਾਸ਼ਾ"),
-    "ru": ("ru", "Русский", "Язык"),
-    "ja": ("ja", "日本語", "言語"),
-    "tr": ("tr", "Türkçe", "Dil"),
-    "fr": ("fr", "Français", "Langue"),
-    "de": ("de", "Deutsch", "Sprache"),
+    "zh-Hans": ("zh-hans", "简体中文", "语言", "cn"),
+    "es": ("es", "Español", "Idioma", "es"),
+    "en": ("en", "English", "Language", "gb"),
+    "hi": ("hi", "हिन्दी", "भाषा", "in"),
+    "pt": ("pt", "Português", "Idioma", "br"),
+    "bn": ("bn", "বাংলা", "ভাষা", "bd"),
+    "pa-Guru": ("pa", "ਪੰਜਾਬੀ", "ਭਾਸ਼ਾ", "in"),
+    "ru": ("ru", "Русский", "Язык", "ru"),
+    "ja": ("ja", "日本語", "言語", "jp"),
+    "tr": ("tr", "Türkçe", "Dil", "tr"),
+    "fr": ("fr", "Français", "Langue", "fr"),
+    "de": ("de", "Deutsch", "Sprache", "de"),
 }
 POLICY_SECTIONS = {
-    "cookies": ("language", "choices"),
+    "cookies": ("language", "contact", "choices"),
     "privacy": ("information", "linked-services", "rights"),
     "terms-of-use": ("site-use", "content", "rights"),
 }
-PAGES = ("index", "protocol", *POLICY_SECTIONS)
+PAGES = ("index", "protocol", "about", *POLICY_SECTIONS)
+FOOTER_PAGES = ("about", *POLICY_SECTIONS)
 MESSAGE = re.compile(r"\{\{([a-z0-9-]+)\}\}")
 INLINE = re.compile(r"\{([0-9]+)\}")
-PAGE_LINK = re.compile(r'(?<=href=")(index|protocol)\.html(?=[#"])')
-OG_URL = re.compile(r'(?<=<meta property="og:url" content=")[^"]+')
+PAGE_LINK = re.compile(r'(?<=href=")(index\.html|protocol\.html|about\.php)(?=[#"])')
 ICO_URL = "https://ico.org.uk/make-a-complaint/"
 
 
 def page_path(page, language, *, canonical=False):
+    extension = "php" if page == "about" else "html"
     if language == "en":
-        return "" if canonical and page == "index" else f"{page}.html"
+        return "" if canonical and page == "index" else f"{page}.{extension}"
     slug = LANGUAGES[language][0]
-    return f"{slug}.html" if page == "index" else f"{page}-{slug}.html"
+    return f"{slug}.html" if page == "index" else f"{page}-{slug}.{extension}"
 
 
 def page_url(page, language):
     return ORIGIN + page_path(page, language, canonical=True)
 
 
-def language_metadata(page, language):
-    lines = [f'<link rel="canonical" href="{page_url(page, language)}">']
+def alternate_urls(page):
+    return {**{choice: page_url(page, choice) for choice in LANGUAGES}, "x-default": page_url(page, "en")}
+
+
+def search_metadata(page, language, catalog):
+    if page == "index":
+        title = catalog["dx-cluster-network-amateur-radio-spotting"]
+        description = catalog["a-guide-to-the-worldwide-amateur-radio-dx"]
+        social_description = catalog["how-amateur-radio-dx-spots-travel-how-to"]
+    elif page == "protocol":
+        title = catalog["protocol-dx-cluster-network"]
+        description = catalog["a-field-by-field-dx-cluster-node-protocol"]
+        social_description = catalog["the-original-packetcluster-peer-protocol-and-the-extensions"]
+    else:
+        title_key = "cookies-search-title" if page == "cookies" else f"{page}-title"
+        title = f"{catalog[title_key]} | {SITE_NAME}"
+        description = catalog[f"{page}-description"]
+        social_description = description
+
+    canonical = page_url(page, language)
+    social_properties = {
+        "type": "article" if page == "protocol" else "website",
+        "site_name": SITE_NAME,
+        "title": title,
+        "description": social_description,
+        "url": canonical,
+        "locale": f"{language.split('-')[0]}_{LANGUAGES[language][3].upper()}",
+        "image": SOCIAL_IMAGE,
+        "image:type": "image/png",
+        "image:width": "1200",
+        "image:height": "630",
+        "image:alt": SITE_NAME,
+    }
+    lines = [
+        f'<title>{escape(title)}</title>',
+        f'<meta name="description" content="{escape(description)}">',
+        f'<link rel="canonical" href="{canonical}">',
+        '<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ]
     lines.extend(
-        f'<link rel="alternate" hreflang="{choice}" href="{page_url(page, choice)}">'
-        for choice in LANGUAGES
+        f'<link rel="alternate" hreflang="{choice}" href="{url}">'
+        for choice, url in alternate_urls(page).items()
     )
-    lines.append(f'<link rel="alternate" hreflang="x-default" href="{page_url(page, "en")}">')
+    lines.extend(
+        f'<meta property="og:{key}" content="{escape(value)}">'
+        for key, value in social_properties.items()
+    )
+
+    website_id = f"{ORIGIN}#website"
+    web_page = {
+        "@type": ["AboutPage", "ContactPage"] if page == "about" else "WebPage",
+        "@id": f"{canonical}#webpage",
+        "url": canonical,
+        "name": title,
+        "description": description,
+        "inLanguage": language,
+        "isPartOf": {"@id": website_id},
+    }
+    if page == "protocol":
+        web_page["mainEntity"] = {
+            "@type": "TechArticle",
+            "headline": title,
+            "description": description,
+            "inLanguage": language,
+            "mainEntityOfPage": {"@id": web_page["@id"]},
+        }
+
+    entities = [web_page]
+    if page == "index":
+        entities.insert(0, {
+            "@type": "WebSite",
+            "@id": website_id,
+            "name": SITE_NAME,
+            "alternateName": "DX Cluster Network",
+            "url": ORIGIN,
+            "inLanguage": list(LANGUAGES),
+        })
+    structured_data = json.dumps({"@context": "https://schema.org", "@graph": entities}, ensure_ascii=False)
+    structured_data = structured_data.replace("<", r"\u003c")
+    lines.append(f'<script type="application/ld+json">{structured_data}</script>')
     return "\n  ".join(lines)
 
 
+def sitemap():
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ]
+    for page in PAGES:
+        alternates = [
+            f'    <xhtml:link rel="alternate" hreflang="{language}" href="{url}" />'
+            for language, url in alternate_urls(page).items()
+        ]
+        for language in LANGUAGES:
+            lines.extend(["  <url>", f"    <loc>{page_url(page, language)}</loc>", *alternates, "  </url>"])
+    return "\n".join([*lines, "</urlset>", ""])
+
+
+def flag_image(country):
+    return f'<img src="flags/{country}.png" alt="" width="20" height="14">'
+
+
 def language_picker(page, language):
-    _, current, label = LANGUAGES[language]
+    _, current, label, country = LANGUAGES[language]
     lines = [
         '<details class="language-picker">',
-        f'  <summary><span class="visually-hidden">{escape(label)} </span><span lang="{language}">{escape(current)}</span></summary>',
+        f'  <summary><span class="visually-hidden">{escape(label)} </span>'
+        f'{flag_image(country)} <span lang="{language}">{escape(current)}</span></summary>',
         "  <ul>",
     ]
-    for choice, (_, label, _) in LANGUAGES.items():
+    for choice, (_, label, _, country) in LANGUAGES.items():
         active = ' aria-current="page"' if choice == language else ""
         lines.append(
-            f'    <li><a href="{page_path(page, choice)}" lang="{choice}" hreflang="{choice}"{active}>{escape(label)}</a></li>'
+            f'    <li><a href="{page_path(page, choice)}" lang="{choice}" hreflang="{choice}"{active}>'
+            f'{flag_image(country)} <span>{escape(label)}</span></a></li>'
         )
     lines.extend(["  </ul>", "</details>"])
     return "\n      ".join(lines)
@@ -114,26 +212,25 @@ def policy_sections(page, messages):
     return "\n".join(sections)
 
 
-def render_page(template, page, language, messages):
-    template = PAGE_LINK.sub(lambda match: page_path(match[1], language), template)
-    template = OG_URL.sub(page_url(page, language), template, count=1)
-    template = template.replace("<!--site-alternates-->", language_metadata(page, language))
+def render_page(template, page, language, messages, catalog):
+    template = PAGE_LINK.sub(lambda match: page_path(match[1].split(".")[0], language), template)
     template = template.replace("<!--site-language-picker-->", language_picker(page, language))
     links = []
-    for policy in POLICY_SECTIONS:
-        active = ' aria-current="page"' if policy == page else ""
-        links.append(f'<li><a href="{page_path(policy, language)}"{active}>{messages[f"{policy}-title"]}</a></li>')
+    for footer_page in FOOTER_PAGES:
+        active = ' aria-current="page"' if footer_page == page else ""
+        links.append(f'<li><a href="{page_path(footer_page, language)}"{active}>{messages[f"{footer_page}-title"]}</a></li>')
     template = template.replace("<!--site-footer-links-->", "\n          ".join(links))
     values = {
         **messages,
         "site-lang": language,
         "footer-home": "#top" if page == "index" else page_path("index", language),
+        "about-path": page_path("about", language),
     }
     if page in POLICY_SECTIONS:
         values["policy-title"] = messages[f"{page}-title"]
-        values["policy-description"] = messages[f"{page}-description"]
         template = template.replace("<!--policy-sections-->", policy_sections(page, messages))
-    return MESSAGE.sub(lambda match: values[match[1]], template)
+    template = MESSAGE.sub(lambda match: values[match[1]], template)
+    return template.replace("<!--site-metadata-->", search_metadata(page, language, catalog))
 
 
 def main():
@@ -150,10 +247,11 @@ def main():
         catalog = load_catalog(language, messages)
         rendered = render_messages(language, messages, catalog)
         for page, template in templates.items():
-            output[page_path(page, language)] = render_page(template, page, language, rendered)
+            output[page_path(page, language)] = render_page(template, page, language, rendered, catalog)
     for path, contents in output.items():
         (SITE / path).write_text(contents, encoding="utf-8")
-    print(f"Built {len(output)} static pages in {len(LANGUAGES)} languages.")
+    (SITE / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
+    print(f"Built {len(output)} pages in {len(LANGUAGES)} languages and sitemap.xml.")
 
 
 if __name__ == "__main__":

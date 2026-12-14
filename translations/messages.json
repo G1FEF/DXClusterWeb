@@ -1157,8 +1157,11 @@
   "terms-of-use-title": {
     "text": "Terms of use"
   },
+  "cookies-search-title": {
+    "text": "Cookie Policy"
+  },
   "cookies-description": {
-    "text": "How DXCluster.net remembers your language choice, and how to change or clear it."
+    "text": "Which cookies DXCluster.net uses for language preferences and the contact form, and how to manage them."
   },
   "privacy-description": {
     "text": "How DXCluster.net uses language preferences, technical request information and correspondence."
@@ -1185,7 +1188,7 @@
     "text": "Information used by this site"
   },
   "privacy-information-body": {
-    "text": "DXCluster.net is a public reference site. When you request a page, your browser sends your IP address and other technical information. The web host may log details such as the page requested, the time and any errors to deliver the site, protect it from misuse and diagnose problems. Web server logs are rotated weekly. The last 12 weeks of logs are kept, and older logs are deleted. The language cookie remembers your language choice. If you email us, we use your email address and message to respond."
+    "text": "DXCluster.net is a public reference site. When you request a page, your browser sends your IP address and other technical information. The web host may log details such as the page requested, the time and any errors to deliver the site, protect it from misuse and diagnose problems. Web server logs are rotated weekly. The last 12 weeks of logs are kept, and older logs are deleted. The language cookie remembers your language choice. If you contact us through the form, we use the name, email address, subject and message you provide to handle your enquiry and respond."
   },
   "privacy-linked-services-title": {
     "text": "Independent nodes and linked services"
@@ -1219,5 +1222,71 @@
   },
   "terms-of-use-rights-body": {
     "text": "Your statutory rights and any liability that cannot lawfully be limited are preserved. Contact the website maintainer with questions about these terms."
+  },
+  "about-title": {
+    "text": "About"
+  },
+  "about-description": {
+    "text": "About DXCluster.net, its volunteer maintainers and how to contact them."
+  },
+  "about-purpose": {
+    "text": "DXCluster.net is a reference for radio amateurs and shortwave listeners (SWLs) interested in the DX Cluster network and the software that runs it, from early implementations to the software in use today."
+  },
+  "about-maintainers": {
+    "text": "Radio amateurs maintain the site together. Please use the contact form below for all correspondence about the website. Anyone can use it to propose additions or corrections."
+  },
+  "about-translations": {
+    "text": "We used AI to translate the site. Some translations are still awaiting a full review and may contain errors or omissions. Please report any you find using the form below."
+  },
+  "contact-title": {
+    "text": "Contact form"
+  },
+  "contact-english": {
+    "text": "Please write in English. The site maintainers speak only English."
+  },
+  "contact-name": {
+    "text": "Name"
+  },
+  "contact-email": {
+    "text": "Contact email address"
+  },
+  "contact-subject": {
+    "text": "Subject"
+  },
+  "contact-message": {
+    "text": "Message"
+  },
+  "contact-captcha-label": {
+    "text": "Answer the maths question"
+  },
+  "contact-submit": {
+    "text": "Send message"
+  },
+  "about-hosting": {
+    "text": "This site is hosted free of charge by {1}.",
+    "inline": [
+      "<a href=\"https://www.hamserve.uk\" target=\"_blank\" rel=\"noopener noreferrer\">Hamserve UK</a>"
+    ]
+  },
+  "contact-sent": {
+    "text": "Thank you. Your message has been submitted."
+  },
+  "contact-captcha-error": {
+    "text": "Please answer the new maths question and submit the form again."
+  },
+  "contact-fields-error": {
+    "text": "Enter your name, a valid email address, a subject and a message. Answer the new maths question before submitting again."
+  },
+  "contact-unavailable": {
+    "text": "We couldn't submit your message. Please try again later."
+  },
+  "cookies-contact-title": {
+    "text": "Contact form session"
+  },
+  "cookies-contact-body": {
+    "text": "When you open the About page, the contact form sets a first-party session cookie called {1}. It stores a session identifier so that the server can check your answer to the maths question when you submit the form.",
+    "inline": [
+      "<code>dxcluster_contact</code>"
+    ]
   }
 }

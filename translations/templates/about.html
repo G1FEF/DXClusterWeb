@@ -1,0 +1,108 @@
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/contact-form.php';
+
+$contact = dxcluster_contact_form('{{about-path}}');
+$fields = $contact['fields'];
+?>
+<!doctype html>
+<html lang="{{site-lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <!--site-metadata-->
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+</head>
+<body id="top" class="policy-page">
+  <a class="skip-link" href="#main">{{skip-to-content}}</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="{{main-navigation}}">
+        <ul class="nav-list">
+          <li><a href="index.html#overview">{{overview}}</a></li>
+          <li><a href="index.html#network">{{how-it-works}}</a></li>
+          <li><a href="protocol.html">{{protocol}}</a></li>
+          <li><a href="index.html#software">{{software}}</a></li>
+          <li><a class="nav-connect" href="index.html#connect">{{connect}} <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <!--site-language-picker-->
+    </div>
+  </header>
+
+  <main id="main" class="section" tabindex="-1">
+    <article class="container policy about">
+      <h1>{{about-title}}</h1>
+      <p class="about-intro">{{about-purpose}}</p>
+      <p>{{about-maintainers}}</p>
+      <p>{{about-translations}}</p>
+
+      <section id="contact-form" aria-labelledby="contact-title">
+        <h2 id="contact-title">{{contact-title}}</h2>
+        <p>{{contact-english}}</p>
+        <?php if ($contact['status'] === 'sent'): ?>
+          <p class="form-status" role="status">{{contact-sent}}</p>
+        <?php elseif ($contact['status'] === 'captcha'): ?>
+          <p class="form-status form-error" role="alert">{{contact-captcha-error}}</p>
+        <?php elseif ($contact['status'] === 'invalid'): ?>
+          <p class="form-status form-error" role="alert">{{contact-fields-error}}</p>
+        <?php elseif ($contact['status'] === 'unavailable'): ?>
+          <p class="form-status form-error" role="alert">{{contact-unavailable}}</p>
+        <?php endif; ?>
+
+        <?php if ($contact['token'] !== null): ?>
+          <form class="contact-form" action="{{about-path}}#contact-form" method="post">
+            <input type="hidden" name="contact_token" value="<?= dxcluster_contact_escape($contact['token']) ?>">
+            <div hidden>
+              <input type="text" name="telephone" tabindex="-1" autocomplete="off">
+            </div>
+            <div>
+              <label for="contact-name">{{contact-name}}</label>
+              <input type="text" id="contact-name" name="name" autocomplete="name"
+                     maxlength="<?= DXCLUSTER_CONTACT_LIMITS['name'] ?>" required value="<?= dxcluster_contact_escape($fields['name']) ?>">
+            </div>
+            <div>
+              <label for="contact-email">{{contact-email}}</label>
+              <input type="email" id="contact-email" name="email" autocomplete="email"
+                     maxlength="<?= DXCLUSTER_CONTACT_LIMITS['email'] ?>" required value="<?= dxcluster_contact_escape($fields['email']) ?>">
+            </div>
+            <div class="contact-wide">
+              <label for="contact-subject">{{contact-subject}}</label>
+              <input type="text" id="contact-subject" name="subject"
+                     maxlength="<?= DXCLUSTER_CONTACT_LIMITS['subject'] ?>" required value="<?= dxcluster_contact_escape($fields['subject']) ?>">
+            </div>
+            <div class="contact-wide">
+              <label for="contact-message">{{contact-message}}</label>
+              <textarea id="contact-message" name="message" rows="7"
+                        maxlength="<?= DXCLUSTER_CONTACT_LIMITS['message'] ?>" required><?= dxcluster_contact_escape($fields['message']) ?></textarea>
+            </div>
+            <div class="contact-wide">
+              <label for="contact-captcha">{{contact-captcha-label}}</label>
+              <div class="contact-captcha">
+                <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span>
+                <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
+                       autocomplete="off" aria-describedby="contact-question" required>
+              </div>
+            </div>
+            <div class="contact-wide">
+              <button type="submit" class="button button-primary">{{contact-submit}}</button>
+            </div>
+          </form>
+        <?php endif; ?>
+      </section>
+
+      <p class="about-hosting">{{about-hosting}}</p>
+    </article>
+  </main>
+
+  <!--site-footer-->
+</body>
+</html>

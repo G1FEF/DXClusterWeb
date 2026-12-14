@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /translations/
+
+Sitemap: https://www.dxcluster.net/sitemap.xml
