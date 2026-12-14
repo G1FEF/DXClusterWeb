@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="{{site-lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{a-guide-to-the-worldwide-amateur-radio-dx}}">
+  <meta name="theme-color" content="#101b2d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{dx-cluster-network-amateur-radio-spotting}}">
+  <meta property="og:description" content="{{how-amateur-radio-dx-spots-travel-how-to}}">
+  <meta property="og:url" content="https://www.dxcluster.net/">
+  <title>{{dx-cluster-network-amateur-radio-spotting}}</title>
+  <!--site-alternates-->
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">{{skip-to-content}}</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="{{main-navigation}}">
+        <ul class="nav-list">
+          <li><a href="#overview">{{overview}}</a></li>
+          <li><a href="#network">{{how-it-works}}</a></li>
+          <li><a href="protocol.html">{{protocol}}</a></li>
+          <li><a href="#software">{{software}}</a></li>
+          <li><a class="nav-connect" href="#connect">{{connect}} <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <!--site-language-picker-->
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero-layout">
+        <div>
+          <p class="eyebrow hero-eyebrow">{{worldwide-amateur-radio}}</p>
+          <h1 id="page-title">{{the-dx-cluster}} <span>{{network}}</span></h1>
+          <p class="hero-intro">{{find-out-who-s-on-the-air-where}}</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#connect">{{connect-to-a-node}} <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#software">{{browse-software}} <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <figure class="schematic">
+          <figcaption><span class="schematic-light" aria-hidden="true"></span> {{network-schematic}}</figcaption>
+          <div class="scope" role="img" aria-label="{{a-radio-operator-submits-a-spot-to-a}}">
+            <div class="scope-plot" aria-hidden="true">
+              <i class="scope-link link-operator"></i>
+              <i class="scope-link link-skimmer"></i>
+              <i class="scope-link link-peer-a"></i>
+              <i class="scope-link link-peer-b"></i>
+              <span class="scope-point point-operator"><span>{{operator}}</span></span>
+              <span class="scope-point point-skimmer"><span>{{skimmer-feed}}</span></span>
+              <span class="scope-point point-peer-a"><span>{{peer-node-a}}</span></span>
+              <span class="scope-point point-peer-b"><span>{{peer-node-b}}</span></span>
+              <span class="scope-point point-center"><span>{{cluster-node}}</span></span>
+            </div>
+          </div>
+          <div class="schematic-key" aria-hidden="true">
+            <span><i></i> {{spot-sources}}</span>
+            <span><i></i> {{cluster-nodes}}</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="overview" class="section overview" aria-labelledby="overview-title">
+      <div class="container overview-layout">
+        <div>
+          <p class="eyebrow">{{overview}}</p>
+          <h2 id="overview-title">{{what-is-a-dx-cluster}}</h2>
+          <p>{{in-amateur-radio-dx-means-long-distance-communication}}</p>
+          <p>{{the-dx-cluster-network-is-a-worldwide-system}}</p>
+          <p class="source-line"><a href="https://www.dxcluster.info/" target="_blank" rel="noopener noreferrer">{{dx-cluster-history-and-resources}} <span aria-hidden="true">↗</span></a></p>
+        </div>
+
+        <figure class="spot-card">
+          <figcaption><span class="terminal-icon" aria-hidden="true">&gt;_</span> {{anatomy-of-a-spot}} <span class="sample-label">{{example}}</span></figcaption>
+          <div class="spot-output"><code>DX de <strong>G4ABC:</strong> <strong>14025.0</strong> <strong>3Y0J</strong> <strong>CW UP 2</strong> <strong>1427Z</strong></code></div>
+          <dl class="spot-fields">
+            <div><dt>G4ABC</dt><dd>{{callsign-of-the-station-reporting-the-spot}}</dd></div>
+            <div><dt>14025.0</dt><dd>{{frequency-in-khz-here-14-025-mhz}}</dd></div>
+            <div><dt>3Y0J</dt><dd>{{callsign-of-the-station-heard}}</dd></div>
+            <div><dt>CW UP 2</dt><dd>{{morse-code-listening-2-khz-above-its-transmit}}</dd></div>
+            <div><dt>1427Z</dt><dd>{{14-27-utc-sometimes-called-zulu-time}}</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
+    <section id="network" class="section section-tinted" aria-labelledby="network-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">{{the-network}}</p>
+          <h2 id="network-title">{{how-a-spot-travels}}</h2>
+          <p>{{a-report-can-reach-operators-on-many-different}}</p>
+        </div>
+
+        <ol class="flow-grid" role="list">
+          <li>
+            <h3>{{a-station-is-heard}}</h3>
+            <p>{{an-operator-copies-a-callsign-on-the-air}}</p>
+          </li>
+          <li>
+            <h3>{{a-node-shares-the-spot}}</h3>
+            <p>{{the-receiving-node-applies-its-local-rules-and}}</p>
+          </li>
+          <li>
+            <h3>{{operators-see-the-report}}</h3>
+            <p>{{telnet-clients-logging-programs-and-web-dashboards-display}}</p>
+          </li>
+        </ol>
+
+        <div class="network-notes">
+          <article>
+            <h3>{{how-nodes-talk-to-each-other}}</h3>
+            <p>{{operators-typically-use-a-readable-telnet-session-peer}}</p>
+            <p class="source-line"><a href="protocol.html">{{read-the-node-protocol-guide}} <span aria-hidden="true">→</span></a></p>
+          </article>
+          <article>
+            <h3>{{where-skimmer-spots-come-from}}</h3>
+            <p>{{software-receivers-automatically-decode-callsigns-and-report-observations}}</p>
+            <p class="source-line"><a href="https://www.reversebeacon.net/pages/Telnet%2Bservers%2B30" target="_blank" rel="noopener noreferrer">{{reverse-beacon-network-feeds}} <span aria-hidden="true">↗</span></a></p>
+          </article>
+        </div>
+        <p class="network-extra">{{depending-on-the-node-you-can-also-search}}</p>
+      </div>
+    </section>
+
+    <section id="software" class="section" aria-labelledby="software-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">{{software-directory}}</p>
+          <h2 id="software-title">{{software-behind-the-network}}</h2>
+          <p>{{node-software-runs-the-servers-that-exchange-spots}}</p>
+        </div>
+
+        <h3 id="node-software-title" class="subheading">{{cluster-node-software}}</h3>
+        <p class="subheading-note">{{publicly-documented-node-implementations-including-historical-projects-project}}</p>
+        <div class="table-frame">
+          <table class="software-table" aria-labelledby="node-software-title">
+            <thead>
+              <tr><th scope="col">{{software}}</th><th scope="col">{{platform}}</th><th scope="col">{{about}}</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://dxspider.net/" target="_blank" rel="noopener noreferrer">DXSpider <span aria-hidden="true">↗</span></a><span class="table-credit">G1TLH</span></th>
+                <td>Linux, Windows</td>
+                <td>{{open-source-perl-implementation-by-dirk-koopman-supports}}</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://cccluster.info/" target="_blank" rel="noopener noreferrer">CC Cluster <span aria-hidden="true">↗</span></a><span class="table-credit">VE7CC</span></th>
+                <td>Windows</td>
+                <td>{{lee-sawkins-s-cluster-server-with-filtering-peer}}</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.arcluster.org/" target="_blank" rel="noopener noreferrer">AR-Cluster <span aria-hidden="true">↗</span></a><span class="table-credit">AB5K</span></th>
+                <td>Windows</td>
+                <td>{{originally-developed-by-terry-gerdes-with-continued-development}}</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.n2wq.com/node-operators/" target="_blank" rel="noopener noreferrer">GoCluster <span aria-hidden="true">↗</span></a><span class="table-credit">N2WQ</span></th>
+                <td>Linux, Windows</td>
+                <td>{{open-source-go-server-that-combines-peer-and}}</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://github.com/AI3I/pyCluster" target="_blank" rel="noopener noreferrer">pyCluster <span aria-hidden="true">↗</span></a><span class="table-credit">AI3I</span></th>
+                <td>Linux</td>
+                <td>{{python-server-with-telnet-a-public-web-interface}}</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.febo.com/packet/clx/clx.html" target="_blank" rel="noopener noreferrer">CLX <span aria-hidden="true">↗</span></a><span class="table-credit">DJ0ZY, DL6RAI</span></th>
+                <td>Linux</td>
+                <td>{{historical-packetcluster-compatible-implementation-by-franta-bendl-and}}</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.qsl.net/oh4ab/vanha/paketti/clusseman.html" target="_blank" rel="noopener noreferrer">Clusse <span aria-hidden="true">↗</span></a><span class="table-credit">OH7LZB</span></th>
+                <td>DOS</td>
+                <td>{{historical-finnish-packet-radio-cluster-server-by-heikki}}</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://n1mmwp.hamdocs.com/appendices/dx-clusters/" target="_blank" rel="noopener noreferrer">DxNet <span aria-hidden="true">↗</span></a><span class="table-credit">F5MZN</span></th>
+                <td>DOS, Linux, Windows</td>
+                <td>{{historical-packetcluster-compatible-server-by-olivier-le-cam}}</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.dxcluster.info/" target="_blank" rel="noopener noreferrer">PacketCluster <span aria-hidden="true">↗</span></a><span class="table-credit">AK1A</span></th>
+                <td>DOS</td>
+                <td>{{dick-newell-s-original-packet-radio-cluster-software}}</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.qsl.net/n2nl/K4FCG.HTM" target="_blank" rel="noopener noreferrer">WinCluster Lite <span aria-hidden="true">↗</span></a><span class="table-credit">KH2D</span></th>
+                <td>Windows</td>
+                <td>{{historical-windows-cluster-package-by-jim-kehler-used}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line directory-source"><a href="https://www.dxcluster.info/dxcsoft.htm" target="_blank" rel="noopener noreferrer">{{dxcluster-info-software-archive}} <span aria-hidden="true">↗</span></a></p>
+
+        <div class="software-grid">
+          <article class="software-card">
+            <h3>{{skimmers-and-data-tools}}</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://www.dxatlas.com/CwSkimmer/" target="_blank" rel="noopener noreferrer">CW Skimmer</a><span>{{decodes-multiple-morse-signals-at-once}}</span></li>
+              <li><a href="https://www.dxatlas.com/SkimServer/" target="_blank" rel="noopener noreferrer">CW Skimmer Server</a><span>{{feeds-multiband-cw-spots-from-compatible-receivers}}</span></li>
+              <li><a href="https://www.dxatlas.com/RttySkimServ/" target="_blank" rel="noopener noreferrer">RTTY Skimmer Server</a><span>{{produces-automated-radioteletype-spots}}</span></li>
+              <li><a href="https://github.com/HagaleTechnologies/manta" target="_blank" rel="noopener noreferrer">manta</a><span>{{open-source-wideband-morse-skimmer-with-rbn-compatible}}</span></li>
+              <li><a href="https://github.com/alexranaldi/CWSL_DIGI" target="_blank" rel="noopener noreferrer">CWSL_DIGI</a><span>{{decodes-digital-signals-and-can-feed-ft4-and}}</span></li>
+              <li><a href="https://beta.reversebeacon.net/pages/Aggregator%2B34" target="_blank" rel="noopener noreferrer">RBN Aggregator</a><span>{{collects-filters-and-uploads-decoder-reports-to-the}}</span></li>
+              <li><a href="https://www.dxcluster.info/dxcsoft.htm" target="_blank" rel="noopener noreferrer">WPXLOC.RAW</a><span>{{callsign-prefix-and-country-reference-data-for-classic}}</span></li>
+            </ul>
+          </article>
+          <article class="software-card">
+            <h3>{{desktop-clients-and-loggers}}</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://cccluster.info/" target="_blank" rel="noopener noreferrer">CC User</a><span>{{windows-client-with-graphical-filters-and-logger-integration}}</span></li>
+              <li><a href="https://www.w1hkj.org/flcluster-help/" target="_blank" rel="noopener noreferrer">flcluster</a><span>{{dedicated-telnet-client-from-w1hkj}}</span></li>
+              <li><a href="https://www.dxlabsuite.com/spotcollector/" target="_blank" rel="noopener noreferrer">DXLab SpotCollector</a><span>{{collects-and-filters-reports-from-several-feeds}}</span></li>
+              <li><a href="https://n1mmwp.hamdocs.com/appendices/dx-clusters/" target="_blank" rel="noopener noreferrer">N1MM Logger+</a><span>{{contest-logger-with-a-cluster-fed-band-map}}</span></li>
+              <li><a href="https://www.hamradiodeluxe.com/features/logbook/" target="_blank" rel="noopener noreferrer">Ham Radio Deluxe Logbook</a><span>{{cluster-display-with-callsign-lookup-and-radio-tuning}}</span></li>
+              <li><a href="https://www.log4om.com/" target="_blank" rel="noopener noreferrer">Log4OM</a> {{and}} <a href="https://www.dogparksoftware.com/MacLoggerDX.html" target="_blank" rel="noopener noreferrer">MacLoggerDX</a><span>{{station-loggers-with-spot-displays-and-rig-integration}}</span></li>
+            </ul>
+          </article>
+          <article class="software-card">
+            <h3>{{web-spotting-and-alerts}}</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://www.dxsummit.fi/" target="_blank" rel="noopener noreferrer">DX Summit</a><span>{{browser-based-spot-feed-and-spot-search}}</span></li>
+              <li><a href="https://ws.dxwatch.com/" target="_blank" rel="noopener noreferrer">DXWatch</a><span>{{live-spots-spot-search-and-statistics}}</span></li>
+              <li><a href="https://holycluster.iarc.org/" target="_blank" rel="noopener noreferrer">The Holy Cluster</a><span>{{browser-based-spot-display-with-filters}}</span></li>
+              <li><a href="https://hamalert.org/about" target="_blank" rel="noopener noreferrer">HamAlert</a><span>{{notifications-for-matching-spots-from-dx-cluster-rbn}}</span></li>
+              <li><a href="https://dxdata.io/about/" target="_blank" rel="noopener noreferrer">DX Data</a><span>{{web-based-spot-display-and-logbook-with-several}}</span></li>
+              <li><a href="https://spothole.app/" target="_blank" rel="noopener noreferrer">Spothole</a><span>{{aggregates-dx-cluster-and-outdoor-programme-spots-for}}</span></li>
+            </ul>
+            <p class="source-line"><a href="https://www.dxcluster.info/WebDXCluster/webcluster.htm" target="_blank" rel="noopener noreferrer">{{more-web-clusters}} <span aria-hidden="true">↗</span></a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="connect" class="section connect" aria-labelledby="connect-title">
+      <div class="container connect-layout">
+        <div>
+          <p class="eyebrow">{{getting-started}}</p>
+          <h2 id="connect-title">{{connect-to-a-node}}</h2>
+          <ol class="connect-steps">
+            <li>{{choose-a-node-look-up-its-hostname-and}}</li>
+            <li>{{set-up-your-client-enter-the-hostname-and}}</li>
+            <li>{{read-and-filter-spots-try-or-to-list}}</li>
+          </ol>
+          <div class="connect-actions">
+            <a class="button button-primary" href="https://www.dxcluster.info/telnet/" target="_blank" rel="noopener noreferrer">{{find-a-telnet-node}} <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://wiki.dxcluster.org/wiki/How_to_connect" target="_blank" rel="noopener noreferrer">{{dxspider-connection-guide}} <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <aside class="quick-reference" aria-labelledby="reference-title">
+          <h3 id="reference-title">{{dxspider-quick-reference}}</h3>
+          <div class="command-example"><code>telnet dxc.hamserve.uk 7300</code></div>
+          <dl class="command-list">
+            <div><dt><code>show/dx</code></dt><dd>{{list-recent-spots}}</dd></div>
+            <div><dt><code>dx &lt;kHz&gt; &lt;call&gt; [comment]</code></dt><dd>{{submit-an-on-air-observation}}</dd></div>
+            <div><dt><code>set/skimmer</code></dt><dd>{{enable-skimmer-spots-where-the-node-carries-them}}</dd></div>
+            <div><dt><code>bye</code></dt><dd>{{close-the-connection}}</dd></div>
+          </dl>
+          <p class="source-line"><a href="https://www.dxcluster.org/usermanual_en-12.html" target="_blank" rel="noopener noreferrer">{{dxspider-command-reference}} <span aria-hidden="true">↗</span></a></p>
+        </aside>
+
+        <div class="operating-note">
+          <h3>{{on-air-and-contest-etiquette}}</h3>
+          <p>{{listen-and-verify-the-callsign-frequency-and-any}} <a href="https://cqww.com/rules/" target="_blank" rel="noopener noreferrer">{{cq-ww-rules}} <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--site-footer-->
+</body>
+</html>

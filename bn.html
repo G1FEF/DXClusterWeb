@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="বিশ্বব্যাপী অপেশাদার রেডিও ডিএক্স ক্লাস্টার নেটওয়ার্কের একটি গাইড। ডিএক্স রিপোর্ট কিভাবে ভ্রমণ করে, একটি নোডের সাথে সংযোগ স্থাপন করে এবং বর্তমান এবং ঐতিহাসিক ক্লাস্টার সফটওয়্যার অনুসন্ধান করে জানুন।">
+  <meta name="theme-color" content="#101b2d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ডিএক্স ক্লাস্টার নেটওয়ার্ক">
+  <meta property="og:description" content="কিভাবে অপেশাদার রেডিও DX রিসেপশন রিপোর্ট ভ্রমণ, কিভাবে একটি ক্লাস্টারে সংযোগ, এবং নেটওয়ার্কের পিছনে সফটওয়্যার.">
+  <meta property="og:url" content="https://www.dxcluster.net/bn.html">
+  <title>ডিএক্স ক্লাস্টার নেটওয়ার্ক</title>
+  <link rel="canonical" href="https://www.dxcluster.net/bn.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/zh-hans.html">
+  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/es.html">
+  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/">
+  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/hi.html">
+  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/pt.html">
+  <link rel="alternate" hreflang="bn" href="https://www.dxcluster.net/bn.html">
+  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/pa.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/ru.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/ja.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/tr.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dxcluster.net/fr.html">
+  <link rel="alternate" hreflang="de" href="https://www.dxcluster.net/de.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.dxcluster.net/">
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">মূল বিষয়বস্তুতে যান</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="প্রধান নেভিগেশন">
+        <ul class="nav-list">
+          <li><a href="#overview">পরিচিতি</a></li>
+          <li><a href="#network">কীভাবে কাজ করে</a></li>
+          <li><a href="protocol-bn.html">প্রোটোকল</a></li>
+          <li><a href="#software">সফটওয়্যার</a></li>
+          <li><a class="nav-connect" href="#connect">সংযোগ <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">ভাষা </span><span lang="bn">বাংলা</span></summary>
+        <ul>
+          <li><a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="es.html" lang="es" hreflang="es">Español</a></li>
+          <li><a href="index.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="hi.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+          <li><a href="pt.html" lang="pt" hreflang="pt">Português</a></li>
+          <li><a href="bn.html" lang="bn" hreflang="bn" aria-current="page">বাংলা</a></li>
+          <li><a href="pa.html" lang="pa-Guru" hreflang="pa-Guru">ਪੰਜਾਬੀ</a></li>
+          <li><a href="ru.html" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="ja.html" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="tr.html" lang="tr" hreflang="tr">Türkçe</a></li>
+          <li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero-layout">
+        <div>
+          <p class="eyebrow hero-eyebrow">বিশ্বব্যাপী অ্যামেচার রেডিও</p>
+          <h1 id="page-title">DX ক্লাস্টার <span>নেটওয়ার্ক</span></h1>
+          <p class="hero-intro">কোন স্টেশন সম্প্রচার করছে, কোন ফ্রিকোয়েন্সিতে শুনবেন এবং একটি রিসিভারে শোনা সংকেত কীভাবে বিশ্বজুড়ে শেয়ার করা DX রিপোর্টে পরিণত হয়, তা জানুন।</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#connect">একটি নোডে সংযোগ করুন <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#software">সফটওয়্যার দেখুন <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <figure class="schematic">
+          <figcaption><span class="schematic-light" aria-hidden="true"></span> নেটওয়ার্কের চিত্র</figcaption>
+          <div class="scope" role="img" aria-label="একটি রেডিও অপারেটর একটি ক্লাস্টার নোডকে ডিএক্স রিপোর্ট জমা দেয়। একটি স্কিমার ফিড DX রিপোর্ট সরবরাহ করে এবং দুটি সমকক্ষ নোড ক্লাস্টার নোডের সাথে DX রিপোর্ট বিনিময় করে।">
+            <div class="scope-plot" aria-hidden="true">
+              <i class="scope-link link-operator"></i>
+              <i class="scope-link link-skimmer"></i>
+              <i class="scope-link link-peer-a"></i>
+              <i class="scope-link link-peer-b"></i>
+              <span class="scope-point point-operator"><span>অপারেটর</span></span>
+              <span class="scope-point point-skimmer"><span>স্কিমার ফিড</span></span>
+              <span class="scope-point point-peer-a"><span>পিয়ার নোড A</span></span>
+              <span class="scope-point point-peer-b"><span>পিয়ার নোড B</span></span>
+              <span class="scope-point point-center"><span>ক্লাস্টার নোড</span></span>
+            </div>
+          </div>
+          <div class="schematic-key" aria-hidden="true">
+            <span><i></i> রিপোর্টের উৎস</span>
+            <span><i></i> ক্লাস্টার নোড</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="overview" class="section overview" aria-labelledby="overview-title">
+      <div class="container overview-layout">
+        <div>
+          <p class="eyebrow">পরিচিতি</p>
+          <h2 id="overview-title">DX ক্লাস্টার কী?</h2>
+          <p>অ্যামেচার রেডিওতে DX মানে দূরপাল্লার যোগাযোগ। একটি DX স্পট হলো ছোট একটি রিপোর্ট, যা জানায় কোন স্টেশন শোনা গেছে এবং কোন ফ্রিকোয়েন্সিতে টিউন করতে হবে। এসব রিপোর্ট দুর্লভ কলসাইন খুঁজতে, DX অভিযান অনুসরণ করতে এবং বিশ্বের কোনো অঞ্চলের দিকে একটি ব্যান্ড খুললে তা জানতে সাহায্য করে।</p>
+          <p>DX ক্লাস্টার হলো স্বাধীনভাবে পরিচালিত সার্ভারের বিশ্বব্যাপী নেটওয়ার্ক। সার্ভারগুলোকে নোড বলা হয়। ডিক নিউয়েল, AK1A, আশির দশকের শেষ দিকে প্যাকেট রেডিওর জন্য মূল PacketCluster তৈরি করেন। এখন অধিকাংশ সংযোগ ইন্টারনেটের মাধ্যমে হয়। কিছু নোডে এখনও অ্যামেচার প্যাকেট রেডিও দিয়ে প্রবেশ করা যায়।</p>
+          <p class="source-line"><a href="https://www.dxcluster.info/" target="_blank" rel="noopener noreferrer">ডিএক্স ক্লাস্টারের ইতিহাস ও সম্পদ <span aria-hidden="true">↗</span></a></p>
+        </div>
+
+        <figure class="spot-card">
+          <figcaption><span class="terminal-icon" aria-hidden="true">&gt;_</span> একটি DX রিপোর্টের অংশ <span class="sample-label">উদাহরণ</span></figcaption>
+          <div class="spot-output"><code>DX de <strong>G4ABC:</strong> <strong>14025.0</strong> <strong>3Y0J</strong> <strong>CW UP 2</strong> <strong>1427Z</strong></code></div>
+          <dl class="spot-fields">
+            <div><dt>G4ABC</dt><dd>স্পট রিপোর্টিং স্টেশনের কল সিগন</dd></div>
+            <div><dt>14025.0</dt><dd>কিলোহার্টজে ফ্রিকোয়েন্সি, এখানে ১৪.০২৫ মেগাহার্টজ</dd></div>
+            <div><dt>3Y0J</dt><dd>স্টেশনের কল সিগন্যাল শোনা</dd></div>
+            <div><dt>CW UP 2</dt><dd>মোর্স কোড, তার প্রেরণ ফ্রিকোয়েন্সির উপরে 2 kHz শ্রবণ</dd></div>
+            <div><dt>1427Z</dt><dd>১৪ঃ২৭ ইউটিসি, কখনও কখনও জুলু সময় বলা হয়</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
+    <section id="network" class="section section-tinted" aria-labelledby="network-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">নেটওয়ার্ক</p>
+          <h2 id="network-title">DX রিপোর্ট কীভাবে ছড়ায়</h2>
+          <p>একটি প্রতিবেদন কয়েক সেকেন্ডের মধ্যে বিভিন্ন নোডের অপারেটরদের কাছে পৌঁছাতে পারে। প্রতিটি নোড সিদ্ধান্ত নেয় যে কোন রিপোর্ট সে গ্রহণ করে, ফরওয়ার্ড করে এবং প্রদর্শন করে।</p>
+        </div>
+
+        <ol class="flow-grid" role="list">
+          <li>
+            <h3>একটি স্টেশন শোনা যায়</h3>
+            <p>একজন অপারেটর একটি কল সিগন্যালকে বায়ুতে অনুলিপি করে এবং তার ফ্রিকোয়েন্সি এবং একটি ঐচ্ছিক মন্তব্য জমা দেয়। একটি স্বয়ংক্রিয় রিসিভার একটি ট্রান্সমিশনকে ডিকোড করতে এবং ডিএক্স রিপোর্ট তৈরি করতে পারে।</p>
+          </li>
+          <li>
+            <h3>একটি নোড স্পট ভাগ করে</h3>
+            <p>প্রাপক নোড তার স্থানীয় নিয়মগুলি প্রয়োগ করে এবং যোগ্য প্রতিবেদনগুলি তার কনফিগার করা সমকক্ষদের কাছে রিলিজ করে। পিয়ার নোডগুলি প্রতিবেদনটি এগিয়ে নিয়ে যেতে পারে, ফিল্টার এবং ডুপ্লিকেট চেকগুলি প্রতিটি লিঙ্ক কী বহন করে তা আকৃতি দেয়।</p>
+          </li>
+          <li>
+            <h3>অপারেটররা রিপোর্ট দেখেন</h3>
+            <p>Telnet ক্লায়েন্ট, লগিং প্রোগ্রাম এবং ওয়েব ড্যাশবোর্ড তাদের প্রাপ্ত রিপোর্ট প্রদর্শন করে। সফ্টওয়্যার অনুযায়ী ফিল্টারগুলি ব্যান্ড, কলসাইন বা রিপোর্টিং স্টেশন অবস্থান দ্বারা স্ট্রিমটি সংকীর্ণ করতে পারে।</p>
+          </li>
+        </ol>
+
+        <div class="network-notes">
+          <article>
+            <h3>কিভাবে নোড একে অপরের সাথে কথা বলে</h3>
+            <p>অপারেটররা সাধারণত একটি পাঠযোগ্য Telnet সেশন ব্যবহার করে। পিয়ার লিঙ্কগুলি TCP/IP বা কিছু সিস্টেমে AX.25 প্যাকেট রেডিওর মাধ্যমে কাঠামোগত PacketCluster প্রোটোকল বার্তা বিনিময় করে। <code>PC11</code> একটি ক্লাসিক DX রিপোর্ট বার্তা, যখন <code>PC61</code> এটি প্রসারিত। DXSpider রুটিং তথ্য ভাগ করার জন্য <code>PC92</code> ব্যবহার করে। Sysops পিয়ার লিঙ্ক সমন্বয় এবং তাদের সফ্টওয়্যার সমর্থন প্রোটোকল কনফিগার।</p>
+            <p class="source-line"><a href="protocol-bn.html">নোড প্রোটোকলের নির্দেশিকা পড়ুন <span aria-hidden="true">→</span></a></p>
+          </article>
+          <article>
+            <h3>স্বয়ংক্রিয় স্কিমার রিসিভার থেকে রিপোর্ট কোথা থেকে আসে</h3>
+            <p>সফটওয়্যার রিসিভারগুলি স্বয়ংক্রিয়ভাবে কলসাইনগুলিকে ডিকোড করে এবং ফ্রিকোয়েন্সি, সময় এবং সংকেত-শব্দ অনুপাতের মতো পর্যবেক্ষণগুলি রিপোর্ট করে। রিভার্স ব্যাকন নেটওয়ার্ক (আরবিএন) স্বেচ্ছাসেবী রিসিভারদের কাছ থেকে রিপোর্ট সংগ্রহ করে। একটি RBN ফিড বহনকারী ক্লাস্টার নোডগুলি এটি মানব DX রিপোর্টের পাশাপাশি অফার করতে পারে, কখনও কখনও একটি অপ্ট-ইন সেটিংয়ের মাধ্যমে।</p>
+            <p class="source-line"><a href="https://www.reversebeacon.net/pages/Telnet%2Bservers%2B30" target="_blank" rel="noopener noreferrer">রিভার্স ব্যাকন নেটওয়ার্ক ফিড <span aria-hidden="true">↗</span></a></p>
+          </article>
+        </div>
+        <p class="network-extra">নোডের উপর নির্ভর করে, আপনি সাম্প্রতিক স্পট ইতিহাস অনুসন্ধান করতে পারেন, সৌর এবং ভূ-ম্যাগনেটিক রিপোর্ট পড়তে পারেন এবং অন্যান্য অপারেটরের সাথে বিজ্ঞপ্তি বা সরাসরি বার্তা বিনিময় করতে পারেন।</p>
+      </div>
+    </section>
+
+    <section id="software" class="section" aria-labelledby="software-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">সফটওয়্যার তালিকা</p>
+          <h2 id="software-title">নেটওয়ার্ক পরিচালনার সফটওয়্যার</h2>
+          <p>নোড সফটওয়্যার ডিএক্স রিপোর্ট বিনিময় সার্ভার চালায়। রিসিভার এবং ফিড সরঞ্জামগুলি স্বয়ংক্রিয় প্রতিবেদন সরবরাহ করে, যখন ক্লায়েন্ট এবং লগিং প্রোগ্রামগুলি অপারেটরদের তাদের ব্যবহার করতে দেয়।</p>
+        </div>
+
+        <h3 id="node-software-title" class="subheading">ক্লাস্টার নোড সফটওয়্যার</h3>
+        <p class="subheading-note">ঐতিহাসিক প্রকল্প সহ প্রকাশ্যে নথিভুক্ত নোড বাস্তবায়ন। প্রকল্পের লিঙ্কগুলি ডাউনলোড, সোর্স কোড বা প্রাপ্তিসাধ্য আর্কাইভকৃত ডকুমেন্টেশনের দিকে পরিচালিত করে।</p>
+        <div class="table-frame">
+          <table class="software-table" aria-labelledby="node-software-title">
+            <thead>
+              <tr><th scope="col">সফটওয়্যার</th><th scope="col">প্ল্যাটফর্ম</th><th scope="col">সম্পর্কে</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://dxspider.net/" target="_blank" rel="noopener noreferrer">DXSpider <span aria-hidden="true">↗</span></a><span class="table-credit">G1TLH</span></th>
+                <td>Linux, Windows</td>
+                <td>ডার্ক কোপম্যান দ্বারা ওপেন সোর্স পার্ল বাস্তবায়ন। ইন্টারনেট এবং প্যাকেট রেডিও অ্যাক্সেস, পিয়ার লিঙ্ক এবং ব্যাপক DX রিপোর্ট ফিল্টার সমর্থন করে।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://cccluster.info/" target="_blank" rel="noopener noreferrer">CC Cluster <span aria-hidden="true">↗</span></a><span class="table-credit">VE7CC</span></th>
+                <td>Windows</td>
+                <td>লি সাউকিন্সের ক্লাস্টার সার্ভার, ফিল্টারিং, পিয়ার লিঙ্ক এবং ব্যবহারকারীর অ্যাক্সেস সহ। একই প্রকল্পটি CC ব্যবহারকারী ডেস্কটপ ক্লায়েন্ট বিতরণ করে।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.arcluster.org/" target="_blank" rel="noopener noreferrer">AR-Cluster <span aria-hidden="true">↗</span></a><span class="table-credit">AB5K</span></th>
+                <td>Windows</td>
+                <td>মূলত টেরি গার্ডেস দ্বারা বিকাশিত, ম্যাক্স জর্জের দ্বারা অব্যাহত উন্নয়ন সহ NG7M। ৬.৬ প্রকল্পে ইন্টারঅপারেশনাল এবং প্রশাসনিক সরঞ্জামগুলি আপডেট করা হয়েছে।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.n2wq.com/node-operators/" target="_blank" rel="noopener noreferrer">GoCluster <span aria-hidden="true">↗</span></a><span class="table-credit">N2WQ</span></th>
+                <td>Linux, Windows</td>
+                <td>ওপেন সোর্স গো সার্ভার যা পিয়ার এবং স্বয়ংক্রিয় ফিডকে একত্রিত করে। Telnet এবং ওয়েব অ্যাক্সেস প্রদান করে এবং DXSpider এবং CC Cluster পিয়ারিং সমর্থন করে।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://github.com/AI3I/pyCluster" target="_blank" rel="noopener noreferrer">pyCluster <span aria-hidden="true">↗</span></a><span class="table-credit">AI3I</span></th>
+                <td>Linux</td>
+                <td>টেলনেট সহ পাইথন সার্ভার, একটি পাবলিক ওয়েব ইন্টারফেস, একটি সিএসওপি কনসোল, এসকিউএলআইটি স্টোরেজ এবং ডিএক্স স্পাইডার-সামঞ্জস্যপূর্ণ নোড লিঙ্ক।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.febo.com/packet/clx/clx.html" target="_blank" rel="noopener noreferrer">CLX <span aria-hidden="true">↗</span></a><span class="table-credit">DJ0ZY, DL6RAI</span></th>
+                <td>Linux</td>
+                <td>ফ্রান্টা বেন্ডল এবং বেন বুটনার দ্বারা ঐতিহাসিক প্যাকেটক্লাসটার-সমঞ্জস্যপূর্ণ বাস্তবায়ন।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.qsl.net/oh4ab/vanha/paketti/clusseman.html" target="_blank" rel="noopener noreferrer">Clusse <span aria-hidden="true">↗</span></a><span class="table-credit">OH7LZB</span></th>
+                <td>DOS</td>
+                <td>ঐতিহাসিক ফিনিশ প্যাকেট-রেডিও ক্লাস্টার সার্ভার হেইকি হ্যানিকাাইনেন দ্বারা, নিজস্ব কমান্ড সেট সহ।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://n1mmwp.hamdocs.com/appendices/dx-clusters/" target="_blank" rel="noopener noreferrer">DxNet <span aria-hidden="true">↗</span></a><span class="table-credit">F5MZN</span></th>
+                <td>DOS, Linux, Windows</td>
+                <td>ঐতিহাসিক প্যাকেটক্লস্টার-সামঞ্জস্যপূর্ণ সার্ভার অলিভিয়ার লে ক্যাম দ্বারা, বেশ কয়েকটি অপারেটিং সিস্টেমের জন্য প্রকাশিত।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.dxcluster.info/" target="_blank" rel="noopener noreferrer">PacketCluster <span aria-hidden="true">↗</span></a><span class="table-credit">AK1A</span></th>
+                <td>DOS</td>
+                <td>ডিক নিউয়েল এর মূল প্যাকেট-রেডিও ক্লাস্টার সফটওয়্যার। এর ডিএক্স রিপোর্ট ফরম্যাট এবং কমান্ডগুলি পরবর্তী বাস্তবায়নকে প্রভাবিত করেছিল।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.qsl.net/n2nl/K4FCG.HTM" target="_blank" rel="noopener noreferrer">WinCluster Lite <span aria-hidden="true">↗</span></a><span class="table-credit">KH2D</span></th>
+                <td>Windows</td>
+                <td>জিম কেহলার দ্বারা ঐতিহাসিক উইন্ডোজ ক্লাস্টার প্যাকেজ, K4FCG মত নোড চালানোর জন্য ব্যবহৃত।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line directory-source"><a href="https://www.dxcluster.info/dxcsoft.htm" target="_blank" rel="noopener noreferrer">DXCluster.info সফটওয়্যার সংরক্ষণাগার <span aria-hidden="true">↗</span></a></p>
+
+        <div class="software-grid">
+          <article class="software-card">
+            <h3>স্কিমার এবং ডেটা সরঞ্জাম</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://www.dxatlas.com/CwSkimmer/" target="_blank" rel="noopener noreferrer">CW Skimmer</a><span>একাধিক মর্স সিগন্যাল একসাথে ডিকোড করে।</span></li>
+              <li><a href="https://www.dxatlas.com/SkimServer/" target="_blank" rel="noopener noreferrer">CW Skimmer Server</a><span>সামঞ্জস্যপূর্ণ রিসিভার থেকে মাল্টি ব্যান্ড সিডব্লিউ স্পট ফিড করে।</span></li>
+              <li><a href="https://www.dxatlas.com/RttySkimServ/" target="_blank" rel="noopener noreferrer">RTTY Skimmer Server</a><span>স্বয়ংক্রিয়ভাবে রেডিওতেলেটিপ স্পট তৈরি করে।</span></li>
+              <li><a href="https://github.com/HagaleTechnologies/manta" target="_blank" rel="noopener noreferrer">manta</a><span>ওপেন সোর্স ওয়াইডবেন্ড মর্স স্কিমার আরবিএন-সংগত আউটপুট সহ।</span></li>
+              <li><a href="https://github.com/alexranaldi/CWSL_DIGI" target="_blank" rel="noopener noreferrer">CWSL_DIGI</a><span>ডিজিটাল সিগন্যালগুলি ডিকোড করে এবং আরবিএন অ্যাগ্রাগ্রেটরকে এফটি৪ এবং এফটি৮ রিপোর্ট সরবরাহ করতে পারে।</span></li>
+              <li><a href="https://beta.reversebeacon.net/pages/Aggregator%2B34" target="_blank" rel="noopener noreferrer">RBN Aggregator</a><span>RBN-এ ডিকোডার রিপোর্ট সংগ্রহ, ফিল্টার এবং আপলোড করে।</span></li>
+              <li><a href="https://www.dxcluster.info/dxcsoft.htm" target="_blank" rel="noopener noreferrer">WPXLOC.RAW</a><span>ক্লাসিক ক্লাস্টার সফটওয়্যার জন্য কলসাইন প্রিফিক্স এবং দেশের রেফারেন্স ডেটা।</span></li>
+            </ul>
+          </article>
+          <article class="software-card">
+            <h3>ডেস্কটপ ক্লায়েন্ট এবং লগার</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://cccluster.info/" target="_blank" rel="noopener noreferrer">CC User</a><span>গ্রাফিকাল ফিল্টার এবং লগার ইন্টিগ্রেশন সহ উইন্ডোজ ক্লায়েন্ট।</span></li>
+              <li><a href="https://www.w1hkj.org/flcluster-help/" target="_blank" rel="noopener noreferrer">flcluster</a><span>W1HKJ থেকে ডেডিকেটেড Telnet ক্লায়েন্ট।</span></li>
+              <li><a href="https://www.dxlabsuite.com/spotcollector/" target="_blank" rel="noopener noreferrer">DXLab SpotCollector</a><span>বিভিন্ন ফিড থেকে রিপোর্ট সংগ্রহ ও ফিল্টার করে।</span></li>
+              <li><a href="https://n1mmwp.hamdocs.com/appendices/dx-clusters/" target="_blank" rel="noopener noreferrer">N1MM Logger+</a><span>একটি গ্রুপ-ফুড ব্যান্ড মানচিত্র সহ প্রতিযোগিতা লগার।</span></li>
+              <li><a href="https://www.hamradiodeluxe.com/features/logbook/" target="_blank" rel="noopener noreferrer">Ham Radio Deluxe Logbook</a><span>কলসাইন অনুসন্ধান এবং রেডিও সুরকরণ সহ ক্লাস্টার প্রদর্শন।</span></li>
+              <li><a href="https://www.log4om.com/" target="_blank" rel="noopener noreferrer">Log4OM</a> এবং <a href="https://www.dogparksoftware.com/MacLoggerDX.html" target="_blank" rel="noopener noreferrer">MacLoggerDX</a><span>স্পট ডিসপ্লে এবং রিগ ইন্টিগ্রেশন সহ স্টেশন লোগার।</span></li>
+            </ul>
+          </article>
+          <article class="software-card">
+            <h3>ওয়েব স্পট এবং সতর্কতা</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://www.dxsummit.fi/" target="_blank" rel="noopener noreferrer">DX Summit</a><span>ব্রাউজার ভিত্তিক স্পট ফিড এবং স্পট অনুসন্ধান।</span></li>
+              <li><a href="https://ws.dxwatch.com/" target="_blank" rel="noopener noreferrer">DXWatch</a><span>লাইভ স্পট, স্পট সার্চ এবং পরিসংখ্যান।</span></li>
+              <li><a href="https://holycluster.iarc.org/" target="_blank" rel="noopener noreferrer">The Holy Cluster</a><span>ফিল্টার সহ ব্রাউজার ভিত্তিক স্পট প্রদর্শন।</span></li>
+              <li><a href="https://hamalert.org/about" target="_blank" rel="noopener noreferrer">HamAlert</a><span>ডিএক্স ক্লাস্টার, আরবিএন এবং অন্যান্য পরিষেবাদির মিলিত স্পটগুলির জন্য বিজ্ঞপ্তি।</span></li>
+              <li><a href="https://dxdata.io/about/" target="_blank" rel="noopener noreferrer">DX Data</a><span>বিভিন্ন ফিড সহ ওয়েব ভিত্তিক স্পট প্রদর্শন এবং লগবুক।</span></li>
+              <li><a href="https://spothole.app/" target="_blank" rel="noopener noreferrer">Spothole</a><span>ওয়েব প্রদর্শন এবং এপিআই এর জন্য ডিএক্স ক্লাস্টার এবং বহিরঙ্গন প্রোগ্রাম স্পট একত্রিত করে।</span></li>
+            </ul>
+            <p class="source-line"><a href="https://www.dxcluster.info/WebDXCluster/webcluster.htm" target="_blank" rel="noopener noreferrer">আরও ওয়েব ক্লাস্টার <span aria-hidden="true">↗</span></a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="connect" class="section connect" aria-labelledby="connect-title">
+      <div class="container connect-layout">
+        <div>
+          <p class="eyebrow">শুরু করুন</p>
+          <h2 id="connect-title">একটি নোডে সংযোগ করুন</h2>
+          <ol class="connect-steps">
+            <li>একটি নোড চয়ন করুন। Telnet ডিরেক্টরিতে তার হোস্ট নাম এবং পোর্ট খুঁজুন। আপনার ব্রাউজারে ব্রাউজ করার জন্য, DX Summit এর মতো একটি ওয়েব স্পটিং পরিষেবা খুলুন।</li>
+            <li>আপনার ক্লায়েন্টের সাথে যোগাযোগ করুন। আপনার লগার বা Telnet ক্লায়েন্টের মধ্যে হোস্ট নাম এবং পোর্ট লিখুন। লগইন প্রম্পটে, আপনার নিজের কলসাইন লিখুন এবং নোডের নির্দেশাবলী অনুসরণ করুন।</li>
+            <li>রিপোর্ট পড়ুন ও ফিল্টার করুন। সাম্প্রতিক রিপোর্টের তালিকা দেখতে <code>show/dx</code> বা <code>sh/dx</code> ব্যবহার করুন। নোডে কোন কমান্ড আছে তা জানতে <code>help</code> ব্যবহার করুন। কিছু নোড রিপোর্ট গ্রহণের আগে নিবন্ধন চায়।</li>
+          </ol>
+          <div class="connect-actions">
+            <a class="button button-primary" href="https://www.dxcluster.info/telnet/" target="_blank" rel="noopener noreferrer">Telnet নোড খুঁজুন <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://wiki.dxcluster.org/wiki/How_to_connect" target="_blank" rel="noopener noreferrer">DXSpider সংযোগ গাইড <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <aside class="quick-reference" aria-labelledby="reference-title">
+          <h3 id="reference-title">DXSpider দ্রুত রেফারেন্স</h3>
+          <div class="command-example"><code>telnet dxc.hamserve.uk 7300</code></div>
+          <dl class="command-list">
+            <div><dt><code>show/dx</code></dt><dd>সাম্প্রতিক স্থানগুলো তালিকাভুক্ত করুন।</dd></div>
+            <div><dt><code>dx &lt;kHz&gt; &lt;call&gt; [comment]</code></dt><dd>একটি বায়ু পর্যবেক্ষণ জমা দিন।</dd></div>
+            <div><dt><code>set/skimmer</code></dt><dd>অটোমেটেড স্কিমার রিসিভার থেকে রিপোর্ট সক্ষম করুন যেখানে নোড তাদের বহন করে।</dd></div>
+            <div><dt><code>bye</code></dt><dd>সংযোগ বন্ধ করো।</dd></div>
+          </dl>
+          <p class="source-line"><a href="https://www.dxcluster.org/usermanual_en-12.html" target="_blank" rel="noopener noreferrer">DXSpider কমান্ড রেফারেন্স <span aria-hidden="true">↗</span></a></p>
+        </aside>
+
+        <div class="operating-note">
+          <h3>সম্প্রচারে এবং প্রতিযোগিতার আচরণ</h3>
+          <p>কলিং বা পোস্ট করার আগে কল সিগন্যাল, ফ্রিকোয়েন্সি এবং যেকোনো বিভক্ত নির্দেশাবলী শুনুন এবং যাচাই করুন। আপনি যে স্টেশনের কথা শুনেছেন তার সাথে সম্পর্কিত মন্তব্য রাখুন। আপনি যদি প্রতিযোগিতায় অংশগ্রহণ করেন, তাহলে আপনার প্রবেশের শ্রেণীতে ক্লস্টার এবং স্কিমারের সহায়তা অনুমোদিত কিনা তা পরীক্ষা করুন। <a href="https://cqww.com/rules/" target="_blank" rel="noopener noreferrer">সিকিউ ওয়ার্ল্ড নিয়ম <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="ওয়েবসাইটের নীতিমালা">
+        <ul class="footer-links">
+          <li><a href="cookies-bn.html">কুকি</a></li>
+          <li><a href="privacy-bn.html">গোপনীয়তা</a></li>
+          <li><a href="terms-of-use-bn.html">ব্যবহারের শর্তাবলি</a></li>
+        </ul>
+      </nav>
+      <a class="back-to-top" href="#top">শীর্ষে ফিরুন <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="{{site-lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{a-field-by-field-dx-cluster-node-protocol}}">
+  <meta name="theme-color" content="#101b2d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{protocol-dx-cluster-network}}">
+  <meta property="og:description" content="{{the-original-packetcluster-peer-protocol-and-the-extensions}}">
+  <meta property="og:url" content="https://www.dxcluster.net/protocol.html">
+  <title>{{protocol-dx-cluster-network}}</title>
+  <!--site-alternates-->
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">{{skip-to-content}}</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="{{main-navigation}}">
+        <ul class="nav-list">
+          <li><a href="index.html#overview">{{overview}}</a></li>
+          <li><a href="index.html#network">{{how-it-works}}</a></li>
+          <li><a href="protocol.html" aria-current="page">{{protocol}}</a></li>
+          <li><a href="index.html#software">{{software}}</a></li>
+          <li><a class="nav-connect" href="index.html#connect">{{connect}} <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <!--site-language-picker-->
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="hero protocol-hero">
+      <div class="container">
+        <p class="eyebrow hero-eyebrow">{{dx-cluster-technical-reference}}</p>
+        <h1>{{protocol}}</h1>
+        <p class="hero-intro">{{how-peer-nodes-establish-a-link-exchange-spots}}</p>
+      </div>
+    </header>
+
+    <div class="container protocol-layout">
+      <nav class="protocol-contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">{{on-this-page}}</h2>
+        <ul>
+          <li><a href="#packetcluster">{{original-packetcluster}}</a>
+            <ul>
+              <li><a href="#framing">{{framing-and-field-notation}}</a></li>
+              <li><a href="#classic-link">{{link-setup-and-forwarding}}</a></li>
+              <li><a href="#classic-records">{{pc10-pc51-record-reference}}</a></li>
+            </ul>
+          </li>
+          <li><a href="#extensions">{{protocol-extensions}}</a>
+            <ul>
+              <li><a href="#pc61">{{pc61-spot-reports}}</a></li>
+              <li><a href="#pc9x">{{pc9x-sequencing-and-startup}}</a></li>
+              <li><a href="#pc92">{{pc92-topology}}</a></li>
+              <li><a href="#pc93">{{pc93-messaging}}</a></li>
+              <li><a href="#other-extensions">{{other-records-and-compatibility}}</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="protocol-article">
+        <section class="protocol-section" aria-labelledby="packetcluster">
+          <p class="eyebrow">{{original-protocol}}</p>
+          <h2 id="packetcluster">{{ak1a-packetcluster}}</h2>
+          <p class="protocol-lead">{{dick-newell-ak1a-designed-the-pc-protocol-for}}</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">{{original-packetcluster-appendix-preserved-in-the-clx-manual}} <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="framing">{{framing-and-field-notation}}</h3>
+          <ul class="protocol-list">
+            <li>{{record-boundary-a-legacy-record-starts-with-ascii}}</li>
+            <li>{{field-boundary-a-caret-byte-separates-fields-records}}</li>
+            <li>{{time-and-frequency-spot-frequency-is-in-khz}}</li>
+            <li>{{reading-the-formats-below-names-in-the-wire}}</li>
+          </ul>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">{{legacy-framing-and-observed-wire-formats}} <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-link">{{link-setup-and-forwarding}}</h3>
+          <p>{{the-sysops-configure-the-partner-s-callsign-protocol}}</p>
+          <p>{{in-this-receiver-led-exchange-opens-the-connection}}</p>
+          <figure class="wire-example">
+            <figcaption>{{classic-startup-and-a-ping-after-initialisation}}</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^PacketCluster^5457^~        [CR]
+GB7AAA-2 → N0XYZ-1   PC19^1^GB7AAA-2^0^5457^H5^      [CR]
+GB7AAA-2 → N0XYZ-1   PC16^GB7AAA-2^G4ABC - 1^H5^     [CR]
+GB7AAA-2 → N0XYZ-1   PC20^                            [CR]
+N0XYZ-1 → GB7AAA-2   PC19^1^N0XYZ-1^0^5457^H5^       [CR]
+N0XYZ-1 → GB7AAA-2   PC22^                            [CR]
+GB7AAA-2 → N0XYZ-1   PC51^N0XYZ-1^GB7AAA-2^1^        [CR]
+N0XYZ-1 → GB7AAA-2   PC51^GB7AAA-2^N0XYZ-1^0^        [CR]</code></pre>
+          </figure>
+          <p>{{requests-initialisation-and-identifies-the-receiver-s-software}}</p>
+          <p>{{broadcast-records-such-as-fan-out-to-eligible}}</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-3.html" target="_blank" rel="noopener noreferrer">{{clx-broadcast-hop-and-link-rules}} <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-records">{{pc10-pc51-record-reference}}</h3>
+          <p>{{these-tables-cover-all-42-record-numbers-in}}</p>
+
+          <h4 id="classic-spots">{{spots-solar-reports-and-history}}</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-spots">
+              <thead><tr><th scope="col">{{record}}</th><th scope="col">{{wire-layout-and-meaning}}</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC11</code> {{live-dx}}</th><td><code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>{{order-documented-and-used-by-dxspider-the-ak1a}} <code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>comment^<wbr>date^<wbr>utc^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>{{the-spotter-heard-the-dx-the-origin-node}}</td></tr>
+                <tr><th scope="row"><code>PC23</code> WWV</th><td><code class="wire-format">PC23^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>origin-node^<wbr>hop^~</code>{{solar-flux-and-geomagnetic-indices-followed-by-a}}</td></tr>
+                <tr><th scope="row"><code>PC25</code> {{merge-request}}</th><td><code class="wire-format">PC25^<wbr>to-node^<wbr>from-node^<wbr>dx-count^<wbr>wwv-count^</code>{{ask-a-partner-for-up-to-the-specified}}</td></tr>
+                <tr><th scope="row"><code>PC26</code> {{dx-history}}</th><td><code class="wire-format">PC26^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>node^~</code>{{one-historical-dx-record-the-original-appendix-names}}</td></tr>
+                <tr><th scope="row"><code>PC27</code> {{wwv-history}}</th><td><code class="wire-format">PC27^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>node^~</code>{{one-historical-wwv-record-the-original-appendix-names}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="wire-example">
+            <figcaption>{{the-same-dx-spot-received-and-relayed}}</figcaption>
+            <pre tabindex="0"><code>PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H5^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H4^~</code></pre>
+          </figure>
+
+          <h4 id="classic-routing">{{topology-presence-and-link-state}}</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-routing">
+              <thead><tr><th scope="col">{{record}}</th><th scope="col">{{wire-layout-and-meaning}}</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC16</code> {{user-add}}</th><td><code class="wire-format">PC16^<wbr>host-node^<wbr>{user conference here}^<wbr>…^<wbr>hop^</code>{{advertises-one-or-more-users-on-the-host}}</td></tr>
+                <tr><th scope="row"><code>PC17</code> {{user-delete}}</th><td><code class="wire-format">PC17^<wbr>user^<wbr>host-node^<wbr>hop^</code>{{withdraws-the-user-s-attachment-to-that-node}}</td></tr>
+                <tr><th scope="row"><code>PC18</code> {{request-init}}</th><td><code class="wire-format">PC18^<wbr>software-description^<wbr>compat-version^~</code>{{starts-initialisation-the-description-is-free-text-the}}</td></tr>
+                <tr><th scope="row"><code>PC19</code> {{node-add}}</th><td><code class="wire-format">PC19^<wbr>{here^<wbr>node^<wbr>talk-flag^<wbr>compat-version}^<wbr>…^<wbr>hop^</code>{{advertises-reachable-nodes-each-node-consumes-four-caret}}</td></tr>
+                <tr><th scope="row"><code>PC20</code> {{init-done}}</th><td><code class="wire-format">PC20^</code>{{marks-the-end-of-the-caller-s-initial}}</td></tr>
+                <tr><th scope="row"><code>PC21</code> {{node-delete}}</th><td><code class="wire-format">PC21^<wbr>node^<wbr>reason^<wbr>hop^</code>{{withdraws-a-route-to-the-named-node-the}}</td></tr>
+                <tr><th scope="row"><code>PC22</code> {{config-done}}</th><td><code class="wire-format">PC22^</code>{{marks-the-end-of-the-receiver-s-initial}}</td></tr>
+                <tr><th scope="row"><code>PC24</code> {{presence}}</th><td><code class="wire-format">PC24^<wbr>user^<wbr>here^<wbr>hop^</code>{{changes-a-user-s-here-flag-to-or}}</td></tr>
+                <tr><th scope="row"><code>PC38</code> {{node-list}}</th><td><code class="wire-format">PC38^<wbr>node1,node2,…^~</code>{{connected-node-list-used-in-certain-initialisation-exchanges}}</td></tr>
+                <tr><th scope="row"><code>PC39</code> {{disconnect}}</th><td><code class="wire-format">PC39^<wbr>node^<wbr>reason^</code>{{link-level-node-removal-with-a-reason-dxspider}}</td></tr>
+                <tr><th scope="row"><code>PC50</code> {{user-count}}</th><td><code class="wire-format">PC50^<wbr>node^<wbr>users^<wbr>hop^</code>{{advertises-the-node-s-local-user-count-and}}</td></tr>
+                <tr><th scope="row"><code>PC51</code> {{ping}}</th><td><code class="wire-format">PC51^<wbr>to-node^<wbr>from-node^<wbr>flag^</code>{{requests-a-response-is-the-reply-with-the}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-messaging">{{talk-announcements-and-conference}}</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-messaging">
+              <thead><tr><th scope="col">{{record}}</th><th scope="col">{{wire-layout-and-meaning}}</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC10</code> {{talk}}</th><td><code class="wire-format">PC10^<wbr>sender^<wbr>target-or-via^<wbr>text^<wbr>bell^<wbr>recipient-slot^<wbr>origin-node^~</code>{{for-a-direct-talk-the-first-target-is}}</td></tr>
+                <tr><th scope="row"><code>PC12</code> {{announce}}</th><td><code class="wire-format">PC12^<wbr>sender^<wbr>destination^<wbr>text^<wbr>sysop-flag^<wbr>origin-node^<wbr>wx-flag^<wbr>hop^~</code>{{as-destination-broadcasts-the-announcement-a-node-callsign}}</td></tr>
+                <tr><th scope="row"><code>PC13</code> {{join-conference}}</th><td><code class="wire-format">PC13^<wbr>user^<wbr>hop^</code>{{advertises-that-the-named-user-entered-the-original}}</td></tr>
+                <tr><th scope="row"><code>PC14</code> {{leave-conference}}</th><td><code class="wire-format">PC14^<wbr>user^<wbr>hop^</code>{{advertises-that-the-same-user-left-conference-mode}}</td></tr>
+                <tr><th scope="row"><code>PC15</code> {{conference-text}}</th><td><code class="wire-format">PC15^<wbr>sender^<wbr>text^<wbr>hop^</code>{{carries-a-message-for-conference-participants-modern-group}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-mail">{{mail-bulletins-and-file-transfer}}</h4>
+          <p>{{the-source-opens-a-transfer-with-the-destination}}</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-mail">
+              <thead><tr><th scope="col">{{record}}</th><th scope="col">{{wire-layout-and-meaning}}</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC28</code> {{subject}}</th><td><code class="wire-format">PC28^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>sender^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^~</code>{{proposes-a-message-transfer-marks-private-mail-and}}</td></tr>
+                <tr><th scope="row"><code>PC29</code> {{text-line}}</th><td><code class="wire-format">PC29^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>text^~</code>{{carries-one-body-line-to-the-destination-a}}</td></tr>
+                <tr><th scope="row"><code>PC30</code> {{subject-ack}}</th><td><code class="wire-format">PC30^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>{{accepts-the-header-and-supplies-the-stream-number}}</td></tr>
+                <tr><th scope="row"><code>PC31</code> {{text-ack}}</th><td><code class="wire-format">PC31^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>{{acknowledges-a-block-of-body-lines-and-permits}}</td></tr>
+                <tr><th scope="row"><code>PC32</code> {{end-text}}</th><td><code class="wire-format">PC32^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>{{signals-that-the-sender-has-finished-transmitting-the}}</td></tr>
+                <tr><th scope="row"><code>PC33</code> {{end-ack}}</th><td><code class="wire-format">PC33^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>{{returns-the-final-acknowledgement-to-the-sender}}</td></tr>
+                <tr><th scope="row"><code>PC40</code> {{file-forward}}</th><td><code class="wire-format">PC40^<wbr>to-node^<wbr>from-node^<wbr>filename^<wbr>bulletin-flag^<wbr>lines^</code>{{opens-a-file-transfer-by-name-the-flag}}</td></tr>
+                <tr><th scope="row"><code>PC42</code> {{abort}}</th><td><code class="wire-format">PC42^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>{{terminates-the-identified-in-progress-transfer}}</td></tr>
+                <tr><th scope="row"><code>PC43</code> {{external-mail}}</th><td><code class="wire-format">PC43^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^<wbr>line-count^~</code>{{original-external-mail-subject-record-its-documented-layout}}</td></tr>
+                <tr><th scope="row"><code>PC49</code> {{bulletin-delete}}</th><td><code class="wire-format">PC49^<wbr>sender^<wbr>subject^<wbr>hop^~</code>{{distributes-a-deletion-request-for-the-identified-bulletin}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-services">{{remote-services-and-user-data}}</h4>
+          <p>{{these-records-address-a-node-or-distribute-user}}</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-services">
+              <thead><tr><th scope="col">{{record}}</th><th scope="col">{{wire-layout-and-meaning}}</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC34</code> {{command}}</th><td><code class="wire-format">PC34^<wbr>to-node^<wbr>from-node^<wbr>command^~</code>{{legacy-request-to-execute-an-authorised-remote-command}}</td></tr>
+                <tr><th scope="row"><code>PC35</code> {{command-reply}}</th><td><code class="wire-format">PC35^<wbr>to-node^<wbr>from-node^<wbr>output^~</code>{{returns-command-output-to-the-requesting-node}}</td></tr>
+                <tr><th scope="row"><code>PC36</code> {{show-command}}</th><td><code class="wire-format">PC36^<wbr>to-node^<wbr>from-node^<wbr>show-command^~</code>{{requests-a-remote-display-or-query-dxspider-dispatches}}</td></tr>
+                <tr><th scope="row"><code>PC37</code> {{database-action}}</th><td><code class="wire-format">PC37^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>command^~</code>{{the-original-appendix-labels-it-as-a-command}}</td></tr>
+                <tr><th scope="row"><code>PC41</code> {{user-info}}</th><td><code class="wire-format">PC41^<wbr>user^<wbr>type^<wbr>value^<wbr>hop^~</code>{{publishes-a-property-of-a-callsign-dxspider-interprets}}</td></tr>
+                <tr><th scope="row"><code>PC44</code> {{database-query}}</th><td><code class="wire-format">PC44^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>database^<wbr>key^<wbr>user^</code>{{requests-a-key-in-the-database-identified-by}}</td></tr>
+                <tr><th scope="row"><code>PC45</code> {{query-result}}</th><td><code class="wire-format">PC45^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>result^~</code>{{returns-data-for-the-request-stream-the-current}}</td></tr>
+                <tr><th scope="row"><code>PC46</code> {{query-complete}}</th><td><code class="wire-format">PC46^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>{{marks-the-end-of-results-for-the-stream}}</td></tr>
+                <tr><th scope="row"><code>PC47</code> {{database-update}}</th><td><code class="wire-format">PC47^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>database^<wbr>key^<wbr>stream^<wbr>type^</code>{{original-database-update-record-the-last-type-slot}}</td></tr>
+                <tr><th scope="row"><code>PC48</code> {{user-database}}</th><td><code class="wire-format">PC48^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>qualifier^<wbr>key^<wbr>user^</code>{{uses-the-same-field-order-as-for-a}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">{{ak1a-record-list-and-clx-support-matrix}} <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">{{dxspider-record-generators}} <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXMsg.pm" target="_blank" rel="noopener noreferrer">{{dxspider-mail-state-machine}} <span aria-hidden="true">↗</span></a></p>
+        </section>
+
+        <section class="protocol-section" aria-labelledby="extensions">
+          <p class="eyebrow">{{later-protocol-extensions}}</p>
+          <h2 id="extensions">{{extended-spots-and-pc9x-routing}}</h2>
+          <p class="protocol-lead">{{cc-cluster-added-address-metadata-to-spots-dxspider}}</p>
+
+          <h3 id="pc61">{{pc61-spot-reports}}</h3>
+          <p>{{lee-sawkins-ve7cc-introduced-it-follows-the-widely}}</p>
+          <figure class="wire-example">
+            <figcaption>{{pc61-on-a-capable-link-and-pc11-on}}</figcaption>
+            <pre tabindex="0"><code>PC61^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^192.0.2.17^H4^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H3^</code></pre>
+          </figure>
+          <p>{{in-this-dxspider-style-downgrade-the-relay-removes}}</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">{{pc61-and-pc9x-protocol-notes}} <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProt.pm" target="_blank" rel="noopener noreferrer">{{dxspider-spot-forwarding}} <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc9x">{{pc9x-sequencing-and-startup}}</h3>
+          <p>{{routing-and-messaging-frames-begin-with-the-origin}}</p>
+          <p>{{a-node-keys-sequence-and-duplicate-state-to}}</p>
+          <figure class="wire-example">
+            <figcaption>{{illustrative-dxspider-startup-based-on-the-published-peer}}</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^DXSpider Version: 1.57 Build: 569 pc9x^5457^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320^A^^5N0XYZ-1^H99^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320.01^K^5GB7AAA-2:5457:569^1^1^H99^
+GB7AAA-2 → N0XYZ-1   PC20^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320^A^^5GB7AAA-2^H99^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320.01^K^5N0XYZ-1:5457:569^1^0^H99^
+N0XYZ-1 → GB7AAA-2   PC22^</code></pre>
+          </figure>
+          <p>{{the-receiver-advertises-capability-in-in-this-dxspider}}</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">{{documented-dxspider-startup-trace}} <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">{{current-sequence-and-handshake-logic}} <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc92">{{pc92-topology-and-keepalives}}</h3>
+          <p>{{each-modern-node-originates-its-own-view-of}}</p>
+
+          <h4 id="pc92-actions">{{pc92-subtypes-and-field-order}}</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="pc92-actions">
+              <thead><tr><th scope="col">{{subtype}}</th><th scope="col">{{wire-layout-and-meaning}}</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>A</code> {{add}}</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>A^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>{{add-or-refresh-the-listed-attachments-for-the}}</td></tr>
+                <tr><th scope="row"><code>C</code> {{snapshot}}</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>C^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>{{full-configuration-for-the-subject-s-advertised-membership}}</td></tr>
+                <tr><th scope="row"><code>D</code> {{delete}}</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>D^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>{{withdraws-the-specified-attachments-other-sources-can-still}}</td></tr>
+                <tr><th scope="row"><code>K</code> {{keepalive}}</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>K^<wbr>node-object^<wbr>node-count^<wbr>user-count[^<wbr>address][^<wbr>build-id]^<wbr>hop^</code>{{refreshes-liveness-and-provides-counts-and-optional-software}}</td></tr>
+                <tr><th scope="row"><code>F</code> {{find}}</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>F^<wbr>requester^<wbr>target^<wbr>hop^</code>{{optional-dxspider-route-finding-request-support-differs-between}}</td></tr>
+                <tr><th scope="row"><code>R</code> {{find-reply}}</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>R^<wbr>recipient^<wbr>target^<wbr>route-flag^<wbr>ping-ms^<wbr>hop^</code>{{optional-reply-returning-the-reported-route-and-latency}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>{{the-relay-slot-and-node-or-user-objects}}</h4>
+          <p>{{for-and-the-field-immediately-after-the-subtype}}</p>
+          <p>{{an-object-starts-with-one-digit-that-encodes}}</p>
+          <p>{{in-dxspider-a-c-d-records-an-object}}</p>
+          <figure class="wire-example">
+            <figcaption>{{native-snapshot-user-changes-classic-peer-snapshot-and}}</figcaption>
+            <pre tabindex="0"><code>PC92^GB7AAA-2^52321^C^^5GB7AAA-2:5457^5N0XYZ-1^1G4ABC:2001,db8,,17^H99^
+PC92^GB7AAA-2^52322^A^^1G4DEF^H99^
+PC92^GB7AAA-2^52323^D^^1G4ABC^H99^
+PC92^GB7AAA-2^52324^C^7W1XYZ-3:5457^1K1XYZ^H99^
+PC92^GB7AAA-2^52325^K^5GB7AAA-2:5457:940^2^1^^mojo/example^H99^</code></pre>
+          </figure>
+          <p>{{the-first-line-gives-s-own-snapshot-the}}</p>
+          <p>{{periodic-records-reconcile-missed-changes-and-records-carry}}</p>
+          <p class="source-line"><a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">{{pc92-generators-and-field-layouts}} <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">{{pc92-decoding-and-topology-handling}} <span aria-hidden="true">↗</span></a> · <a href="https://wiki.dxcluster.org/wiki/DXSpider_Variables_Reference" target="_blank" rel="noopener noreferrer">{{dxspider-timing-variables}} <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc93">{{pc93-talk-announcements-and-chat}}</h3>
+          <code class="wire-format">PC93^<wbr>origin^<wbr>id^<wbr>destination^<wbr>sender^<wbr>via^<wbr>text[^<wbr>original-node][^<wbr>sender-ip]^<wbr>hop^</code>
+          <p>{{and-identify-the-pc9x-envelope-the-destination-determines}}</p>
+          <p>{{the-published-pc93-notes-specify-for-a-caret}}</p>
+          <p>{{a-peer-can-deliver-the-message-to-its}}</p>
+          <figure class="wire-example">
+            <figcaption>{{directed-talk-a-broadcast-with-an-address-and}}</figcaption>
+            <pre tabindex="0"><code>PC93^GB7AAA-2^52330^K1XYZ^G4ABC^*^Are you on 20m?^H99^
+PC93^GB7AAA-2^52331^*^G4ABC^*^Club net at 1800Z^^192.0.2.17^H99^
+PC93^GB7AAA-2^52332^#9000^G4ABC^*^#27 Good evening^H99^</code></pre>
+          </figure>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">{{published-pc93-definitions}} <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">{{mojo-pc93-generator}} <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="other-extensions">{{other-records-and-implementation-differences}}</h3>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="other-extensions">
+              <thead><tr><th scope="col">{{record}}</th><th scope="col">{{wire-layout-and-meaning}}</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC73</code> WCY</th><td><code class="wire-format">PC73^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>expected-k^<wbr>sunspots^<wbr>solar-activity^<wbr>geomagnetic-field^<wbr>aurora^<wbr>reporter^<wbr>origin-node^<wbr>hop^</code>{{extended-propagation-bulletin-compared-with-the-wwv-record}}</td></tr>
+                <tr><th scope="row"><code>PC75</code> {{opaque}}</th><td>{{the-packet-summary-does-not-define-the-payload}}</td></tr>
+                <tr><th scope="row"><code>PC84</code> / <code>PC85</code> {{clx-commands}}</th><td><code class="wire-format">PC84^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>command^~<br>PC85^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>output^~</code>{{clx-remote-command-request-and-reply-the-user}}</td></tr>
+                <tr><th scope="row"><code>PC91</code> {{spot-variant}}</th><td><code class="wire-format">PC91^<wbr>origin^<wbr>id^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>address^<wbr>hop^~</code>{{dxspider-has-a-timestamped-spot-generator-and-can}}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="protocol-list">
+            <li>{{dxspider-negotiates-pc9x-per-peer-modern-sessions-use}}</li>
+            <li>{{cc-cluster-originated-pc61-and-also-has-modern}}</li>
+            <li>{{ar-cluster-6-6-offers-a-pcxx-pc9x}}</li>
+            <li>{{gocluster-documents-pc92-a-c-d-k-and}}</li>
+          </ul>
+          <p class="source-line"><a href="https://www.g4ifb.com/CC_User_Manual.pdf#page=8" target="_blank" rel="noopener noreferrer">{{cc-user-wire-format-overview}} <span aria-hidden="true">↗</span></a> · <a href="https://www.arcluster.org/sysop-guide/" target="_blank" rel="noopener noreferrer">{{ar-cluster-peer-modes}} <span aria-hidden="true">↗</span></a> · <a href="https://github.com/N2WQ/GoCluster/blob/main/peer/README.md" target="_blank" rel="noopener noreferrer">{{gocluster-peering-reference}} <span aria-hidden="true">↗</span></a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!--site-footer-->
+</body>
+</html>

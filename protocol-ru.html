@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ссылка на протокол узлов кластера DX по полю, охватывающая оригинальные записи AK1A PC10PC51 и новейшие расширения PC61, PC92 и PC93.">
+  <meta name="theme-color" content="#101b2d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Протокол DX Cluster Network">
+  <meta property="og:description" content="Оригинальный протокол PacketCluster и расширения, используемые DXSpider, CC Cluster, AR-Cluster и другими узлами.">
+  <meta property="og:url" content="https://www.dxcluster.net/protocol-ru.html">
+  <title>Протокол DX Cluster Network</title>
+  <link rel="canonical" href="https://www.dxcluster.net/protocol-ru.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/protocol-zh-hans.html">
+  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/protocol-es.html">
+  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/protocol.html">
+  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/protocol-hi.html">
+  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/protocol-pt.html">
+  <link rel="alternate" hreflang="bn" href="https://www.dxcluster.net/protocol-bn.html">
+  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/protocol-pa.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/protocol-ru.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/protocol-ja.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/protocol-tr.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dxcluster.net/protocol-fr.html">
+  <link rel="alternate" hreflang="de" href="https://www.dxcluster.net/protocol-de.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.dxcluster.net/protocol.html">
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="ru.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="ru.html#overview">Обзор</a></li>
+          <li><a href="ru.html#network">Как это работает</a></li>
+          <li><a href="protocol-ru.html" aria-current="page">Протокол</a></li>
+          <li><a href="ru.html#software">Программы</a></li>
+          <li><a class="nav-connect" href="ru.html#connect">Подключение <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Язык </span><span lang="ru">Русский</span></summary>
+        <ul>
+          <li><a href="protocol-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="protocol-es.html" lang="es" hreflang="es">Español</a></li>
+          <li><a href="protocol.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="protocol-hi.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+          <li><a href="protocol-pt.html" lang="pt" hreflang="pt">Português</a></li>
+          <li><a href="protocol-bn.html" lang="bn" hreflang="bn">বাংলা</a></li>
+          <li><a href="protocol-pa.html" lang="pa-Guru" hreflang="pa-Guru">ਪੰਜਾਬੀ</a></li>
+          <li><a href="protocol-ru.html" lang="ru" hreflang="ru" aria-current="page">Русский</a></li>
+          <li><a href="protocol-ja.html" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="protocol-tr.html" lang="tr" hreflang="tr">Türkçe</a></li>
+          <li><a href="protocol-fr.html" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="protocol-de.html" lang="de" hreflang="de">Deutsch</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="hero protocol-hero">
+      <div class="container">
+        <p class="eyebrow hero-eyebrow">Техническая справка кластера DX</p>
+        <h1>Протокол</h1>
+        <p class="hero-intro">Как узлы устанавливают связь, обмениваются DX-спотами и отслеживают маршруты, от исходных записей PacketCluster AK1A до расширений PC9x, введённых в DXSpider.</p>
+      </div>
+    </header>
+
+    <div class="container protocol-layout">
+      <nav class="protocol-contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">На этой странице</h2>
+        <ul>
+          <li><a href="#packetcluster">Исходный PacketCluster</a>
+            <ul>
+              <li><a href="#framing">Границы записей и обозначения полей</a></li>
+              <li><a href="#classic-link">Установка связи и пересылка</a></li>
+              <li><a href="#classic-records">Справочник записей PC10–PC51</a></li>
+            </ul>
+          </li>
+          <li><a href="#extensions">Расширения протокола</a>
+            <ul>
+              <li><a href="#pc61">DX-споты PC61</a></li>
+              <li><a href="#pc9x">Последовательность и запуск PC9x</a></li>
+              <li><a href="#pc92">Топология PC92</a></li>
+              <li><a href="#pc93">Сообщения PC93</a></li>
+              <li><a href="#other-extensions">Другие записи и совместимость</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="protocol-article">
+        <section class="protocol-section" aria-labelledby="packetcluster">
+          <p class="eyebrow">Исходный протокол</p>
+          <h2 id="packetcluster">PacketCluster от AK1A</h2>
+          <p class="protocol-lead">Дик Ньюэлл, AK1A, разработал протокол PC для узлов, связанных пакетной радиосвязью. Его текстовые записи до сих пор служат общей основой обмена DX-спотами между разными программами. Поддержка исходных функций конференций, почты, баз данных и администрирования зависит от реализации.</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">Оригинальное приложение PacketCluster, сохраненное в руководстве CLX <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="framing">Границы записей и обозначения полей</h3>
+          <ul class="protocol-list">
+            <li>Граница записи. Классическая запись начинается с символов ASCII <code>PC</code> и двух цифр. На исходном пакетном канале в каждом пакете передаётся одна запись, завершаемая возвратом каретки (<code>CR</code>, байт <code>0x0D</code>). При чтении из TCP можно получить часть записи или несколько записей сразу. Учитывайте принятые на данном канале окончания строк, включая <code>CRLF</code>, если оно используется. Обрабатывайте согласование Telnet отдельно от содержимого записи.</li>
+            <li>Полевая граница. Символ сепаратора (<code>^</code>, байт <code>0x5E</code>) разделяет поля. Записи обычно заканчиваются либо <code>^</code>, либо <code>^~</code> внутри линии. <code>^^</code> имеет пустое поле между символами разделителя. У <code>^ ^</code> есть одно пространство. Голая тильда может быть частью комментариев по отчетам DX в текущих реализациях, поэтому ее позиция имеет значение.</li>
+            <li>Время и частота. Плотная частота в кГц, обычно с одной десятичной на старых ссылках. Временные марки на местах обычно используют <code>DD-Mon-YYYY</code> и <code>HHMMZ</code> в UTC. DXSpider добавляет лидирующее пространство в однозначные дни, как в <code>␠7-Dec-2026</code>, где <code>␠</code> представляет собой пространство ASCII. Солнечные записи содержат дату и час с <code>00</code> до <code>23</code> UTC. Знак звонка узла может включать SSID, например <code>GB7AAA-2</code>.</li>
+            <li>Читайте ниже. Названия в расписании проводов представляют собой значения. Группа брекетов повторяет слоты, квадратные брекеты обозначают опциональные части, а эллипса означает повторять предыдущую группу. Эти обозначения никогда не появляются в передаваемой записи. <code>hop</code> записывается как <code>H</code>, за которым следует десятичное число.</li>
+          </ul>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Старые рамки и наблюдаемые форматы проводов <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-link">Установка связи и пересылка</h3>
+          <p>Администраторы узлов конфигурируют знак вызова, протокол и путь соединения партнера. На TCP/Telnet-связи call node может потребоваться заполнить запрос на callsign и пароль. Принимающий сервер должен признать сессию равным. Нормальный логин пользователя получает запрос кластера и передачу отчетов DX.</p>
+          <p>В этом обмене, возглавляемом получателем, <code>GB7AAA-2</code> открывает соединение, а <code>N0XYZ-1</code> его принимает. Стрелы и маркеры <code>CR</code> отмечают пример.</p>
+          <figure class="wire-example">
+            <figcaption>Классический старт и пинг после инициализации</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^PacketCluster^5457^~        [CR]
+GB7AAA-2 → N0XYZ-1   PC19^1^GB7AAA-2^0^5457^H5^      [CR]
+GB7AAA-2 → N0XYZ-1   PC16^GB7AAA-2^G4ABC - 1^H5^     [CR]
+GB7AAA-2 → N0XYZ-1   PC20^                            [CR]
+N0XYZ-1 → GB7AAA-2   PC19^1^N0XYZ-1^0^5457^H5^       [CR]
+N0XYZ-1 → GB7AAA-2   PC22^                            [CR]
+GB7AAA-2 → N0XYZ-1   PC51^N0XYZ-1^GB7AAA-2^1^        [CR]
+N0XYZ-1 → GB7AAA-2   PC51^GB7AAA-2^N0XYZ-1^0^        [CR]</code></pre>
+          </figure>
+          <p><code>PC18</code> запрашивает инициализацию и идентифицирует программное обеспечение или версию совместимости получателя. Звонок отправляет конфигурацию, которую ему разрешено делиться, и закрывает фазу с <code>PC20</code>. Приемник отправляет свою конфигурацию и <code>PC22</code>. Баннеры, дополнительные записи и объем обмененной топологии варьируются в зависимости от программного обеспечения и политики ссылки. Затем <code>PC51</code> может проверить доступность независимо от количества пользователей.</p>
+          <p>Записи трансляции, такие как <code>PC11</code>, распространяются на соответствующие ссылки. Реле обычно оставляет исходную станцию и узел отчета на месте, исключает входную ссылку и уменьшает количество оставшихся сетевых переходов. Несколько оставшихся сетевых переходов нуля не дают дальнейшего охвата вещания. Узлы также могут выбрасывать дубликаты или фильтровать по типу сообщения. Направленный трафик, такой как разговор, почта или пинг, следует по доступному маршруту в направлении назначения. Ранний протокол рекламировал вид каждого узла доступных станций и лучше всего работал с деревом ссылок. Когда несколько путей распространяли устаревшие или противоречивые объявления, два узла могли не согласиться на то, был ли третий узел уже доступен.</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-3.html" target="_blank" rel="noopener noreferrer">Правила трансляции CLX, хопа и ссылки <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-records">Справочник записей PC10–PC51</h3>
+          <p>Эти таблицы охватывают все 42 номера записей в первоначально опубликованном приложении. В случаях, когда это приложение и последующие внедрения отличаются друг от друга, схемы помечаются на этикетке. В адресованных документах <code>to-node</code> и <code>from-node</code> определяются местонахождение и источник указанного документа. Ответы обычно их отворачивают.</p>
+
+          <h4 id="classic-spots">Место, солнечные отчеты и история</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-spots">
+              <thead><tr><th scope="col">Запись</th><th scope="col">Формат передачи и назначение</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC11</code> Прямой DX</th><td><code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>Заказ, документированный и используемый DXSpider. Отпечатки приложения AK1A <code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>comment^<wbr>date^<wbr>utc^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>СМИ услышали DX. Узлы происхождения признали отчет и остаются такими же, как отчеты DX пересекают другие узлы.</td></tr>
+                <tr><th scope="row"><code>PC23</code> WWV</th><td><code class="wire-format">PC23^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>origin-node^<wbr>hop^~</code>Солнечный поток и геомагнитные индексы, за которыми следует текстовый прогноз и станция и узел, которые сообщили об этом.</td></tr>
+                <tr><th scope="row"><code>PC25</code> Запрос о слиянии</th><td><code class="wire-format">PC25^<wbr>to-node^<wbr>from-node^<wbr>dx-count^<wbr>wwv-count^</code>Спросите партнера до указанного количества недавних записей DX и WWV. Нулевой подсчет пропустит класс. Уз может использовать этот обмен для заполнения пробелов после утраченной связи.</td></tr>
+                <tr><th scope="row"><code>PC26</code> История DX</th><td><code class="wire-format">PC26^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>node^~</code>Одна историческая запись DX. Первоначальное приложение называет последний участок пунктом назначения. DXSpider принимает форму, заканчивающую <code>^node^ ^~</code> с резервированным пространством после этого слота, и его управляющий слиянием ставит там просителя. Интерпретируйте его в контексте диалекта слияния и перемещения.</td></tr>
+                <tr><th scope="row"><code>PC27</code> История WWV</th><td><code class="wire-format">PC27^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>node^~</code>Один исторический WWV запись. Оригинальное приложение называет финальный слот как место назначения. DXSpider генерированный ответ использует запрос там и добавляет то же пространственное поле, что и <code>PC26</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="wire-example">
+            <figcaption>Тот же отчет о приеме DX , полученный и переданный</figcaption>
+            <pre tabindex="0"><code>PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H5^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H4^~</code></pre>
+          </figure>
+
+          <h4 id="classic-routing">Топология, присутствие и состояние связи</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-routing">
+              <thead><tr><th scope="col">Запись</th><th scope="col">Формат передачи и назначение</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC16</code> Добавить пользователя</th><td><code class="wire-format">PC16^<wbr>host-node^<wbr>{user conference here}^<wbr>…^<wbr>hop^</code>Объявляет одного или нескольких пользователей на хосте. Каждый тупль - это однообразное поле символов разделителя с тремя значениями, разделенными пространством. Конференция <code>*</code> для конференции или <code>-</code> в противном случае. Присутствие - это <code>1</code> для здесь или <code>0</code> для далеко.</td></tr>
+                <tr><th scope="row"><code>PC17</code> Удаление пользователем</th><td><code class="wire-format">PC17^<wbr>user^<wbr>host-node^<wbr>hop^</code>Выводит прикрепление пользователя к этому узлу. Некоторые резюме меняют первые две этикетки. Приложка AK1A и генератор DXSpider обоих ставят пользователя на первое место.</td></tr>
+                <tr><th scope="row"><code>PC18</code> Запрос init</th><td><code class="wire-format">PC18^<wbr>software-description^<wbr>compat-version^~</code>Начинается инициализация. Описание бесплатное. Цифровая версия указывает на совместимость. Позже баннеры могут содержать токены возможностей и могут заканчиваться символом разделителя.</td></tr>
+                <tr><th scope="row"><code>PC19</code> Добавление узлов</th><td><code class="wire-format">PC19^<wbr>{here^<wbr>node^<wbr>talk-flag^<wbr>compat-version}^<wbr>…^<wbr>hop^</code>Объявляет доступные узлы. Каждый узел потребляет четыре поля, разделенные символом разделения. Повторяйте четыре поля для каждого узла и поставьте одно поле скольжения в конце.</td></tr>
+                <tr><th scope="row"><code>PC20</code> Сделано.</th><td><code class="wire-format">PC20^</code>Отмечает конец первоначальной конфигурации заказчика в вышеуказанном обмене.</td></tr>
+                <tr><th scope="row"><code>PC21</code> Удаление узлов</th><td><code class="wire-format">PC21^<wbr>node^<wbr>reason^<wbr>hop^</code>Выводит маршрут к названному узлу. Поле причины - это текст.</td></tr>
+                <tr><th scope="row"><code>PC22</code> Конфигурация выполнена</th><td><code class="wire-format">PC22^</code>Отмечает конец первоначальной конфигурации приемника и завершает вышеуказанный обмен.</td></tr>
+                <tr><th scope="row"><code>PC24</code> Присутствие</th><td><code class="wire-format">PC24^<wbr>user^<wbr>here^<wbr>hop^</code>Изменяет флаг пользователя s здесь на <code>1</code> или <code>0</code> без удаления пользователя из узла.</td></tr>
+                <tr><th scope="row"><code>PC38</code> Список узлов</th><td><code class="wire-format">PC38^<wbr>node1,node2,…^~</code>Список подключенных узлов, используемых в некоторых биржах инициализации. Первоначальное приложение показывает поле, разделенное кометой. У DXSpider также есть генератор, который соединяет звонки с символами сепаратора.</td></tr>
+                <tr><th scope="row"><code>PC39</code> Отключение</th><td><code class="wire-format">PC39^<wbr>node^<wbr>reason^</code>Удаление узлов на уровне ссылки с причиной. Генератор DXSpider может присоединить поле подсказки.</td></tr>
+                <tr><th scope="row"><code>PC50</code> Количество пользователей</th><td><code class="wire-format">PC50^<wbr>node^<wbr>users^<wbr>hop^</code>Объявляет локальное количество пользователей узла и служит периодическим сигналом жизнеспособности в некоторых реализациях. У счетов нет списка звонков.</td></tr>
+                <tr><th scope="row"><code>PC51</code> Пинг</th><td><code class="wire-format">PC51^<wbr>to-node^<wbr>from-node^<wbr>flag^</code><code>1</code> требует ответа. <code>0</code> - ответ, с обменом узлов. Уз может отправлять пинг в непосредственно связанный или маршрутизированный пункт назначения.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-messaging">Выступления, объявления и конференция</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-messaging">
+              <thead><tr><th scope="col">Запись</th><th scope="col">Формат передачи и назначение</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC10</code> Поговорите .</th><td><code class="wire-format">PC10^<wbr>sender^<wbr>target-or-via^<wbr>text^<wbr>bell^<wbr>recipient-slot^<wbr>origin-node^~</code>Для прямой беседы первой целью является получатель, а последующее место для получателя пусто, обычно одно пространство. При узле via первой целью является тот узел, а последнее отверстие - конечный получатель. В приложении документация называется <code>1</code> или <code>0</code>. DXSpider излучает <code>*</code> в этом слоте.</td></tr>
+                <tr><th scope="row"><code>PC12</code> Объявление</th><td><code class="wire-format">PC12^<wbr>sender^<wbr>destination^<wbr>text^<wbr>sysop-flag^<wbr>origin-node^<wbr>wx-flag^<wbr>hop^~</code><code>*</code> как пункт назначения передает объявление. К нему направляет узельный сигнал. DXSpider использует <code>*</code> в флаге sysop для объявлений sysop, пространство для обычных объявлений и <code>1</code> в фляге погоды для погодного трафика.</td></tr>
+                <tr><th scope="row"><code>PC13</code> Присоединяйтесь к конференции</th><td><code class="wire-format">PC13^<wbr>user^<wbr>hop^</code>Объявления о том, что пользователь по имени вошел в оригинальный режим чата конференции.</td></tr>
+                <tr><th scope="row"><code>PC14</code> Выездная конференция</th><td><code class="wire-format">PC14^<wbr>user^<wbr>hop^</code>Реклама о том, что тот же пользователь покинул режим чат-конференции.</td></tr>
+                <tr><th scope="row"><code>PC15</code> Текст конференции</th><td><code class="wire-format">PC15^<wbr>sender^<wbr>text^<wbr>hop^</code>Содержит сообщение для участников конференции. Современный групповой чат обычно использует другой тип сообщения.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-mail">Почта, бюллетени и передача файлов</h4>
+          <p>Источник открывает перевод с <code>PC28</code>. На пункт назначения присваивается номер потока в <code>PC30</code>. Источник отправляет по этому потоку линии <code>PC29</code>, получая подтверждения <code>PC31</code> в зависимости от размера блока реализации. <code>PC32</code> заканчивает тело, <code>PC33</code> подтверждает завершение, и <code>PC42</code> может отменить передачу. Номер потока относится к этому обмену, поэтому пара узлов и направление имеют значение.</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-mail">
+              <thead><tr><th scope="col">Запись</th><th scope="col">Формат передачи и назначение</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC28</code> Предмет</th><td><code class="wire-format">PC28^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>sender^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^~</code>Предлагает передачу сообщения. <code>1</code> обозначает частную почту, а <code>0</code> - информационный бюллетень в DXSpider. DXSpider расширяет заголовок после субъекта с помощью BBS, счета блоков, флага возвращения, через узлы и узлы происхождения, в том же порядке.</td></tr>
+                <tr><th scope="row"><code>PC29</code> Текстовая строка</th><td><code class="wire-format">PC29^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>text^~</code>Перемещает одну линию тела к месту назначения. Пустая линия может быть представлена одним пространством.</td></tr>
+                <tr><th scope="row"><code>PC30</code> Предметы ACK</th><td><code class="wire-format">PC30^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Принимает заголовок и предоставляет номер потока в ответ отправителю.</td></tr>
+                <tr><th scope="row"><code>PC31</code> Текст ACK</th><td><code class="wire-format">PC31^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Признает блок линий тела и позволяет отправителю продолжить.</td></tr>
+                <tr><th scope="row"><code>PC32</code> Конечный текст</th><td><code class="wire-format">PC32^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Сигналы, что отправитель закончил передачу тела.</td></tr>
+                <tr><th scope="row"><code>PC33</code> Окончание ACK</th><td><code class="wire-format">PC33^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Вернет окончательное подтверждение отправителю.</td></tr>
+                <tr><th scope="row"><code>PC40</code> Файл вперед</th><td><code class="wire-format">PC40^<wbr>to-node^<wbr>from-node^<wbr>filename^<wbr>bulletin-flag^<wbr>lines^</code>Открывает перевод файлов по имени. Флаг указывает на обработку бюллетеней. Генератор DXSpider использует размеры блока линии в финальном слоте.</td></tr>
+                <tr><th scope="row"><code>PC42</code> Аборт</th><td><code class="wire-format">PC42^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Прекращает выявленную передачу.</td></tr>
+                <tr><th scope="row"><code>PC43</code> Внешняя почта</th><td><code class="wire-format">PC43^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^<wbr>line-count^~</code>Оригинальная запись внешней почты. Его документированный дизайн исключает отдельного отправителя. CLX и DXSpider исключают поддержку для этого исторического формата почты.</td></tr>
+                <tr><th scope="row"><code>PC49</code> Удаление бюллетени</th><td><code class="wire-format">PC49^<wbr>sender^<wbr>subject^<wbr>hop^~</code>Распределяет запрос на удаление идентифицированного бюллетени. Правила разрешения и пересылки различаются по узлам.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-services">Дистанционные услуги и данные пользователей</h4>
+          <p>Эти записи адресуют узел или распространяют информацию пользователя. Поддержка - это не обязательно. Доступ к удаленному команду и обновления базы данных зависят от конфигурации получающего системы.</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-services">
+              <thead><tr><th scope="col">Запись</th><th scope="col">Формат передачи и назначение</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC34</code> Командование</th><td><code class="wire-format">PC34^<wbr>to-node^<wbr>from-node^<wbr>command^~</code>Запрос о выдаче разрешения на удаленное управление.</td></tr>
+                <tr><th scope="row"><code>PC35</code> Ответ команды</th><td><code class="wire-format">PC35^<wbr>to-node^<wbr>from-node^<wbr>output^~</code>Возвращает выход команды в запрашивающий узел.</td></tr>
+                <tr><th scope="row"><code>PC36</code> Показать команду</th><td><code class="wire-format">PC36^<wbr>to-node^<wbr>from-node^<wbr>show-command^~</code>Просит удаленное отображение или запрос. DXSpider отправляет его через тот же контент, что и <code>PC34</code>.</td></tr>
+                <tr><th scope="row"><code>PC37</code> Действие в базе данных</th><td><code class="wire-format">PC37^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>command^~</code>Оригинальное приложение маркирует его как команду, связанную с обновлением базы данных. Позже приведенное резюме показывает дополнительного пользователя перед потоком. Обращайтесь с этим как с версией.</td></tr>
+                <tr><th scope="row"><code>PC41</code> Информация пользователя</th><td><code class="wire-format">PC41^<wbr>user^<wbr>type^<wbr>value^<wbr>hop^~</code>Публикует свойство призывного знака. DXSpider интерпретирует типы <code>1</code> как имя, <code>2</code> как QTH, <code>3</code> как ширина и долгота, <code>4</code> как домашний узел и <code>5</code> как локатор сетки.</td></tr>
+                <tr><th scope="row"><code>PC44</code> Запрос в базе данных</th><td><code class="wire-format">PC44^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>database^<wbr>key^<wbr>user^</code>Запросит ключ в базе данных, идентифицированной квалификатором, от имени указанного пользователя.</td></tr>
+                <tr><th scope="row"><code>PC45</code> Результат запроса</th><td><code class="wire-format">PC45^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>result^~</code>Вернет данные для потока запросов. Нынешний генератор DXSpider заканчивает линию символом разделителя.</td></tr>
+                <tr><th scope="row"><code>PC46</code> Запрос завершен</th><td><code class="wire-format">PC46^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Отмечает конец результатов для потока.</td></tr>
+                <tr><th scope="row"><code>PC47</code> Обновление базы данных</th><td><code class="wire-format">PC47^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>database^<wbr>key^<wbr>stream^<wbr>type^</code>Оригинальная запись обновления базы данных. Последний тип слота появляется в приложении AK1A и исключен из исторического резюме DXSpider.</td></tr>
+                <tr><th scope="row"><code>PC48</code> База данных пользователей</th><td><code class="wire-format">PC48^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>qualifier^<wbr>key^<wbr>user^</code>Использует тот же порядок поля, что и <code>PC44</code> для операции пользовательской базы данных. Оригинальное приложение называет это обновлением. Позже в документах это называется просьбой.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">Список записей AK1A и матрица поддержки CLX <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">Генераторы записей DXSpider <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXMsg.pm" target="_blank" rel="noopener noreferrer">DXSpider почтовый аппарат <span aria-hidden="true">↗</span></a></p>
+        </section>
+
+        <section class="protocol-section" aria-labelledby="extensions">
+          <p class="eyebrow">Поздние расширения протокола</p>
+          <h2 id="extensions">Расширенные DX-споты и маршрутизация PC9x</h2>
+          <p class="protocol-lead">CC Cluster добавил к DX-спотам сведения об адресе. DXSpider ввёл маршрутизацию с учётом исходного узла и общий формат для личных сообщений, объявлений и чатов. Современные узлы могут согласовать эти возможности отдельно для каждого соединения и продолжать обмен классическими записями со старыми узлами.</p>
+
+          <h3 id="pc61">DX-споты PC61</h3>
+          <p>Ли Саукинс, VE7CC, представил <code>PC61</code>. Он следует широко распространенному полевому порядку <code>PC11</code> и вставляет IP-адрес исходящей отчётной станции между сигналом вызова по узлу происхождения и подсчетом хопа. Адрес может быть IPv4 или IPv6.</p>
+          <figure class="wire-example">
+            <figcaption>PC61 на способной ссылке и PC11 на старинной ссылке</figcaption>
+            <pre tabindex="0"><code>PC61^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^192.0.2.17^H4^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H3^</code></pre>
+          </figure>
+          <p>В этом понижении уровня в стиле DXSpider эстафета удаляет адрес и использует <code>PC11</code> с уменьшенным количеством оставшихся сетевых скачек. Вырабатываемая линия может варьироваться в зависимости от реализации. Уз, который получает оба формата для одного наблюдения, может подавить дубликат, сохранив при этом адресную версию, где это возможно. Адрес в примере предназначен для документации.</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Примечания протокола PC61 и PC9x <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProt.pm" target="_blank" rel="noopener noreferrer">DXSpider точка пересылка <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc9x">Последовательность и запуск PC9x</h3>
+          <p>Рамы маршрутизации и сообщений начинаются с призывного знака происхождения и временной маркировки последовательности. Целая часть - секунды с полуночи UTC, от <code>0</code> до <code>86399</code>. Если один и тот же источник выпускает несколько записей за одну секунду, он добавляет увеличивающиеся суфиксы, такие как <code>.01</code> и <code>.02</code>. Нынешний DXSpider подтверждает топологию <code>PC92</code> и идентификаторы хранения с не более чем двумя цифрами зафикса. Историческая документация описывает более общую фракционную последовательность. В полночь сравнивание последовательностей заканчивается. Узлы сравнивают с собственными часами UTC, чтобы отвергнуть невероятные, устаревшие или воспроизведенные записи.</p>
+          <p>У узела есть последовательность и дублирующее состояние к происхождению, поэтому два пути через сетку несут одну и ту же идентичность событий. Применимые транзитные трансляции сохраняют оригинальный сигнал звонка, часовой печать и полезную нагрузку и теряют скорость. Сочетание позволяет сети нести избыточные ссылки без бесконечной переработки циркулирующего объявления. Направленная речь может использовать выбранный маршрут. PC11 и PC61 сохраняют свои собственные временные маркировки DX-отчетов и дублируют обработку.</p>
+          <figure class="wire-example">
+            <figcaption>Илюстративный старт DXSpider на основе опубликованного отслеживания сверстников</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^DXSpider Version: 1.57 Build: 569 pc9x^5457^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320^A^^5N0XYZ-1^H99^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320.01^K^5GB7AAA-2:5457:569^1^1^H99^
+GB7AAA-2 → N0XYZ-1   PC20^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320^A^^5GB7AAA-2^H99^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320.01^K^5N0XYZ-1:5457:569^1^0^H99^
+N0XYZ-1 → GB7AAA-2   PC22^</code></pre>
+          </figure>
+          <p>Приемник объявляет возможности в <code>PC18</code>. В этом потоке DXSpider, действительный начальный <code>PC92</code> из конфигурированного пира подтверждает современное маршрутизацию для этой сессии. <code>PC20</code> и <code>PC22</code> все еще ограничивают инициализацию. Настройки Peer могут отключить PC9x, а DXSpider может выбрать старомодный маршрутизатор, когда требуемого трафика Peer отсутствует. Проверьте завершенный обмен и последующие кадры при диагностике режима переговоров.</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Документированный след запуска DXSpider <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">Текущая последовательность и логика рукопожатия <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc92">Топология PC92 и сохранение сообщений</h3>
+          <p>Каждый современный узел создает свой собственный взгляд на прямых соседей и пользователей. Он может иметь членство в классическом колледже, непосредственно привязанном к нему. Другие узлы передают приемлемые объявления и объединяют их в своем просмотре маршрута, сохраняя происхождение каждого отчета.</p>
+
+          <h4 id="pc92-actions">Подтипы PC92 и порядок полей</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="pc92-actions">
+              <thead><tr><th scope="col">Подтип</th><th scope="col">Формат передачи и назначение</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>A</code> Добавить</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>A^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>Добавьте или обновляйте перечисленные приложения к теме. Оставленные объекты остаются в существующем членстве.</td></tr>
+                <tr><th scope="row"><code>C</code> Снимок</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>C^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>Полная конфигурация для заявленного участника. Приемник сочетает добавления и выводы с предыдущим снижением. Нынешний родный DXSpider C оставляет эстафету пустой и начинает список объектов с узла происхождения.</td></tr>
+                <tr><th scope="row"><code>D</code> Удаление</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>D^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>Отнимает указанные приложения. Другие источники все еще могут рекламировать маршруты к этим объектам. Нынешний DXSpider также может интерпретировать D только с эстафетой как отвод этого классического эстафеты от происхождения.</td></tr>
+                <tr><th scope="row"><code>K</code> Сохранитель</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>K^<wbr>node-object^<wbr>node-count^<wbr>user-count[^<wbr>address][^<wbr>build-id]^<wbr>hop^</code>Обновляет жизнеспособность и предоставляет подсчет и дополнительные программные метаданные. Объект узла может содержать версию совместимости и номер строения. Отдельные адресные и идентификационные слоты являются необязательными. С идентификатором строения и без адреса, оставьте пустую адресную полосу.</td></tr>
+                <tr><th scope="row"><code>F</code> Найти</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>F^<wbr>requester^<wbr>target^<wbr>hop^</code>Поиск поиска маршрута DXSpider. Поддержка различается между реализацией и пересмотром.</td></tr>
+                <tr><th scope="row"><code>R</code> Найти ответ</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>R^<wbr>recipient^<wbr>target^<wbr>route-flag^<wbr>ping-ms^<wbr>hop^</code>Опциональный ответ, возвращающий сообщенный маршрут и задержку в миллисекундах. Управляющий DXSpider отличает прямое приложение (<code>1</code>) от маршрута через другой узел (<code>2</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Слот эстафеты и узлы или объекты пользователя</h4>
+          <p>Для <code>A</code>, <code>C</code> и <code>D</code> поле сразу после подтипа предназначено для эстафеты. Пустое эстафета появляется в виде двух последовательных символов разделителя и означает, что происхождение является субъектом. При отдельном реле происхождение владеет идентификатором последовательности, а реле является субъектом, чье членство описывается. Старые поймания могут повторить происхождение в этом резервированном ловушке. В <code>K</code> первым полем после подтипа является объект ясного узла, и два слота подсчета следуют за ним.</p>
+          <p>Объект начинается с одной цифры, которая кодирует три флага. Добавьте <code>1</code> для здесь, <code>2</code> для традиционного внешнего узла и <code>4</code> для узла. Таким образом, <code>1G4ABC</code> является присутствующим пользователем, <code>4N0XYZ-1</code> - узлом, чий бит здесь ясен, <code>5N0XYZ-1</code> - присутствующим узлом и <code>7W1XYZ-3</code> - присутствует традиционным узлом. Призывной знак следует за цифрой без разделителя. Необходимые метаданные следуют за толстой кистью.</p>
+          <p>В записях DXSpider A/C/D объект может содержать версию, адрес или оба. Нынешний декодер также принимает исторические комбинации версии/создания. Например, <code>7W1XYZ-3:5457</code> добавляет метаданные версии, а <code>1G4ABC:192.0.2.17</code> включает адрес IPv4. Встроенный IPv6 использует komma, где адрес обычно использует столбцы. <code>2001,db8,,17</code> декодируется на <code>2001:db8::17</code>. Отдельные адресные поля в <code>PC61</code> и <code>PC92 K</code> используют нормальную обозначение IP-адресов.</p>
+          <figure class="wire-example">
+            <figcaption>Нативный снимок, изменения пользователя, классический снимок сверстников и сохранение сообщения</figcaption>
+            <pre tabindex="0"><code>PC92^GB7AAA-2^52321^C^^5GB7AAA-2:5457^5N0XYZ-1^1G4ABC:2001,db8,,17^H99^
+PC92^GB7AAA-2^52322^A^^1G4DEF^H99^
+PC92^GB7AAA-2^52323^D^^1G4ABC^H99^
+PC92^GB7AAA-2^52324^C^7W1XYZ-3:5457^1K1XYZ^H99^
+PC92^GB7AAA-2^52325^K^5GB7AAA-2:5457:940^2^1^^mojo/example^H99^</code></pre>
+          </figure>
+          <p>Первая строка дает <code>GB7AAA-2</code>Собственный снимок. Следующие два добавляют <code>G4DEF</code> и удаляют <code>G4ABC</code> из него. Четвертый описывает другой предмет, <code>W1XYZ-3</code>, достигнутый через классическую ссылку. Последний keepalive сообщает о двух узлах и один пользователь. Его соседние символы разделителя после счета пользователей оставляют отдельный адрес пустым.</p>
+          <p>Периодические записи <code>C</code> сочетают пропущенные изменения, а записи <code>K</code> содержат присутствие и количество между моментами. Сталое состояние стареет в соответствии с программным обеспечением и конфигурацией. Например, пересмотренный источник DXSpider Mojo распределяет нативные снимки каждые четыре часа по умолчанию, с более коротким обновлением после запуска ссылки, и хранит его каждый час. Интервалы - это локальные настройки. На классической границе ссылок поддерживаемые старые узлы и записи пользователей могут быть переведены на PC92 или проецированы обратно в старые объявления. Классический взгляд на отдаленные узлы является более слабым доказательством, чем его прямые привязанности.</p>
+          <p class="source-line"><a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">Генераторы PC92 и схемы поля <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">Декодирование PC92 и обработка топологией <span aria-hidden="true">↗</span></a> · <a href="https://wiki.dxcluster.org/wiki/DXSpider_Variables_Reference" target="_blank" rel="noopener noreferrer">Переменные времени DXSpider <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc93">PC93 разговоры, объявления и чат</h3>
+          <code class="wire-format">PC93^<wbr>origin^<wbr>id^<wbr>destination^<wbr>sender^<wbr>via^<wbr>text[^<wbr>original-node][^<wbr>sender-ip]^<wbr>hop^</code>
+          <p><code>origin</code> и <code>id</code> идентифицируют конверт PC9x. Направление определяет доставку. Рутируемый звоночный сигнал получает направленный разговор. <code>*</code> обозначает общее объявление, <code>SYSOP</code> нацелен на администраторов узлов, а <code>WX</code> обозначают погоду. Групповые имена, такие как <code>#9000</code>, идентифицируют чат. Текст чат может начинаться с серийного из <code>#1</code> в <code>#999</code> и пространства, помогая получателям различать повторяющийся текст. DXSpider принимает <code>*</code> как неограниченное значение. Поле via может содержать узел или ограничение локального маршрутизации в поддерживаемых случаях.</p>
+          <p>В опубликованных примечаниях PC93 указывается <code>%5E</code> для символа разделителя в тексте. Пересмотренные заменители генератора Mojo <code>~</code>, так что сохранить кодирование сверстников при передаче. Оригинальный узел идентифицирует источник наследия за конвертом, созданным шлюзом, а IP-адрес описывает отправителя. Если IP поставляется самостоятельно, пусть пустует полоса для оригинального узла. IPv4 появляется в обычной нотации. Использование IPv6 различается в зависимости от реализации. В пересмотренном источнике Mojo генератор заменяет первый колонновый символ с komma, в то время как получатель проверяет поле как IP-адрес, поэтому метаданные адреса могут быть потеряны среди некоторых коллег.</p>
+          <p>Совершатель может передать сообщение своим пользователям, переводить современную рамку или переводить соответствующие сообщения на <code>PC10</code> talk и <code>PC12</code> объявления на классических ссылках. Эти переводы могут исключать новые метаданные.</p>
+          <figure class="wire-example">
+            <figcaption>Руководственная речь, трансляция с адресом и групповым чатом</figcaption>
+            <pre tabindex="0"><code>PC93^GB7AAA-2^52330^K1XYZ^G4ABC^*^Are you on 20m?^H99^
+PC93^GB7AAA-2^52331^*^G4ABC^*^Club net at 1800Z^^192.0.2.17^H99^
+PC93^GB7AAA-2^52332^#9000^G4ABC^*^#27 Good evening^H99^</code></pre>
+          </figure>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Изданные определения PC93 <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">Генератор Mojo PC93 <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="other-extensions">Другие записи и различия в осуществлении</h3>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="other-extensions">
+              <thead><tr><th scope="col">Запись</th><th scope="col">Формат передачи и назначение</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC73</code> WCY</th><td><code class="wire-format">PC73^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>expected-k^<wbr>sunspots^<wbr>solar-activity^<wbr>geomagnetic-field^<wbr>aurora^<wbr>reporter^<wbr>origin-node^<wbr>hop^</code>Расширенный информационный бюллетень. По сравнению с записью WWV он включает ожидаемое K, количество солнечных пятен и отдельную солнечную активность, геомагнитное поле и поля сияния.</td></tr>
+                <tr><th scope="row"><code>PC75</code> Непрозрачность</th><td>Резюме пакетов не определяет полезную нагрузку. Управляющий DXSpider использует первое поле поле полезной нагрузки в качестве места назначения и может передать запись.</td></tr>
+                <tr><th scope="row"><code>PC84</code> / <code>PC85</code> CLX команды</th><td><code class="wire-format">PC84^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>command^~<br>PC85^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>output^~</code>Запрос и ответ на дистанционное управление CLX. В слоте пользователя определяется оператор помимо двух узлов. Это более поздние записи CLX за пределами оригинального диапазона AK1A.</td></tr>
+                <tr><th scope="row"><code>PC91</code> Плотный вариант</th><td><code class="wire-format">PC91^<wbr>origin^<wbr>id^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>address^<wbr>hop^~</code>DXSpider имеет генератор отчетов DX с временной печатью и может рекламировать <code>91</code> в своем баннере. В пересмотренном источнике Mojo его обычный отдел по передаче отчетов DX отключен. Интероперативный DX сообщает, что трафик все еще использует <code>PC11</code> или <code>PC61</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="protocol-list">
+            <li>ДХС-паук. Переговаривает PC9x на одноклассника. Современные сессии используют PC92 для топологии и PC93 для сообщений наряду с обычными отчетами DX. Старые сверстники могут по-прежнему обмениваться классическими рамками, которые подлежат конфигурации ссылок.</li>
+            <li>Класс CC. Оригинальное название: PC61 и имеет современные маршрутные обмены в документальных испытаниях оперативно-правовой совместимости. Сеанс CC Cluster может отличаться от рукопожатия DXSpider. <code>CC11</code> и <code>CC61</code> - это расширенные форматы, ориентированные на клиента, описанные в руководстве пользователя CC.</li>
+            <li>AR-Cluster 6.6. предлагает PCxx/PC9x peer mode для DXSpider и CC Cluster. Два подходящим образом сконфигурированных ARC6.6 peers также могут вести переговоры о PC9x по поводу собственной рамки ARC6.</li>
+            <li>GoCluster. Документы PC92 A/C/D/K и конкретные профили рукопожатия DXSpider и CC Cluster. Его документированный объем охватывает подмножество классических топологических мостов. Функции и поддержка запуска должны быть проверены по сравнению с реализацией и версией.</li>
+          </ul>
+          <p class="source-line"><a href="https://www.g4ifb.com/CC_User_Manual.pdf#page=8" target="_blank" rel="noopener noreferrer">CC Обзор формата провода пользователя <span aria-hidden="true">↗</span></a> · <a href="https://www.arcluster.org/sysop-guide/" target="_blank" rel="noopener noreferrer">Режим AR-Cluster peer <span aria-hidden="true">↗</span></a> · <a href="https://github.com/N2WQ/GoCluster/blob/main/peer/README.md" target="_blank" rel="noopener noreferrer">Ссылка на сравнение GoCluster <span aria-hidden="true">↗</span></a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="ru.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="Правила сайта">
+        <ul class="footer-links">
+          <li><a href="cookies-ru.html">Файлы cookie</a></li>
+          <li><a href="privacy-ru.html">Конфиденциальность</a></li>
+          <li><a href="terms-of-use-ru.html">Условия использования</a></li>
+        </ul>
+      </nav>
+      <a class="back-to-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

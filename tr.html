@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dünya çapındaki amatör radyo DX Cluster ağı için bir rehber. DX raporlarının nasıl seyahat ettiğini öğrenin, bir düğmeye bağlanın ve mevcut ve tarihi kümeler yazılımı keşfedin.">
+  <meta name="theme-color" content="#101b2d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DX Cluster Network Amatör Radyo İzleme">
+  <meta property="og:description" content="Amatör radyo DX karşılama raporları nasıl yolculuk, bir klüsterle nasıl bağlanacak ve ağın arkasındaki yazılım.">
+  <meta property="og:url" content="https://www.dxcluster.net/tr.html">
+  <title>DX Cluster Network Amatör Radyo İzleme</title>
+  <link rel="canonical" href="https://www.dxcluster.net/tr.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/zh-hans.html">
+  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/es.html">
+  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/">
+  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/hi.html">
+  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/pt.html">
+  <link rel="alternate" hreflang="bn" href="https://www.dxcluster.net/bn.html">
+  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/pa.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/ru.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/ja.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/tr.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dxcluster.net/fr.html">
+  <link rel="alternate" hreflang="de" href="https://www.dxcluster.net/de.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.dxcluster.net/">
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="Ana gezinme">
+        <ul class="nav-list">
+          <li><a href="#overview">Genel bakış</a></li>
+          <li><a href="#network">Nasıl çalışır</a></li>
+          <li><a href="protocol-tr.html">Protokol</a></li>
+          <li><a href="#software">Yazılım</a></li>
+          <li><a class="nav-connect" href="#connect">Bağlan <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Dil </span><span lang="tr">Türkçe</span></summary>
+        <ul>
+          <li><a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="es.html" lang="es" hreflang="es">Español</a></li>
+          <li><a href="index.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="hi.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+          <li><a href="pt.html" lang="pt" hreflang="pt">Português</a></li>
+          <li><a href="bn.html" lang="bn" hreflang="bn">বাংলা</a></li>
+          <li><a href="pa.html" lang="pa-Guru" hreflang="pa-Guru">ਪੰਜਾਬੀ</a></li>
+          <li><a href="ru.html" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="ja.html" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="tr.html" lang="tr" hreflang="tr" aria-current="page">Türkçe</a></li>
+          <li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero-layout">
+        <div>
+          <p class="eyebrow hero-eyebrow">Dünya çapında amatör telsizcilik</p>
+          <h1 id="page-title">DX Cluster <span>ağı</span></h1>
+          <p class="hero-intro">Hangi istasyonların yayında olduğunu, hangi frekansı dinleyeceğinizi ve bir alıcıda duyulan sinyalin dünyaya yayılan bir DX bildirimi hâline nasıl geldiğini öğrenin.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#connect">Bir düğüme bağlan <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#software">Yazılımlara göz at <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <figure class="schematic">
+          <figcaption><span class="schematic-light" aria-hidden="true"></span> Ağ şeması</figcaption>
+          <div class="scope" role="img" aria-label="Bir telsiz operatörü bir grup düğümüne DX raporlarını gönderir. Bir skimmer besleme ayrıca DX raporlarını sağlar ve iki eşdeğer düğüm DX raporlarını kümeler düğümü ile değiştirir.">
+            <div class="scope-plot" aria-hidden="true">
+              <i class="scope-link link-operator"></i>
+              <i class="scope-link link-skimmer"></i>
+              <i class="scope-link link-peer-a"></i>
+              <i class="scope-link link-peer-b"></i>
+              <span class="scope-point point-operator"><span>Operatör</span></span>
+              <span class="scope-point point-skimmer"><span>Skimmer akışı</span></span>
+              <span class="scope-point point-peer-a"><span>Eş düğüm A</span></span>
+              <span class="scope-point point-peer-b"><span>Eş düğüm B</span></span>
+              <span class="scope-point point-center"><span>Küme düğümü</span></span>
+            </div>
+          </div>
+          <div class="schematic-key" aria-hidden="true">
+            <span><i></i> Bildirim kaynakları</span>
+            <span><i></i> Küme düğümleri</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="overview" class="section overview" aria-labelledby="overview-title">
+      <div class="container overview-layout">
+        <div>
+          <p class="eyebrow">Genel bakış</p>
+          <h2 id="overview-title">DX Cluster nedir?</h2>
+          <p>Amatör telsizcilikte DX, uzak mesafe haberleşmesini ifade eder. DX bildirimi, hangi istasyonun hangi frekansta duyulduğunu bildiren kısa bir rapordur. Bu raporlar nadir çağrı işaretlerini bulmayı, DX seferlerini izlemeyi ve bir bandın dünyanın belirli bir bölgesine ne zaman açıldığını fark etmeyi sağlar.</p>
+          <p>DX Cluster ağı, düğüm denen ve bağımsız işletilen sunucuların oluşturduğu dünya çapında bir sistemdir. Dick Newell, AK1A, özgün PacketCluster yazılımını 1980’lerin sonunda paket radyo için geliştirdi. Bugün çoğu bağlantı İnternet üzerinden kurulur. Bazı düğümlere amatör paket radyoyla da erişilebilir.</p>
+          <p class="source-line"><a href="https://www.dxcluster.info/" target="_blank" rel="noopener noreferrer">DX Kluster Tarihi ve Kaynakları <span aria-hidden="true">↗</span></a></p>
+        </div>
+
+        <figure class="spot-card">
+          <figcaption><span class="terminal-icon" aria-hidden="true">&gt;_</span> Bir DX bildiriminin alanları <span class="sample-label">Örnek</span></figcaption>
+          <div class="spot-output"><code>DX de <strong>G4ABC:</strong> <strong>14025.0</strong> <strong>3Y0J</strong> <strong>CW UP 2</strong> <strong>1427Z</strong></code></div>
+          <dl class="spot-fields">
+            <div><dt>G4ABC</dt><dd>Yerden haber veren istasyonun çağrı simgesi</dd></div>
+            <div><dt>14025.0</dt><dd>KHz frekansı, burada 14.025 MHz</dd></div>
+            <div><dt>3Y0J</dt><dd>İstasyonun çağrı işareti işitildi</dd></div>
+            <div><dt>CW UP 2</dt><dd>Morse kodu, 2 kHz&#x27;in üzerinde yayın frekansını dinler</dd></div>
+            <div><dt>1427Z</dt><dd>14:27 UTC, bazen Zulu zamanı olarak adlandırılır.</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
+    <section id="network" class="section section-tinted" aria-labelledby="network-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Ağ</p>
+          <h2 id="network-title">Bir DX bildirimi nasıl yayılır?</h2>
+          <p>Bir rapor saniyeler içinde birçok farklı düğümdeki operatörlere ulaşabilir. Her düğüm hangi raporları kabul ettiğini, gönderdiklerini ve gösterdiklerini belirler.</p>
+        </div>
+
+        <ol class="flow-grid" role="list">
+          <li>
+            <h3>Bir istasyon duyuluyor .</h3>
+            <p>Bir operatör hava içindeki bir çağrı işaretini kopyalayıp frekansını ve seçmeli bir yorumunu gönderir. Otomatik bir alıcı da bir iletiyi deşifre edebilir ve DX raporları oluşturabilir.</p>
+          </li>
+          <li>
+            <h3>Bir düğüm noktayı paylaşıyor</h3>
+            <p>Alıcı düğüm yerel kurallarını uyguluyor ve uygun raporları yapılandırılmış eşlerine gönderiyor. Eşdeğer düğümler raporu ileride taşıyabilir, her bağlantının taşıdıklarını şekillendiren filtreler ve ikili kontroller ile.</p>
+          </li>
+          <li>
+            <h3>Operatörler raporu görüyor</h3>
+            <p>Telnet müşterileri, kayıt programları ve web panelleri aldığı raporları görüntüler. Süzgeçler, yazılımlara bağlı olarak, bant, çağrı işareti veya raporlama istasyonu konumlarına göre akışı daraltabilir.</p>
+          </li>
+        </ol>
+
+        <div class="network-notes">
+          <article>
+            <h3>Kodular birbirleriyle nasıl konuşuyor?</h3>
+            <p>Operatörler genellikle okunur bir Telnet oturumunu kullanırlar. Peer bağlantıları, TCP/IP veya bazı sistemlerde AX.25 paket radyo üzerinden yapılandırılmış PacketCluster protokol mesajlarını değiştirir. <code>PC11</code> klasik bir DX rapor mesajıdır, <code>PC61</code> ise onu genişletir. DXSpider ayrıca yönlendirme bilgileri paylaşmak için <code>PC92</code> kullanır. Sysops, akran bağlantılarını koordine eder ve yazılımlarının desteklediği protokolü yapılandırır.</p>
+            <p class="source-line"><a href="protocol-tr.html">Düğümler arası protokol kılavuzunu oku <span aria-hidden="true">→</span></a></p>
+          </article>
+          <article>
+            <h3>Otomatik skimmer alıcılarından gelen raporların kaynağı</h3>
+            <p>Yazılım alıcıları otomatik olarak çağrı işaretlerini çözüp, frekans, zaman ve sinyal-gürültü oranı gibi gözlemleri rapor eder. Ters Beacon Network (RBN) gönüllü alıcılardan raporlar toplar. RBN besini taşıyan klüster düğümleri, bazen bir opt-in ayarıyla insan DX raporları ile birlikte bunu sunabilir.</p>
+            <p class="source-line"><a href="https://www.reversebeacon.net/pages/Telnet%2Bservers%2B30" target="_blank" rel="noopener noreferrer">Ters Beacon Ağ Aktarımları <span aria-hidden="true">↗</span></a></p>
+          </article>
+        </div>
+        <p class="network-extra">Bağlantıya bağlı olarak, son spot geçmişini de arayabilir, güneş ve jeomagnetik raporları okuyabilir ve diğer operatörlerle duyuru veya doğrudan mesajlar değiştirebilirsiniz.</p>
+      </div>
+    </section>
+
+    <section id="software" class="section" aria-labelledby="software-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Yazılım dizini</p>
+          <h2 id="software-title">Ağı çalıştıran yazılımlar</h2>
+          <p>Node yazılımı DX raporlarını değiştiren sunucuları çalıştırır. Alıcılar ve besleme araçları otomatik raporlar sağlarken, müşteriler ve kayıt programları operatörlerin bunları kullanmasına izin verir.</p>
+        </div>
+
+        <h3 id="node-software-title" class="subheading">Küme düğümü yazılımları</h3>
+        <p class="subheading-note">Tarihsel projeler de dahil olmak üzere açıkça belgelenmiş düğüm uygulamaları. Proje bağlantıları, mevcut olduğunda indirme, kaynak kodu veya arşivlenmiş belgelere yol açar.</p>
+        <div class="table-frame">
+          <table class="software-table" aria-labelledby="node-software-title">
+            <thead>
+              <tr><th scope="col">Yazılım</th><th scope="col">Platform</th><th scope="col">Hakkında</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://dxspider.net/" target="_blank" rel="noopener noreferrer">DXSpider <span aria-hidden="true">↗</span></a><span class="table-credit">G1TLH</span></th>
+                <td>Linux, Windows</td>
+                <td>Dirk Koopman tarafından açık kaynaklı Perl uygulaması. İnternet ve paket radyo erişimini, akran bağlantıları ve geniş DX rapor filtrelerini destekler.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://cccluster.info/" target="_blank" rel="noopener noreferrer">CC Cluster <span aria-hidden="true">↗</span></a><span class="table-credit">VE7CC</span></th>
+                <td>Windows</td>
+                <td>Lee Sawkins&#x27;in klüster sunucusu, filtreleme, akran bağlantıları ve kullanıcı erişimi ile. Aynı proje CC Kullanıcı masaüstü istemcisini dağıtır.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.arcluster.org/" target="_blank" rel="noopener noreferrer">AR-Cluster <span aria-hidden="true">↗</span></a><span class="table-credit">AB5K</span></th>
+                <td>Windows</td>
+                <td>Başlangıçta Terry Gerdes tarafından geliştirilmiş, Max George tarafından geliştirilmeye devam eden NG7M. 6.6 projesi, işbirliği ve yönetim araçlarını güncelleyebilir.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.n2wq.com/node-operators/" target="_blank" rel="noopener noreferrer">GoCluster <span aria-hidden="true">↗</span></a><span class="table-credit">N2WQ</span></th>
+                <td>Linux, Windows</td>
+                <td>Açık kaynaklı Go sunucusu, akran ve otomatik beslenmeleri birleştirir. Telnet ve web erişimini sağlar ve DXSpider ve CC Cluster eşleştirmesini destekler.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://github.com/AI3I/pyCluster" target="_blank" rel="noopener noreferrer">pyCluster <span aria-hidden="true">↗</span></a><span class="table-credit">AI3I</span></th>
+                <td>Linux</td>
+                <td>Telnet, kamu web arayüzü, bir sysop konsolu, SQLite depolama ve DXSpider uyumlu düğüm bağlantıları ile Python sunucusu.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.febo.com/packet/clx/clx.html" target="_blank" rel="noopener noreferrer">CLX <span aria-hidden="true">↗</span></a><span class="table-credit">DJ0ZY, DL6RAI</span></th>
+                <td>Linux</td>
+                <td>Franta Bendl ve Ben Buettner tarafından Tarihi PaketKluster uyumlu uygulaması.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.qsl.net/oh4ab/vanha/paketti/clusseman.html" target="_blank" rel="noopener noreferrer">Clusse <span aria-hidden="true">↗</span></a><span class="table-credit">OH7LZB</span></th>
+                <td>DOS</td>
+                <td>Heikki Hannikainen tarafından kendi komut seti ile tarihi Fin paket radyo kümesi sunucusu.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://n1mmwp.hamdocs.com/appendices/dx-clusters/" target="_blank" rel="noopener noreferrer">DxNet <span aria-hidden="true">↗</span></a><span class="table-credit">F5MZN</span></th>
+                <td>DOS, Linux, Windows</td>
+                <td>Olivier Le Cam tarafından yayınlanan Tarihi PacketCluster uyumlu sunucu, birkaç işletim sistemi için yayınlanmıştır.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.dxcluster.info/" target="_blank" rel="noopener noreferrer">PacketCluster <span aria-hidden="true">↗</span></a><span class="table-credit">AK1A</span></th>
+                <td>DOS</td>
+                <td>Dick Newell&#x27;in orijinal paket radyo kümesi yazılımı. DX raporları biçimi ve komutları, sonrasında uygulanmaları etkiledi.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.qsl.net/n2nl/K4FCG.HTM" target="_blank" rel="noopener noreferrer">WinCluster Lite <span aria-hidden="true">↗</span></a><span class="table-credit">KH2D</span></th>
+                <td>Windows</td>
+                <td>Jim Kehler&#x27;ın tarihi Windows kümesi paketi, K4FCG gibi düğümleri çalıştırmak için kullanılır.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line directory-source"><a href="https://www.dxcluster.info/dxcsoft.htm" target="_blank" rel="noopener noreferrer">DXCluster.info yazılım arşivi <span aria-hidden="true">↗</span></a></p>
+
+        <div class="software-grid">
+          <article class="software-card">
+            <h3>Skimmerler ve veri araçları</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://www.dxatlas.com/CwSkimmer/" target="_blank" rel="noopener noreferrer">CW Skimmer</a><span>Bir kerede birden fazla Morse sinyalini çözüyor.</span></li>
+              <li><a href="https://www.dxatlas.com/SkimServer/" target="_blank" rel="noopener noreferrer">CW Skimmer Server</a><span>Çok bantlı CW noktalarını uyumlu alıcılardan besler.</span></li>
+              <li><a href="https://www.dxatlas.com/RttySkimServ/" target="_blank" rel="noopener noreferrer">RTTY Skimmer Server</a><span>Otomatik radyo tipi lekeler üretir.</span></li>
+              <li><a href="https://github.com/HagaleTechnologies/manta" target="_blank" rel="noopener noreferrer">manta</a><span>Açık kaynaklı geniş bant Morse skimmer RBN uyumlu çıkış.</span></li>
+              <li><a href="https://github.com/alexranaldi/CWSL_DIGI" target="_blank" rel="noopener noreferrer">CWSL_DIGI</a><span>Dijital sinyalleri çözüyor ve FT4 ve FT8 raporlarını RBN Aggregator&#x27;a besleyebilir.</span></li>
+              <li><a href="https://beta.reversebeacon.net/pages/Aggregator%2B34" target="_blank" rel="noopener noreferrer">RBN Aggregator</a><span>RBN&#x27;ye dekoder raporlarını toplar, filtreler ve yükler.</span></li>
+              <li><a href="https://www.dxcluster.info/dxcsoft.htm" target="_blank" rel="noopener noreferrer">WPXLOC.RAW</a><span>Klasik klüster yazılımı için çağrı işaretinin önlüğü ve ülke referans verileri.</span></li>
+            </ul>
+          </article>
+          <article class="software-card">
+            <h3>Masaüstü istemcileri ve kayıtcılar</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://cccluster.info/" target="_blank" rel="noopener noreferrer">CC User</a><span>Grafikal filtre ve logger entegrasyonu ile Windows istemcisi.</span></li>
+              <li><a href="https://www.w1hkj.org/flcluster-help/" target="_blank" rel="noopener noreferrer">flcluster</a><span>W1HKJ&#x27;den özel Telnet müşterisi.</span></li>
+              <li><a href="https://www.dxlabsuite.com/spotcollector/" target="_blank" rel="noopener noreferrer">DXLab SpotCollector</a><span>Bir dizi yayından raporları toplar ve filtreler.</span></li>
+              <li><a href="https://n1mmwp.hamdocs.com/appendices/dx-clusters/" target="_blank" rel="noopener noreferrer">N1MM Logger+</a><span>Yarışma kaydı, grupla beslenen bir bant haritası ile.</span></li>
+              <li><a href="https://www.hamradiodeluxe.com/features/logbook/" target="_blank" rel="noopener noreferrer">Ham Radio Deluxe Logbook</a><span>Çağrı işaretini aramak ve radyo ayarlaması ile küme ekranı.</span></li>
+              <li><a href="https://www.log4om.com/" target="_blank" rel="noopener noreferrer">Log4OM</a> ve <a href="https://www.dogparksoftware.com/MacLoggerDX.html" target="_blank" rel="noopener noreferrer">MacLoggerDX</a><span>Ortalık ekranları ve makinelerin entegrasyonu ile istasyon ağaç kesicileri.</span></li>
+            </ul>
+          </article>
+          <article class="software-card">
+            <h3>Web izleme ve uyarılar</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://www.dxsummit.fi/" target="_blank" rel="noopener noreferrer">DX Summit</a><span>Tarayıcı tabanlı spot feed ve spot arama.</span></li>
+              <li><a href="https://ws.dxwatch.com/" target="_blank" rel="noopener noreferrer">DXWatch</a><span>Canlı yerler, yer araması ve istatistikler.</span></li>
+              <li><a href="https://holycluster.iarc.org/" target="_blank" rel="noopener noreferrer">The Holy Cluster</a><span>Tarayıcı tabanlı filtreli spot ekran.</span></li>
+              <li><a href="https://hamalert.org/about" target="_blank" rel="noopener noreferrer">HamAlert</a><span>DX Cluster, RBN ve diğer hizmetlerden eşleşen noktalar için bildirimler.</span></li>
+              <li><a href="https://dxdata.io/about/" target="_blank" rel="noopener noreferrer">DX Data</a><span>Web tabanlı spot görüntüleme ve birkaç beslenme ile günlük.</span></li>
+              <li><a href="https://spothole.app/" target="_blank" rel="noopener noreferrer">Spothole</a><span>Web görüntülemesi ve API için DX Kluster ve dış program noktalarını birleştirir.</span></li>
+            </ul>
+            <p class="source-line"><a href="https://www.dxcluster.info/WebDXCluster/webcluster.htm" target="_blank" rel="noopener noreferrer">Daha fazla web kümesi <span aria-hidden="true">↗</span></a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="connect" class="section connect" aria-labelledby="connect-title">
+      <div class="container connect-layout">
+        <div>
+          <p class="eyebrow">Başlarken</p>
+          <h2 id="connect-title">Bir düğüme bağlan</h2>
+          <ol class="connect-steps">
+            <li>Bir düğüm seçin. Telnet dizininde ev sahibi adını ve limanını araştır. Tarayıcınızda taramak için DX Summit gibi bir web tespit hizmeti açın.</li>
+            <li>Müşterini ayarlayın. Logger veya Telnet istemcisine barındırma adını ve limanını girin. Giriş çağrısında kendi çağrı işaretinizi girin ve düğüm talimatlarını takip edin.</li>
+            <li>Bildirimleri okuyun ve filtreleyin. Son bildirimleri listelemek için <code>show/dx</code> veya <code>sh/dx</code> komutunu deneyin. Düğümünüzün komutlarını görmek için <code>help</code> kullanın. Bazı düğümler bildirim göndermeden önce kayıt ister.</li>
+          </ol>
+          <div class="connect-actions">
+            <a class="button button-primary" href="https://www.dxcluster.info/telnet/" target="_blank" rel="noopener noreferrer">Telnet düğümü bul <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://wiki.dxcluster.org/wiki/How_to_connect" target="_blank" rel="noopener noreferrer">DXSpider bağlantı kılavuzu <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <aside class="quick-reference" aria-labelledby="reference-title">
+          <h3 id="reference-title">DXSpider hızlı referansı</h3>
+          <div class="command-example"><code>telnet dxc.hamserve.uk 7300</code></div>
+          <dl class="command-list">
+            <div><dt><code>show/dx</code></dt><dd>Son yerleri listele.</dd></div>
+            <div><dt><code>dx &lt;kHz&gt; &lt;call&gt; [comment]</code></dt><dd>Havadan gözlem yapın.</dd></div>
+            <div><dt><code>set/skimmer</code></dt><dd>Uzayın taşıdığı otomatik skimmer alıcılarından raporları etkinleştirin.</dd></div>
+            <div><dt><code>bye</code></dt><dd>Bağlantıyı kapat.</dd></div>
+          </dl>
+          <p class="source-line"><a href="https://www.dxcluster.org/usermanual_en-12.html" target="_blank" rel="noopener noreferrer">DXSpider komut referansı <span aria-hidden="true">↗</span></a></p>
+        </aside>
+
+        <div class="operating-note">
+          <h3>Gösteri ve yarış etiketleri</h3>
+          <p>Çağrı işaretini, frekansını ve herhangi bir bölünmüş talimatları arama veya göndermeden önce dinle ve doğrulay. Dinlediğiniz istasyona ait yorumları yapın. Yarışma yapıyorsanız, giriş kategorinizden grup ve skimmer yardımına izin veriliyor mu kontrol edin. <a href="https://cqww.com/rules/" target="_blank" rel="noopener noreferrer">CQ WW kuralları <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="Site politikaları">
+        <ul class="footer-links">
+          <li><a href="cookies-tr.html">Çerezler</a></li>
+          <li><a href="privacy-tr.html">Gizlilik</a></li>
+          <li><a href="terms-of-use-tr.html">Kullanım koşulları</a></li>
+        </ul>
+      </nav>
+      <a class="back-to-top" href="#top">Yukarı dön <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

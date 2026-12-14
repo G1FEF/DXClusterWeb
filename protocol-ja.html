@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="原発 AK1A PC10PC51記録および最新の PC61, PC92および PC93拡張書をカバーするフィールド別DXクラスターノードプロトコル参照。">
+  <meta name="theme-color" content="#101b2d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="プロトコル DX クラスターネットワーク">
+  <meta property="og:description" content="元の PacketCluster 同級プロトコルとDXSpider,CC Cluster,AR-Clusterなどのノードで使用する拡張機能。">
+  <meta property="og:url" content="https://www.dxcluster.net/protocol-ja.html">
+  <title>プロトコル DX クラスターネットワーク</title>
+  <link rel="canonical" href="https://www.dxcluster.net/protocol-ja.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/protocol-zh-hans.html">
+  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/protocol-es.html">
+  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/protocol.html">
+  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/protocol-hi.html">
+  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/protocol-pt.html">
+  <link rel="alternate" hreflang="bn" href="https://www.dxcluster.net/protocol-bn.html">
+  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/protocol-pa.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/protocol-ru.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/protocol-ja.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/protocol-tr.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dxcluster.net/protocol-fr.html">
+  <link rel="alternate" hreflang="de" href="https://www.dxcluster.net/protocol-de.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.dxcluster.net/protocol.html">
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="ja.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li><a href="ja.html#overview">概要</a></li>
+          <li><a href="ja.html#network">仕組み</a></li>
+          <li><a href="protocol-ja.html" aria-current="page">プロトコル</a></li>
+          <li><a href="ja.html#software">ソフトウェア</a></li>
+          <li><a class="nav-connect" href="ja.html#connect">接続 <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">言語 </span><span lang="ja">日本語</span></summary>
+        <ul>
+          <li><a href="protocol-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="protocol-es.html" lang="es" hreflang="es">Español</a></li>
+          <li><a href="protocol.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="protocol-hi.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+          <li><a href="protocol-pt.html" lang="pt" hreflang="pt">Português</a></li>
+          <li><a href="protocol-bn.html" lang="bn" hreflang="bn">বাংলা</a></li>
+          <li><a href="protocol-pa.html" lang="pa-Guru" hreflang="pa-Guru">ਪੰਜਾਬੀ</a></li>
+          <li><a href="protocol-ru.html" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="protocol-ja.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></li>
+          <li><a href="protocol-tr.html" lang="tr" hreflang="tr">Türkçe</a></li>
+          <li><a href="protocol-fr.html" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="protocol-de.html" lang="de" hreflang="de">Deutsch</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="hero protocol-hero">
+      <div class="container">
+        <p class="eyebrow hero-eyebrow">DX クラスターの技術基準</p>
+        <h1>プロトコル</h1>
+        <p class="hero-intro">ノード同士がリンクを確立し、DXスポットを交換して経路を管理する仕組みを、AK1Aの当初のPacketClusterレコードからDXSpiderのPC9x拡張まで解説します。</p>
+      </div>
+    </header>
+
+    <div class="container protocol-layout">
+      <nav class="protocol-contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">このページの内容</h2>
+        <ul>
+          <li><a href="#packetcluster">当初のPacketCluster</a>
+            <ul>
+              <li><a href="#framing">レコードの境界とフィールドの表記</a></li>
+              <li><a href="#classic-link">リンクの確立と転送</a></li>
+              <li><a href="#classic-records">PC10–PC51レコード一覧</a></li>
+            </ul>
+          </li>
+          <li><a href="#extensions">プロトコルの拡張</a>
+            <ul>
+              <li><a href="#pc61">PC61 DXスポット</a></li>
+              <li><a href="#pc9x">PC9xのシーケンスと初期化</a></li>
+              <li><a href="#pc92">PC92トポロジー</a></li>
+              <li><a href="#pc93">PC93メッセージ</a></li>
+              <li><a href="#other-extensions">その他のレコードと互換性</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="protocol-article">
+        <section class="protocol-section" aria-labelledby="packetcluster">
+          <p class="eyebrow">当初のプロトコル</p>
+          <h2 id="packetcluster">AK1AのPacketCluster</h2>
+          <p class="protocol-lead">Dick Newell（AK1A）は、パケット無線でつながるノード向けにPCプロトコルを設計しました。そのテキスト形式のレコードは、今も異なるクラスター実装がDXスポットを交換するための共通基盤です。会議、メール、データベース、管理といった当初の機能のうち、どれをサポートするかは実装によって異なります。</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">CLXマニュアルに保存されているオリジナルパケットクラスターの添付書 <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="framing">レコードの境界とフィールドの表記</h3>
+          <ul class="protocol-list">
+            <li>レコードの境界。従来のレコードはASCIIの <code>PC</code> と2桁の数字で始まります。当初のパケットリンクでは、1パケットに1レコードを入れ、末尾に復帰文字（<code>CR</code>、バイト値 <code>0x0D</code>）を付けます。TCPの1回の読み取りでは、レコードの一部や複数のレコードがまとめて届くことがあります。リンクの行末を識別し、<code>CRLF</code> が使われる場合も処理します。Telnetのオプション交渉はレコードの内容と分けて扱います。</li>
+            <li>フィールド境界線区分符号 (<code>^</code>,バイト <code>0x5E</code>) がフィールドを区分します。記録は通常， <code>^</code>または <code>^~</code>と終了する。<code>^^</code> は分離符号の間には空っぽのフィールドがあります。<code>^ ^</code>には1つのスペースがあります現行実施におけるDX報告のコメントの一部である可能性があり，その位置は重要です。</li>
+            <li>時間と周波数スポット周波数は kHz で，通常は古いリンクで10分の1です。スポットタイムスタンプは，通常 UTCで<code>DD-Mon-YYYY</code>と<code>HHMMZ</code>を使用します。DXSpiderは，<code>␠7-Dec-2026</code>のような1桁の日にリードスペースを追加し，<code>␠</code>はASCII空間を表します。太陽光記録には <code>00</code>から <code>23</code> UTCまでの日付と時間があります。ノードコールサインには，<code>GB7AAA-2</code>などのSSIDが含まれます。</li>
+            <li>下記のフォーマットを読むワイヤルレイアウトの名前は値を表します括弧は繰り返されるスロットをグループし，正方括弧は選択的な部分をマークし，エリプスは前のグループを繰り返すという意味です。これらの記号は送信された記録には決して含まれません<code>hop</code>は，<code>H</code>と記され，その後は十数で記入されます。</li>
+          </ul>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">過去のフレームリングと観測されたワイヤーフォーマット <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-link">リンクの確立と転送</h3>
+          <p>ノード管理者はパートナーのコールサイン，プロトコル，接続経路を設定します。TCP/Telnet リンクでは，コールノードはコールサインとパスワードプロンプトを完了する必要があります。受信サーバーはセッションを同級者として認識しなければならない。通常のユーザーログインではクラスタープロンプトとRendered DXレポートフィードが表示されます。</p>
+          <p>この受信機主導の交換では，<code>GB7AAA-2</code>が接続を開き，<code>N0XYZ-1</code>が受信します。矢印と<code>CR</code>マーカーが例を注釈する。</p>
+          <figure class="wire-example">
+            <figcaption>クラシック起動と初期化後のピン</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^PacketCluster^5457^~        [CR]
+GB7AAA-2 → N0XYZ-1   PC19^1^GB7AAA-2^0^5457^H5^      [CR]
+GB7AAA-2 → N0XYZ-1   PC16^GB7AAA-2^G4ABC - 1^H5^     [CR]
+GB7AAA-2 → N0XYZ-1   PC20^                            [CR]
+N0XYZ-1 → GB7AAA-2   PC19^1^N0XYZ-1^0^5457^H5^       [CR]
+N0XYZ-1 → GB7AAA-2   PC22^                            [CR]
+GB7AAA-2 → N0XYZ-1   PC51^N0XYZ-1^GB7AAA-2^1^        [CR]
+N0XYZ-1 → GB7AAA-2   PC51^GB7AAA-2^N0XYZ-1^0^        [CR]</code></pre>
+          </figure>
+          <p><code>PC18</code>は初期化を要求し，受信者のソフトウェアまたは互換性バージョンを識別する。呼び出し者が共有許可されている設定を送信し， <code>PC20</code> とその段階を閉じる。受信機は設定と<code>PC22</code>を送信しますバナー，追加記録および交換されたトポロジー量はソフトウェアとリンクポリシーによって異なります。<code>PC51</code>は，ユーザ数量に関係なく，アクセス可能性をテストすることができます。</p>
+          <p><code>PC11</code>のような放送記録は，適格なリンクに広がります。リレーは通常，レポートの原始報告ステーションとノードを放置し，入力リンクを排除し，残りのネットワークホップの数を減らす。ネットワークの残りの数値がゼロに突破すると，再放送範囲はなくなりました。ノードはまた，メッセージタイプによって重複またはフィルタを捨てることができる。通話，郵便，ピングなどの交通は，指定された目的地に向かって利用可能な経路をたどります。初期プロトコルは各ノードのアクセス可能なステーションの表示を宣伝し，リンクの木で最もうまく機能しました。複数の経路が時代遅れまたは矛盾する通知を流通すると，3番目のノードが既にアクセス可能かどうかについて2つのノードが意見が異なることがあります</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-3.html" target="_blank" rel="noopener noreferrer">CLX放送，ホップおよびリンクの規則 <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-records">PC10–PC51レコード一覧</h3>
+          <p>この 表 は，元 に 発行 さ れ た 附属書 の 42 個 の 記録 番号 を 覆い て い ます。その付録と後の実装が異なった場合，レイアウトはラベル付けされます。<code>to-node</code>と <code>from-node</code>は，宛先とその記録の源を特定する。答えは通常逆転します</p>
+
+          <h4 id="classic-spots">場所，太陽光報告と歴史</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-spots">
+              <thead><tr><th scope="col">レコード</th><th scope="col">伝送形式と意味</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC11</code> ライブDX</th><td><code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>DXSpiderによって文書化され使用された注文AK1A附属書印 <code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>comment^<wbr>date^<wbr>utc^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>報道局はDXを聞いた起源ノードは報告を承認し，DXレポートが他のノードを横切っていると同じです。</td></tr>
+                <tr><th scope="row"><code>PC23</code> WWV</th><td><code class="wire-format">PC23^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>origin-node^<wbr>hop^~</code>太陽光流と地磁気指数 テキスト予測と報告した駅とノードが続く。</td></tr>
+                <tr><th scope="row"><code>PC25</code> 合併要請</th><td><code class="wire-format">PC25^<wbr>to-node^<wbr>from-node^<wbr>dx-count^<wbr>wwv-count^</code>最近のDXとWWV記録の指定番号までパートナーに尋ねてくださいゼロのカウントは授業を逃す。ノードがこの交換を使用して 失われたリンクの後に空白を埋めることができます。</td></tr>
+                <tr><th scope="row"><code>PC26</code> DXの歴史</th><td><code class="wire-format">PC26^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>node^~</code>歴史的なDXレコードです元の添付書では最後のスロットが目的地の駅と指定されていますDXSpiderは <code>^node^ ^~</code>を終了するフォームをそのスロットの後で予約したスペースで受け入れ，その merge ハンドラーはリクエストをそこに置きます。融合と同類方言の文脈で解釈する。</td></tr>
+                <tr><th scope="row"><code>PC27</code> WWVの歴史</th><td><code class="wire-format">PC27^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>node^~</code>WWV の歴史上の記録の一つ。オリジナルの添加項では最終スロットが目的地として指定されている。DXSpider による返信は，そこにリクエストを使用し，<code>PC26</code> と同じスペースフィールドを添付する。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="wire-example">
+            <figcaption>同じDX受信報告が受信され，送信された</figcaption>
+            <pre tabindex="0"><code>PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H5^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H4^~</code></pre>
+          </figure>
+
+          <h4 id="classic-routing">トポロジー，存在とリンク状態</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-routing">
+              <thead><tr><th scope="col">レコード</th><th scope="col">伝送形式と意味</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC16</code> ユーザー追加</th><td><code class="wire-format">PC16^<wbr>host-node^<wbr>{user conference here}^<wbr>…^<wbr>hop^</code>ホスト上のユーザー 1 つまたは複数のユーザを広告します。各ツープルは，空間分別した3つの値を持つ単一の分離符号フィールドである。会議は <code>*</code> で会議または <code>-</code> でありません。ここにいるのは <code>1</code> または遠くにいるのは <code>0</code></td></tr>
+                <tr><th scope="row"><code>PC17</code> ユーザー削除</th><td><code class="wire-format">PC17^<wbr>user^<wbr>host-node^<wbr>hop^</code>このノードへのユーザーの添付を取り除きます。いくつかの概要は最初の2つのラベルを交換します。AK1A付属とDXSpider生成器の両方がユーザーを優先します。</td></tr>
+                <tr><th scope="row"><code>PC18</code> リクエスト init</th><td><code class="wire-format">PC18^<wbr>software-description^<wbr>compat-version^~</code>初期化開始記述は無料テキストです数値的なバージョンは互換性を示します後期のバナーには能力トークンが載せられ，裸の分離符号で終わることがあります。</td></tr>
+                <tr><th scope="row"><code>PC19</code> ノード追加</th><td><code class="wire-format">PC19^<wbr>{here^<wbr>node^<wbr>talk-flag^<wbr>compat-version}^<wbr>…^<wbr>hop^</code>アクセス可能なノードを広告します各ノードは4つの分離符号で分離されたフィールドを消費します。各ノードに4つのフィールドを繰り返して，最後に1つのホップフィールドを置きます。</td></tr>
+                <tr><th scope="row"><code>PC20</code> 完成した</th><td><code class="wire-format">PC20^</code>上記の交換で電話の初期設定の終わりを記します。</td></tr>
+                <tr><th scope="row"><code>PC21</code> ノード削除</th><td><code class="wire-format">PC21^<wbr>node^<wbr>reason^<wbr>hop^</code>指定されたノードへの経路を撤回する。理由フィールドはテキストです</td></tr>
+                <tr><th scope="row"><code>PC22</code> 設定完了</th><td><code class="wire-format">PC22^</code>受信機の初期設定の終わりをマークし，上記の交換を完了します。</td></tr>
+                <tr><th scope="row"><code>PC24</code> 存在</th><td><code class="wire-format">PC24^<wbr>user^<wbr>here^<wbr>hop^</code>ノードからユーザーを削除せずに，この users 旗を <code>1</code> または <code>0</code> に変更します。</td></tr>
+                <tr><th scope="row"><code>PC38</code> ノードリスト</th><td><code class="wire-format">PC38^<wbr>node1,node2,…^~</code>ある初期化取引所で使用される接続ノードリスト原文の添加項では，逗号が分離したフィールドを示しています。DXSpiderには呼び出しを分離符号で結合する発電機もあります</td></tr>
+                <tr><th scope="row"><code>PC39</code> 接続を断つ</th><td><code class="wire-format">PC39^<wbr>node^<wbr>reason^</code>リンクレベルノードを理由を持って削除するDXSpider 発電機はホップフィールドを添加することができます。</td></tr>
+                <tr><th scope="row"><code>PC50</code> ユーザー数</th><td><code class="wire-format">PC50^<wbr>node^<wbr>users^<wbr>hop^</code>ノードのローカルユーザーカウントを広告し，いくつかの実装では周期的な活力信号として機能します。口座には電話番号のリストがない。</td></tr>
+                <tr><th scope="row"><code>PC51</code> ピン</th><td><code class="wire-format">PC51^<wbr>to-node^<wbr>from-node^<wbr>flag^</code><code>1</code>は応答を求めています<code>0</code>はノード通話が交換された答えですノードが直接リンクされたまたはルーティングされた目的地にピンを送信することができる。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-messaging">会話，発表，会議</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-messaging">
+              <thead><tr><th scope="col">レコード</th><th scope="col">伝送形式と意味</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC10</code> 話す</th><td><code class="wire-format">PC10^<wbr>sender^<wbr>target-or-via^<wbr>text^<wbr>bell^<wbr>recipient-slot^<wbr>origin-node^~</code>直接的な会話では 最初のターゲットが 受信者であり 後者の受講者 スロットは空白で 通常は1つのスペースです経路ノードでは，最初のターゲットはそのノードであり，後者のスロットは最終受信者である。附属書には <code>1</code>または <code>0</code>のベルが記載されている。DXSpiderは <code>*</code>を放出します</td></tr>
+                <tr><th scope="row"><code>PC12</code> 発表する</th><td><code class="wire-format">PC12^<wbr>sender^<wbr>destination^<wbr>text^<wbr>sysop-flag^<wbr>origin-node^<wbr>wx-flag^<wbr>hop^~</code><code>*</code>は，目的地として発表を放送します。ノードコールシグナルが指示するDXSpiderは，Sysopの発表のために<code>*</code>をSysop旗で使用し，通常の発表のためのスペースと天気トラフィックのための天気旗で<code>1</code>を使用します。</td></tr>
+                <tr><th scope="row"><code>PC13</code> 会議に参加する</th><td><code class="wire-format">PC13^<wbr>user^<wbr>hop^</code>名称のユーザが元の会議チャットモードに入っていると広告します。</td></tr>
+                <tr><th scope="row"><code>PC14</code> 離脱会議</th><td><code class="wire-format">PC14^<wbr>user^<wbr>hop^</code>同じユーザが会議チャットモードを去ったと広告します。</td></tr>
+                <tr><th scope="row"><code>PC15</code> 会議のテキスト</th><td><code class="wire-format">PC15^<wbr>sender^<wbr>text^<wbr>hop^</code>会議参加者へのメッセージです現代のグループチャットでは一般的に別のメッセージタイプを使用します</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-mail">郵便，通報及びファイル転送</h4>
+          <p>源は<code>PC28</code>で転送を開きます。目的地は<code>PC30</code>でストリーム番号を割り当てます。ソースはそのストリームに<code>PC29</code>ラインを送信し，実装のブロックサイズに応じて<code>PC31</code>の承認を出す。<code>PC32</code>はボディを終了し，<code>PC33</code>は完了を確認し，<code>PC42</code>は転送を中止することができます。ストリーム番号はこの交換に属しているため，ノードペアと方向が重要です。</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-mail">
+              <thead><tr><th scope="col">レコード</th><th scope="col">伝送形式と意味</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC28</code> 対象</th><td><code class="wire-format">PC28^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>sender^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^~</code>メッセージ転送を提案する<code>1</code>はプライベートメールをマークし， <code>0</code>はDXSpiderの公告をマークします。DXSpider は，その順序で BBS,ブロックラインカウント，リターン・リシピフラッグ，ノードと起源ノードスロットを通じて，主体の後でヘッダを拡張します。</td></tr>
+                <tr><th scope="row"><code>PC29</code> テキストライン</th><td><code class="wire-format">PC29^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>text^~</code>目的地まで 1 つのボディラインを運びます空き線は，単一の空間で表現できます。</td></tr>
+                <tr><th scope="row"><code>PC30</code> 対象ACK</th><td><code class="wire-format">PC30^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>ヘッダーを受け取り，送信者に返信する際にストリーム番号を提供します。</td></tr>
+                <tr><th scope="row"><code>PC31</code> テキスト ACK</th><td><code class="wire-format">PC31^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>ボディの線を認識し，送信者が続行できるようにします。</td></tr>
+                <tr><th scope="row"><code>PC32</code> 最終テキスト</th><td><code class="wire-format">PC32^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>送信者が遺体を送信を終えたことを示します</td></tr>
+                <tr><th scope="row"><code>PC33</code> 終了する ACK</th><td><code class="wire-format">PC33^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>送信者に最終確認を返します。</td></tr>
+                <tr><th scope="row"><code>PC40</code> ファイル転送</th><td><code class="wire-format">PC40^<wbr>to-node^<wbr>from-node^<wbr>filename^<wbr>bulletin-flag^<wbr>lines^</code>名前でファイル転送を開きます。フラグは公告処理を指示する。DXSpider発電機は最終スロットでラインブロックサイズを使用します</td></tr>
+                <tr><th scope="row"><code>PC42</code> 妊娠中絶</th><td><code class="wire-format">PC42^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>確認された進行中の転送を終了します。</td></tr>
+                <tr><th scope="row"><code>PC43</code> 外部郵便</th><td><code class="wire-format">PC43^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^<wbr>line-count^~</code>オリジナルの外部メールの対象記録文書化されたレイアウトでは 個々の送信者を省略しますCLXとDXSpiderは，この歴史的メール形式のサポートを省略している。</td></tr>
+                <tr><th scope="row"><code>PC49</code> ニュースリリース削除</th><td><code class="wire-format">PC49^<wbr>sender^<wbr>subject^<wbr>hop^~</code>確認された公告の削除要請を配布する。許可と転送ルールはノードによって異なります。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-services">リモートサービスとユーザーデータ</h4>
+          <p>これらの記録はノードをアドレスまたはユーザ情報を配布します。サポートはオプションですリモートコマンド アクセスとデータベース更新は受信 sysop s の構成に依存します。</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-services">
+              <thead><tr><th scope="col">レコード</th><th scope="col">伝送形式と意味</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC34</code> 司令部</th><td><code class="wire-format">PC34^<wbr>to-node^<wbr>from-node^<wbr>command^~</code>許可されたリモートコマンドを実行するレガシー要求</td></tr>
+                <tr><th scope="row"><code>PC35</code> 命令応答</th><td><code class="wire-format">PC35^<wbr>to-node^<wbr>from-node^<wbr>output^~</code>要求するノードにコマンド出力を返します。</td></tr>
+                <tr><th scope="row"><code>PC36</code> 指示表示</th><td><code class="wire-format">PC36^<wbr>to-node^<wbr>from-node^<wbr>show-command^~</code>リモート表示またはクエリを要求します。DXSpiderは <code>PC34</code>と同じハンドルで送信します</td></tr>
+                <tr><th scope="row"><code>PC37</code> データベースアクション</th><td><code class="wire-format">PC37^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>command^~</code>データベースの更新に関連したコマンドとして元の添付書にラベル付けされています。ストリーム前に追加ユーザが表示される。そのレイアウトをバージョンの特定として扱います</td></tr>
+                <tr><th scope="row"><code>PC41</code> ユーザー情報</th><td><code class="wire-format">PC41^<wbr>user^<wbr>type^<wbr>value^<wbr>hop^~</code>呼び出し信号の属性を公表する。DXSpiderは，<code>1</code>を名前として，<code>2</code>をQTHとして，<code>3</code>を緯度と長itudeとして，<code>4</code>をホームノードとして，<code>5</code>をグリッドロケータとして解釈する。</td></tr>
+                <tr><th scope="row"><code>PC44</code> データベースのクエリ</th><td><code class="wire-format">PC44^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>database^<wbr>key^<wbr>user^</code>指定されたユーザの代わって，資格者によって識別されたデータベースに鍵を要求する。</td></tr>
+                <tr><th scope="row"><code>PC45</code> 尋問結果</th><td><code class="wire-format">PC45^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>result^~</code>リクエストストリームのデータを返します。現在のDXSpider発電機は，裸の分離符号で線を終了します。</td></tr>
+                <tr><th scope="row"><code>PC46</code> 問い合わせは完了</th><td><code class="wire-format">PC46^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>流れの結果が終わります</td></tr>
+                <tr><th scope="row"><code>PC47</code> データベースの更新</th><td><code class="wire-format">PC47^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>database^<wbr>key^<wbr>stream^<wbr>type^</code>データベース更新記録。最後のタイプスロットはAK1A付録に表示され，DXSpiderの歴史的概要から省略されています。</td></tr>
+                <tr><th scope="row"><code>PC48</code> ユーザーデータベース</th><td><code class="wire-format">PC48^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>qualifier^<wbr>key^<wbr>user^</code>ユーザデータベース操作では，<code>PC44</code>と同じフィールド順序を使用します。原作の添付録は更新のラベルです後に書かれた文書では 要求として表記されています</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">AK1A記録リストとCLXサポートマトリックス <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">DXSpider レコードジェネレーター <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXMsg.pm" target="_blank" rel="noopener noreferrer">DXSpiderメールステートマシン <span aria-hidden="true">↗</span></a></p>
+        </section>
+
+        <section class="protocol-section" aria-labelledby="extensions">
+          <p class="eyebrow">後から追加された拡張</p>
+          <h2 id="extensions">拡張DXスポットとPC9xルーティング</h2>
+          <p class="protocol-lead">CC ClusterはDXスポットにアドレス情報を追加しました。DXSpiderは発信元に基づくルーティングと、個別メッセージ、アナウンス、チャットに共通の形式を導入しました。新しいノードはリンクごとにこれらの機能を使うかどうかを合意し、古いノードとは従来のレコードを交換できます。</p>
+
+          <h3 id="pc61">PC61 DXスポット</h3>
+          <p>Lee Sawkins, VE7CCは<code>PC61</code>を導入した。これは広く展開されている<code>PC11</code>フィールド順序に従い，起源ノードコールサインとホップカウントの間に発生する報告ステーションのIPアドレスを挿入します。アドレスがIPv4またはIPv6である可能性があります。いくつかの修正およびリレーは空のアドレススロットを受け入れ，検証と転送ルールは異なります。報告ステーションアドレスは発生システムによる主張です。TCPピアアドレスは直接接続のみを識別します。PC61はより割引数を持つ周波数を運ぶことができます。DXSpider Mojoのローカルフォーマッターはまだ10位を発射するので，受信精度はノードが生成する精度とは異なる可能性があります。</p>
+          <figure class="wire-example">
+            <figcaption>PC61 は有効なリンクで PC11 は古いリンクで</figcaption>
+            <pre tabindex="0"><code>PC61^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^192.0.2.17^H4^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H3^</code></pre>
+          </figure>
+          <p>このDXSpider様式のダウングレードでは，リレーはアドレスを取り除き，残りのネットワークホップの数を減らす <code>PC11</code>を使用します。生成されたライン終了は，実装によって異なります.1 つの観測のために両方のフォーマットを受信するノードは，可能な限りアドレスを持てるバージョンを保持しながら複製を抑制することができます。例の住所はドキュメントに留められている。</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">PC61とPC9xプロトコルノート <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProt.pm" target="_blank" rel="noopener noreferrer">DXSpiderスポット転送 <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc9x">PC9xのシーケンスと初期化</h3>
+          <p>ルーティングとメッセージングフレームは，起源呼び出しサインとシーケンスタイムスタンプから始まります。<code>0</code>から <code>86399</code>までの中夜 UTCからの秒です。同じ起源が1秒間に複数のレコードを発行した場合， <code>.01</code>や <code>.02</code>などのサフイクスを追加します。現在のDXSpiderは，<code>PC92</code>トポロジーと保存可能なIDを最大2桁のサフィックス数字で検証する。歴史文書はより一般的な分断配列を記述しています夜中に シーケンス比較が終わりますノードが独自の UTC 時計と比較して，不可信な，時代遅れまたは再生された記録を拒絶します。</p>
+          <p>結節は序列を鍵とし，元状態を複製するので，マッシュを通る2つの経路は同じイベントアイデンティティを持ちます。対象となるトランジット放送は，元のコールシグナル，タイムスタンプ，ユーティフルロードを保持し，ホップを失います。この組み合わせにより 網が冗長なリンクを運ぶことができます 循環する広告を無限に再処理することなく指示式講演は選択された経路を使用できます。PC11とPC61は，独自のDXレポートタイムスタンプと複製操作を保持している。</p>
+          <figure class="wire-example">
+            <figcaption>公開されたピアトラスをベースにしたイラストレーティング DXSpider スタートアップ</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^DXSpider Version: 1.57 Build: 569 pc9x^5457^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320^A^^5N0XYZ-1^H99^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320.01^K^5GB7AAA-2:5457:569^1^1^H99^
+GB7AAA-2 → N0XYZ-1   PC20^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320^A^^5GB7AAA-2^H99^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320.01^K^5N0XYZ-1:5457:569^1^0^H99^
+N0XYZ-1 → GB7AAA-2   PC22^</code></pre>
+          </figure>
+          <p><code>PC18</code>で能力を広告する受信機このDXSpider流では，設定されたピアから有効な初期<code>PC92</code>が，そのセッションのための近代的なルーティングを確認します。<code>PC20</code>と <code>PC22</code>は，初期化をまだ制限している。PC9xを無効にし，DXSpiderは必要なピアトラフィックが欠けているときに古いスタイルのルーティングを選択できます。交渉モードを診断する際，完了した交換と後のフレームを確認する。</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">文書化された DXSpider スタートアップの痕跡 <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">現在の配列と握手論理 <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc92">PC92 トポロジーと保存性メッセージ</h3>
+          <p>各現代ノードは直接の隣人やユーザに対する独自の見方を生み出します直接接続された古典的な同級者の会員権を持つ可能性があります。他のノードでは，適格な広告をリレーズし，各レポートの起源を保存して，それらをルーティングビューに組み合わせます。</p>
+
+          <h4 id="pc92-actions">PC92サブタイプとフィールド順序</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="pc92-actions">
+              <thead><tr><th scope="col">亜型</th><th scope="col">伝送形式と意味</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>A</code> 追加する</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>A^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>テーマ の リスト の 添付 を 追加 する か 更新 する。省略されたオブジェクトは，既存の会員に留まります。</td></tr>
+                <tr><th scope="row"><code>C</code> スナップショット</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>C^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>対象の会員登録の完全な設定受信者は，前回の瞬時に追加と撤回を調整する。現在のネイティブ DXSpider C はリレースロットを空にして，オブジェクトリストを起源ノードで開始します。</td></tr>
+                <tr><th scope="row"><code>D</code> 削除する</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>D^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>指定された添付を撤回する。他の情報源は，まだこれらの物体の経路を宣伝することができます。現在のDXSpiderは，リレーのみDを原始からそのクラシックリレーを撤回したものと解釈することもできます。</td></tr>
+                <tr><th scope="row"><code>K</code> 保持する</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>K^<wbr>node-object^<wbr>node-count^<wbr>user-count[^<wbr>address][^<wbr>build-id]^<wbr>hop^</code>リフレッシュする活性化 そしてカウントとオプションソフトウェアのメタデータを提供しますノードオブジェクトには，互換性バージョンとビルド番号が含まれます。別々のアドレスとビルドIDスロットはオプションです。アドレスがないと，空っぽのアドレスのスロットを保持する。</td></tr>
+                <tr><th scope="row"><code>F</code> 探す</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>F^<wbr>requester^<wbr>target^<wbr>hop^</code>オプション DXSpider 経路の検索要求実施と修正の間にはサポートが異なります。</td></tr>
+                <tr><th scope="row"><code>R</code> 答えを検索</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>R^<wbr>recipient^<wbr>target^<wbr>route-flag^<wbr>ping-ms^<wbr>hop^</code>オプション応答で，報告された経路と遅延をミリ秒で返します。DXSpiderのハンドラーは，別のノード (<code>2</code>) を通る経路から直接添付 (<code>1</code>) を区別します。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>リレー スロットとノードまたはユーザオブジェクト</h4>
+          <p><code>A</code>,<code>C</code>,<code>D</code>については，サブタイプの直後に位置するフィールドは，リレーに割り当てられる。空きリレーは連続して2つの分離符号として表示され，その起源が主体であることを意味します。異なったリレーで，起源はシーケンスIDを所有し，リレーはそのメンバーが記述されている主体である。古い捕獲は，その予約されたスロットで起源を繰り返すことができる。<code>K</code>では，サブタイプの後最初のフィールドは明示されたノードオブジェクトであり，その後に2つのカウントスロットがあります。</p>
+          <p>対象は3つの旗をコードする 1桁から始まる。<code>1</code> をここに追加し， <code>2</code> を伝統的な外部ノードと <code>4</code> をノードに追加します。<code>1G4ABC</code>は現在ユーザであり， <code>4N0XYZ-1</code>はここでビットが明確であるノードであり， <code>5N0XYZ-1</code>は現在ノードで， <code>7W1XYZ-3</code>は現在伝統的なノードである。呼び出しサインは，分離符なしで数字をフォローします。メタデータは 腸に続く。</p>
+          <p>DXSpider A/C/Dレコードでは，オブジェクトはバージョン，アドレス，または両方持っていることができる。現在のデコーダーは，歴史バージョン/ビルドの組み合わせも受け入れます。例えば，<code>7W1XYZ-3:5457</code>はバージョンメタデータを追加し，<code>1G4ABC:192.0.2.17</code>にはIPv4アドレスが含まれます。埋め込まれたIPv6は，アドレスは通常コロンを使用するコマを使用します。<code>2001,db8,,17</code>を <code>2001:db8::17</code>に解読する<code>PC61</code>と <code>PC92 K</code>の別々のアドレスフィールドは，通常のIPアドレス符号を使用します。</p>
+          <figure class="wire-example">
+            <figcaption>ネイティブ・スナップショット，ユーザー変更，クラシック・ピアス・スナップショート，キーパーメッセージ</figcaption>
+            <pre tabindex="0"><code>PC92^GB7AAA-2^52321^C^^5GB7AAA-2:5457^5N0XYZ-1^1G4ABC:2001,db8,,17^H99^
+PC92^GB7AAA-2^52322^A^^1G4DEF^H99^
+PC92^GB7AAA-2^52323^D^^1G4ABC^H99^
+PC92^GB7AAA-2^52324^C^7W1XYZ-3:5457^1K1XYZ^H99^
+PC92^GB7AAA-2^52325^K^5GB7AAA-2:5457:940^2^1^^mojo/example^H99^</code></pre>
+          </figure>
+          <p>最初の行は <code>GB7AAA-2</code>自分で撮った写真次の2つは <code>G4DEF</code>を追加して <code>G4ABC</code>を削除します4つ目は <code>W1XYZ-3</code>という別のテーマを記述し クラシックなリンクを通じて到達したものです最終的なキーパリブは 2 つのノードと 1 つのユーザを報告しますユーザカウント後，その隣接する分離符号は別々のアドレスを空白にします。</p>
+          <p>定期的な<code>C</code>記録は，見逃した変更を調整し，<code>K</code>記録は瞬間の存在とカウントを保持する。ステイ状態は ソフトウェアと構成によって 衰退します例えば，レビューされたDXSpider Mojoソースは，標準的に4時間ごとにネイティブスナップショットをスケジュールし，リンク起動後より短い更新を行い，毎時間保持します。区間はローカル設定です古典的なリンク境界線では，サポートされているレガシーノードとユーザーレコードを PC92に翻訳したり，旧式の広告に再投影することもできます。遠隔ノードに対する古典的な同級者の学問的な見解は，直接的な結合よりも弱い証拠です。</p>
+          <p class="source-line"><a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">PC92発電機とフィールドレイアウト <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">PC92解読とトポロジー処理 <span aria-hidden="true">↗</span></a> · <a href="https://wiki.dxcluster.org/wiki/DXSpider_Variables_Reference" target="_blank" rel="noopener noreferrer">DXSpider 時計変数 <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc93">PC93 会話，発表，チャット</h3>
+          <code class="wire-format">PC93^<wbr>origin^<wbr>id^<wbr>destination^<wbr>sender^<wbr>via^<wbr>text[^<wbr>original-node][^<wbr>sender-ip]^<wbr>hop^</code>
+          <p><code>origin</code>と <code>id</code>は，PC9x封筒を識別する。目的地が配送を決定しますルータブルな呼び出し信号が 指示された会話になります<code>*</code>は一般的な発表を表し， <code>SYSOP</code>はノード管理者を対象とし， <code>WX</code>は天気を表します。<code>#9000</code>のようなグループ名でチャットを識別する。チャットテキストは <code>#1</code> から <code>#999</code> までのシリアルとスペースで始まり，受信者が繰り返しテキストを区別するのを助けることができます。DXSpiderは，<code>*</code>を無制限値として受け入れます。サポートされたケースでは，viaフィールドはノードまたはローカルルーティング制限を搭載することができます。</p>
+          <p>公開されたPC93の注記では，テキスト内の分離符号として<code>%5E</code>を指定している。レビューされたモジョ発電機は <code>~</code> を置き換えるので，リレーニング時にペアコードを保存します。オプション オリジナルノードはゲートウェイ生成された封筒の背後にある古いソースを識別し，オプションのIPは送信者を記述します。IPが単独で提供されている場合，元のノードスロットを空にしておく。IPv4は通常の符号で表示されます。IPv6処理は実装によって異なります。レビューされた Mojo ソースでは，ジェネレーターは最初のコロン文字を逗号で置き換えるが，受信機は IP アドレスとしてフィールドをチェックするので，アドレスメタデータは一部のペア間で失われる可能性があります。</p>
+          <p>同級者はメッセージを独自のユーザーに送信したり，近代的なフレームを転送したり， <code>PC10</code>トークや <code>PC12</code>広告に適切なメッセージをクラシックリンクで翻訳したりすることができます。これらの翻訳は新しいメタデータを省略することができます。</p>
+          <figure class="wire-example">
+            <figcaption>指導式講演，アドレスとグループチャットによる放送</figcaption>
+            <pre tabindex="0"><code>PC93^GB7AAA-2^52330^K1XYZ^G4ABC^*^Are you on 20m?^H99^
+PC93^GB7AAA-2^52331^*^G4ABC^*^Club net at 1800Z^^192.0.2.17^H99^
+PC93^GB7AAA-2^52332^#9000^G4ABC^*^#27 Good evening^H99^</code></pre>
+          </figure>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">公開された PC93の定義 <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">モジョPC93発電機 <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="other-extensions">その他の記録と実施の違い</h3>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="other-extensions">
+              <thead><tr><th scope="col">レコード</th><th scope="col">伝送形式と意味</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC73</code> WCY</th><td><code class="wire-format">PC73^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>expected-k^<wbr>sunspots^<wbr>solar-activity^<wbr>geomagnetic-field^<wbr>aurora^<wbr>reporter^<wbr>origin-node^<wbr>hop^</code>拡大伝播公告WWV記録と比較して，予想されるK,太陽の斑点数と太陽活動，地磁場と光場を別々に含む。</td></tr>
+                <tr><th scope="row"><code>PC75</code> 透明性がない</th><td>パケットの概要は，有用荷を定義していない。DXSpiderの操作は，最初の有用荷フィールドを目的地として使用し，記録をリレーズすることができます。その行動だけで，可動用荷のレイアウトが確立されません。</td></tr>
+                <tr><th scope="row"><code>PC84</code> / <code>PC85</code> CLX コマンド</th><td><code class="wire-format">PC84^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>command^~<br>PC85^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>output^~</code>CLX リモコン要求と応答ユーザスロットは，二つのノードアイデンティティに加えて，オペレーターを識別する。これはオリジナルのAK1A範囲の外の CLXレコードです。</td></tr>
+                <tr><th scope="row"><code>PC91</code> スポット変数</th><td><code class="wire-format">PC91^<wbr>origin^<wbr>id^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>address^<wbr>hop^~</code>DXSpiderにはタイムスタンプ付きのDXレポート生成器があり，そのバナーで<code>91</code>を広告することができます。レビューされたMojoソースでは 通常のDXレポート転送部門が無効です相互運用 DX 報告は，トラフィックはまだ <code>PC11</code> または <code>PC61</code> を使用している。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="protocol-list">
+            <li>DXスパイダー同級者ごとにPC9xを交渉する現代のセッションでは PC92 がトポロジーで PC93 は通常の DX 報告の報告とともにメッセージングに使用されます。Legacy 同級者はまだリンク設定の対象となるクラシックフレームを交換することができます。</li>
+            <li>CC Cluster. PC61に由来し，文書化された相互運用性テストで近代的なルーティング交換も備えています。 CC Cluster セッションはDXSpiderの受信機主導の握手と異なる可能性があります。 <code>CC11</code>と <code>CC61</code>はCCユーザーマニュアルで説明されている拡張クライアント面のフォーマットです。</li>
+            <li>AR-Cluster 6.6. DXSpider と CC Cluster に PCxx/PC9x ピアモード を提供する。適切な配置の ARC6.6 ピア の 2 つ は，ARC6 の独自のフレーム上で PC9x を交渉することもできます。クラシック ARC6 構成は ARX を使用し，ARC4 は独自の互換性経路を持っています。</li>
+            <li>ゴークラスター文書 PC92 A/C/D/K及び特定の DXSpiderと CC Clusterの握手プロフィール。文書化された範囲は古典的なトポロジーブリッジングのサブセットをカバーしています機能とスタートアップサポートは，同級実装とバージョンと比較して検証されるべきです。</li>
+          </ul>
+          <p class="source-line"><a href="https://www.g4ifb.com/CC_User_Manual.pdf#page=8" target="_blank" rel="noopener noreferrer">CC ユーザーワイヤルフォーマット概要 <span aria-hidden="true">↗</span></a> · <a href="https://www.arcluster.org/sysop-guide/" target="_blank" rel="noopener noreferrer">AR-Clusterのピースモード <span aria-hidden="true">↗</span></a> · <a href="https://github.com/N2WQ/GoCluster/blob/main/peer/README.md" target="_blank" rel="noopener noreferrer">GoCluster ピアリング参照 <span aria-hidden="true">↗</span></a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="ja.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="サイトのポリシー">
+        <ul class="footer-links">
+          <li><a href="cookies-ja.html">Cookie</a></li>
+          <li><a href="privacy-ja.html">プライバシー</a></li>
+          <li><a href="terms-of-use-ja.html">利用規約</a></li>
+        </ul>
+      </nav>
+      <a class="back-to-top" href="#top">ページの先頭へ <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

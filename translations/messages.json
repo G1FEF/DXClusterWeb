@@ -1,0 +1,1223 @@
+{
+  "a-guide-to-the-worldwide-amateur-radio-dx": {
+    "text": "A guide to the worldwide amateur radio DX Cluster network. Learn how DX spots travel, connect to a node, and explore current and historical cluster software."
+  },
+  "dx-cluster-network-amateur-radio-spotting": {
+    "text": "DX Cluster Network | Amateur Radio Spotting"
+  },
+  "how-amateur-radio-dx-spots-travel-how-to": {
+    "text": "How amateur radio DX spots travel, how to connect to a cluster, and the software behind the network."
+  },
+  "skip-to-content": {
+    "text": "Skip to content"
+  },
+  "main-navigation": {
+    "text": "Main navigation"
+  },
+  "overview": {
+    "text": "Overview"
+  },
+  "how-it-works": {
+    "text": "How it works"
+  },
+  "protocol": {
+    "text": "Protocol"
+  },
+  "software": {
+    "text": "Software"
+  },
+  "connect": {
+    "text": "Connect"
+  },
+  "worldwide-amateur-radio": {
+    "text": "Worldwide amateur radio"
+  },
+  "the-dx-cluster": {
+    "text": "The DX Cluster"
+  },
+  "network": {
+    "text": "network"
+  },
+  "find-out-who-s-on-the-air-where": {
+    "text": "Find out who’s on the air, where to tune, and how a signal heard at one receiver becomes a spot shared around the world."
+  },
+  "connect-to-a-node": {
+    "text": "Connect to a node"
+  },
+  "browse-software": {
+    "text": "Browse software"
+  },
+  "network-schematic": {
+    "text": "Network schematic"
+  },
+  "a-radio-operator-submits-a-spot-to-a": {
+    "text": "A radio operator submits a spot to a cluster node. A skimmer feed also supplies spots, and two peer nodes exchange spots with the cluster node."
+  },
+  "operator": {
+    "text": "Operator"
+  },
+  "skimmer-feed": {
+    "text": "Skimmer feed"
+  },
+  "peer-node-a": {
+    "text": "Peer node A"
+  },
+  "peer-node-b": {
+    "text": "Peer node B"
+  },
+  "cluster-node": {
+    "text": "Cluster node"
+  },
+  "spot-sources": {
+    "text": "Spot sources"
+  },
+  "cluster-nodes": {
+    "text": "Cluster nodes"
+  },
+  "what-is-a-dx-cluster": {
+    "text": "What is a DX Cluster?"
+  },
+  "in-amateur-radio-dx-means-long-distance-communication": {
+    "text": "In amateur radio, DX means long-distance communication. A DX spot is a brief report that tells other operators which station was heard and where to tune. Spots help operators find rare callsigns, follow DXpeditions, and notice when a band opens to a particular part of the world.",
+    "english_html": "In amateur radio, <strong>DX</strong> means long-distance communication. A <strong>DX spot</strong> is a brief report that tells other operators which station was heard and where to tune. Spots help operators find rare callsigns, follow DXpeditions, and notice when a band opens to a particular part of the world."
+  },
+  "the-dx-cluster-network-is-a-worldwide-system": {
+    "text": "The DX Cluster network is a worldwide system of independently operated servers, called nodes. Dick Newell, AK1A, developed the original PacketCluster in the late 1980s for packet radio. Today most connections use the internet, and some nodes still offer access over amateur packet radio.",
+    "english_html": "The <strong>DX Cluster network</strong> is a worldwide system of independently operated servers, called nodes. Dick Newell, AK1A, developed the original PacketCluster in the late 1980s for packet radio. Today most connections use the internet, and some nodes still offer access over amateur packet radio."
+  },
+  "dx-cluster-history-and-resources": {
+    "text": "DX Cluster history and resources"
+  },
+  "anatomy-of-a-spot": {
+    "text": "Anatomy of a spot"
+  },
+  "example": {
+    "text": "Example"
+  },
+  "callsign-of-the-station-reporting-the-spot": {
+    "text": "Callsign of the station reporting the spot"
+  },
+  "frequency-in-khz-here-14-025-mhz": {
+    "text": "Frequency in kHz, here 14.025 MHz"
+  },
+  "callsign-of-the-station-heard": {
+    "text": "Callsign of the station heard"
+  },
+  "morse-code-listening-2-khz-above-its-transmit": {
+    "text": "Morse code, listening 2 kHz above its transmit frequency"
+  },
+  "14-27-utc-sometimes-called-zulu-time": {
+    "text": "14:27 UTC, sometimes called Zulu time"
+  },
+  "the-network": {
+    "text": "The network"
+  },
+  "how-a-spot-travels": {
+    "text": "How a spot travels"
+  },
+  "a-report-can-reach-operators-on-many-different": {
+    "text": "A report can reach operators on many different nodes within seconds. Each node decides which reports it accepts, forwards and displays."
+  },
+  "a-station-is-heard": {
+    "text": "A station is heard"
+  },
+  "an-operator-copies-a-callsign-on-the-air": {
+    "text": "An operator copies a callsign on the air and submits its frequency and an optional comment. An automated receiver can also decode a transmission and generate a spot."
+  },
+  "a-node-shares-the-spot": {
+    "text": "A node shares the spot"
+  },
+  "the-receiving-node-applies-its-local-rules-and": {
+    "text": "The receiving node applies its local rules and relays eligible reports to its configured peers. Peer nodes can carry the report onward, with filters and duplicate checks shaping what each link carries."
+  },
+  "operators-see-the-report": {
+    "text": "Operators see the report"
+  },
+  "telnet-clients-logging-programs-and-web-dashboards-display": {
+    "text": "Telnet clients, logging programs and web dashboards display the reports they receive. Filters can narrow the stream by band, callsign or spotter location, depending on the software."
+  },
+  "how-nodes-talk-to-each-other": {
+    "text": "How nodes talk to each other"
+  },
+  "operators-typically-use-a-readable-telnet-session-peer": {
+    "text": "Operators typically use a readable Telnet session. Peer links exchange structured PacketCluster protocol messages over TCP/IP or, on some systems, AX.25 packet radio. {1} is a classic spot message, while {2} extends it. DXSpider also uses {3} to share routing information. Sysops coordinate peer links and configure the protocol their software supports.",
+    "english_html": "Operators typically use a readable Telnet session. Peer links exchange structured PacketCluster protocol messages over TCP/IP or, on some systems, AX.25 packet radio. <code>PC11</code> is a classic spot message, while <code>PC61</code> extends it. DXSpider also uses <code>PC92</code> to share routing information. Sysops coordinate peer links and configure the protocol their software supports.",
+    "inline": [
+      "<code>PC11</code>",
+      "<code>PC61</code>",
+      "<code>PC92</code>"
+    ]
+  },
+  "read-the-node-protocol-guide": {
+    "text": "Read the node protocol guide"
+  },
+  "where-skimmer-spots-come-from": {
+    "text": "Where skimmer spots come from"
+  },
+  "software-receivers-automatically-decode-callsigns-and-report-observations": {
+    "text": "Software receivers automatically decode callsigns and report observations such as frequency, time and signal-to-noise ratio. The Reverse Beacon Network (RBN) gathers reports from volunteer receivers. Cluster nodes that carry an RBN feed may offer it alongside human spots, sometimes through an opt-in setting."
+  },
+  "reverse-beacon-network-feeds": {
+    "text": "Reverse Beacon Network feeds"
+  },
+  "depending-on-the-node-you-can-also-search": {
+    "text": "Depending on the node, you can also search recent spot history, read solar and geomagnetic reports, and exchange announcements or direct messages with other operators."
+  },
+  "software-directory": {
+    "text": "Software directory"
+  },
+  "software-behind-the-network": {
+    "text": "Software behind the network"
+  },
+  "node-software-runs-the-servers-that-exchange-spots": {
+    "text": "Node software runs the servers that exchange spots. Receivers and feed tools supply automated reports, while clients and logging programs let operators use them."
+  },
+  "cluster-node-software": {
+    "text": "Cluster node software"
+  },
+  "publicly-documented-node-implementations-including-historical-projects-project": {
+    "text": "Publicly documented node implementations, including historical projects. Project links lead to downloads, source code or archived documentation where available."
+  },
+  "platform": {
+    "text": "Platform"
+  },
+  "about": {
+    "text": "About"
+  },
+  "open-source-perl-implementation-by-dirk-koopman-supports": {
+    "text": "Open-source Perl implementation by Dirk Koopman. Supports internet and packet-radio access, peer links and extensive spot filters."
+  },
+  "lee-sawkins-s-cluster-server-with-filtering-peer": {
+    "text": "Lee Sawkins’s cluster server, with filtering, peer links and user access. The same project distributes the CC User desktop client."
+  },
+  "originally-developed-by-terry-gerdes-with-continued-development": {
+    "text": "Originally developed by Terry Gerdes, with continued development by Max George, NG7M. The 6.6 project updates interoperability and administration tools."
+  },
+  "open-source-go-server-that-combines-peer-and": {
+    "text": "Open-source Go server that combines peer and automated feeds. Provides Telnet and web access and supports DXSpider and CC Cluster peering."
+  },
+  "python-server-with-telnet-a-public-web-interface": {
+    "text": "Python server with Telnet, a public web interface, a sysop console, SQLite storage and DXSpider-compatible node links."
+  },
+  "historical-packetcluster-compatible-implementation-by-franta-bendl-and": {
+    "text": "Historical PacketCluster-compatible implementation by Franta Bendl and Ben Buettner."
+  },
+  "historical-finnish-packet-radio-cluster-server-by-heikki": {
+    "text": "Historical Finnish packet-radio cluster server by Heikki Hannikainen, with its own command set."
+  },
+  "historical-packetcluster-compatible-server-by-olivier-le-cam": {
+    "text": "Historical PacketCluster-compatible server by Olivier Le Cam, published for several operating systems."
+  },
+  "dick-newell-s-original-packet-radio-cluster-software": {
+    "text": "Dick Newell’s original packet-radio cluster software. Its spot format and commands influenced the implementations that followed."
+  },
+  "historical-windows-cluster-package-by-jim-kehler-used": {
+    "text": "Historical Windows cluster package by Jim Kehler, used to run nodes such as K4FCG."
+  },
+  "dxcluster-info-software-archive": {
+    "text": "DXCluster.info software archive"
+  },
+  "skimmers-and-data-tools": {
+    "text": "Skimmers and data tools"
+  },
+  "decodes-multiple-morse-signals-at-once": {
+    "text": "Decodes multiple Morse signals at once."
+  },
+  "feeds-multiband-cw-spots-from-compatible-receivers": {
+    "text": "Feeds multiband CW spots from compatible receivers."
+  },
+  "produces-automated-radioteletype-spots": {
+    "text": "Produces automated radioteletype spots."
+  },
+  "open-source-wideband-morse-skimmer-with-rbn-compatible": {
+    "text": "Open-source wideband Morse skimmer with RBN-compatible output."
+  },
+  "decodes-digital-signals-and-can-feed-ft4-and": {
+    "text": "Decodes digital signals and can feed FT4 and FT8 reports to RBN Aggregator."
+  },
+  "collects-filters-and-uploads-decoder-reports-to-the": {
+    "text": "Collects, filters and uploads decoder reports to the RBN."
+  },
+  "callsign-prefix-and-country-reference-data-for-classic": {
+    "text": "Callsign-prefix and country reference data for classic cluster software."
+  },
+  "desktop-clients-and-loggers": {
+    "text": "Desktop clients and loggers"
+  },
+  "windows-client-with-graphical-filters-and-logger-integration": {
+    "text": "Windows client with graphical filters and logger integration."
+  },
+  "dedicated-telnet-client-from-w1hkj": {
+    "text": "Dedicated Telnet client from W1HKJ."
+  },
+  "collects-and-filters-reports-from-several-feeds": {
+    "text": "Collects and filters reports from several feeds."
+  },
+  "contest-logger-with-a-cluster-fed-band-map": {
+    "text": "Contest logger with a cluster-fed band map."
+  },
+  "cluster-display-with-callsign-lookup-and-radio-tuning": {
+    "text": "Cluster display with callsign lookup and radio tuning."
+  },
+  "and": {
+    "text": "and"
+  },
+  "station-loggers-with-spot-displays-and-rig-integration": {
+    "text": "Station loggers with spot displays and rig integration."
+  },
+  "web-spotting-and-alerts": {
+    "text": "Web spotting and alerts"
+  },
+  "browser-based-spot-feed-and-spot-search": {
+    "text": "Browser-based spot feed and spot search."
+  },
+  "live-spots-spot-search-and-statistics": {
+    "text": "Live spots, spot search and statistics."
+  },
+  "browser-based-spot-display-with-filters": {
+    "text": "Browser-based spot display with filters."
+  },
+  "notifications-for-matching-spots-from-dx-cluster-rbn": {
+    "text": "Notifications for matching spots from DX Cluster, RBN and other services."
+  },
+  "web-based-spot-display-and-logbook-with-several": {
+    "text": "Web-based spot display and logbook with several feeds."
+  },
+  "aggregates-dx-cluster-and-outdoor-programme-spots-for": {
+    "text": "Aggregates DX Cluster and outdoor programme spots for its web display and API."
+  },
+  "more-web-clusters": {
+    "text": "More web clusters"
+  },
+  "getting-started": {
+    "text": "Getting started"
+  },
+  "choose-a-node-look-up-its-hostname-and": {
+    "text": "Choose a node. Look up its hostname and port in the Telnet directory. To browse in your browser, open a web spotting service such as DX Summit.",
+    "english_html": "<strong>Choose a node.</strong> Look up its hostname and port in the Telnet directory. To browse in your browser, open a web spotting service such as DX Summit."
+  },
+  "set-up-your-client-enter-the-hostname-and": {
+    "text": "Set up your client. Enter the hostname and port in your logger or Telnet client. At the login prompt, enter your own callsign and follow the node’s instructions.",
+    "english_html": "<strong>Set up your client.</strong> Enter the hostname and port in your logger or Telnet client. At the login prompt, enter your own callsign and follow the node’s instructions."
+  },
+  "read-and-filter-spots-try-or-to-list": {
+    "text": "Read and filter spots. Try {1} or {2} to list recent spots. Use {3} to check the commands for your node. Some nodes require registration before accepting your spots.",
+    "english_html": "<strong>Read and filter spots.</strong> Try <code>show/dx</code> or <code>sh/dx</code> to list recent spots. Use <code>help</code> to check the commands for your node. Some nodes require registration before accepting your spots.",
+    "inline": [
+      "<code>show/dx</code>",
+      "<code>sh/dx</code>",
+      "<code>help</code>"
+    ]
+  },
+  "find-a-telnet-node": {
+    "text": "Find a Telnet node"
+  },
+  "dxspider-connection-guide": {
+    "text": "DXSpider connection guide"
+  },
+  "dxspider-quick-reference": {
+    "text": "DXSpider quick reference"
+  },
+  "list-recent-spots": {
+    "text": "List recent spots."
+  },
+  "submit-an-on-air-observation": {
+    "text": "Submit an on-air observation."
+  },
+  "enable-skimmer-spots-where-the-node-carries-them": {
+    "text": "Enable skimmer spots where the node carries them."
+  },
+  "close-the-connection": {
+    "text": "Close the connection."
+  },
+  "dxspider-command-reference": {
+    "text": "DXSpider command reference"
+  },
+  "on-air-and-contest-etiquette": {
+    "text": "On-air and contest etiquette"
+  },
+  "listen-and-verify-the-callsign-frequency-and-any": {
+    "text": "Listen and verify the callsign, frequency and any split instructions before calling or posting. Keep comments relevant to the station you heard. If you’re contesting, check whether your entry category permits cluster and skimmer assistance."
+  },
+  "cq-ww-rules": {
+    "text": "CQ WW rules"
+  },
+  "back-to-top": {
+    "text": "Back to top"
+  },
+  "a-field-by-field-dx-cluster-node-protocol": {
+    "text": "A field-by-field DX Cluster node protocol reference covering the original AK1A PC10–PC51 records and newer PC61, PC92 and PC93 extensions."
+  },
+  "protocol-dx-cluster-network": {
+    "text": "Protocol | DX Cluster Network"
+  },
+  "the-original-packetcluster-peer-protocol-and-the-extensions": {
+    "text": "The original PacketCluster peer protocol and the extensions used by DXSpider, CC Cluster, AR-Cluster and other nodes."
+  },
+  "dx-cluster-technical-reference": {
+    "text": "DX Cluster technical reference"
+  },
+  "how-peer-nodes-establish-a-link-exchange-spots": {
+    "text": "How peer nodes establish a link, exchange spots and keep track of routes, from the original AK1A PacketCluster records to DXSpider’s PC9x extensions."
+  },
+  "on-this-page": {
+    "text": "On this page"
+  },
+  "original-packetcluster": {
+    "text": "Original PacketCluster"
+  },
+  "framing-and-field-notation": {
+    "text": "Framing and field notation"
+  },
+  "link-setup-and-forwarding": {
+    "text": "Link setup and forwarding"
+  },
+  "pc10-pc51-record-reference": {
+    "text": "PC10–PC51 record reference"
+  },
+  "protocol-extensions": {
+    "text": "Protocol extensions"
+  },
+  "pc61-spot-reports": {
+    "text": "PC61 spot reports"
+  },
+  "pc9x-sequencing-and-startup": {
+    "text": "PC9x sequencing and startup"
+  },
+  "pc92-topology": {
+    "text": "PC92 topology"
+  },
+  "pc93-messaging": {
+    "text": "PC93 messaging"
+  },
+  "other-records-and-compatibility": {
+    "text": "Other records and compatibility"
+  },
+  "original-protocol": {
+    "text": "Original protocol"
+  },
+  "ak1a-packetcluster": {
+    "text": "AK1A PacketCluster"
+  },
+  "dick-newell-ak1a-designed-the-pc-protocol-for": {
+    "text": "Dick Newell, AK1A, designed the PC protocol for nodes linked over packet radio. Its text records are still the common basis for exchanging spots between different cluster implementations. Each implementation supports its own subset of the original conference, mail, database and administration features."
+  },
+  "original-packetcluster-appendix-preserved-in-the-clx-manual": {
+    "text": "Original PacketCluster appendix, preserved in the CLX manual"
+  },
+  "record-boundary-a-legacy-record-starts-with-ascii": {
+    "text": "Record boundary. A legacy record starts with ASCII {1} and two digits. The original packet link sends one record per packet with a carriage return ({2}, byte {3}). On TCP, reads may contain a partial record or several records. Interpret the link’s line endings, including {4} where used. Keep any Telnet negotiation outside the record payload.",
+    "english_html": "<strong>Record boundary.</strong> A legacy record starts with ASCII <code>PC</code> and two digits. The original packet link sends one record per packet with a carriage return (<code>CR</code>, byte <code>0x0D</code>). On TCP, reads may contain a partial record or several records. Interpret the link’s line endings, including <code>CRLF</code> where used. Keep any Telnet negotiation outside the record payload.",
+    "inline": [
+      "<code>PC</code>",
+      "<code>CR</code>",
+      "<code>0x0D</code>",
+      "<code>CRLF</code>"
+    ]
+  },
+  "field-boundary-a-caret-byte-separates-fields-records": {
+    "text": "Field boundary. A caret ({1}, byte {2}) separates fields. Records commonly end with either {3} or {4} inside the line. {5} has an empty field between the carets. {6} has one space. A bare tilde may be part of a spot comment in current implementations, so its position matters.",
+    "english_html": "<strong>Field boundary.</strong> A caret (<code>^</code>, byte <code>0x5E</code>) separates fields. Records commonly end with either <code>^</code> or <code>^~</code> inside the line. <code>^^</code> has an empty field between the carets. <code>^ ^</code> has one space. A bare tilde may be part of a spot comment in current implementations, so its position matters.",
+    "inline": [
+      "<code>^</code>",
+      "<code>0x5E</code>",
+      "<code>^</code>",
+      "<code>^~</code>",
+      "<code>^^</code>",
+      "<code>^ ^</code>"
+    ]
+  },
+  "time-and-frequency-spot-frequency-is-in-khz": {
+    "text": "Time and frequency. Spot frequency is in kHz, commonly with one decimal on legacy links. Spot timestamps normally use {1} and {2} in UTC. DXSpider space-pads single-digit days, as in {3}, where {4} represents an ASCII space. Solar records carry a date and an hour from {5} to {6} UTC. A node callsign may include an SSID, such as {7}.",
+    "english_html": "<strong>Time and frequency.</strong> Spot frequency is in kHz, commonly with one decimal on legacy links. Spot timestamps normally use <code>DD-Mon-YYYY</code> and <code>HHMMZ</code> in UTC. DXSpider space-pads single-digit days, as in <code>␠7-Dec-2026</code>, where <code>␠</code> represents an ASCII space. Solar records carry a date and an hour from <code>00</code> to <code>23</code> UTC. A node callsign may include an SSID, such as <code>GB7AAA-2</code>.",
+    "inline": [
+      "<code>DD-Mon-YYYY</code>",
+      "<code>HHMMZ</code>",
+      "<code>␠7-Dec-2026</code>",
+      "<code>␠</code>",
+      "<code>00</code>",
+      "<code>23</code>",
+      "<code>GB7AAA-2</code>"
+    ]
+  },
+  "reading-the-formats-below-names-in-the-wire": {
+    "text": "Reading the formats below. Names in the wire layouts stand for values. Braces group repeated slots, square brackets mark optional parts, and an ellipsis means repeat the preceding group. Those notation marks never appear in the transmitted record. {1} is written as {2} followed by a decimal number.",
+    "english_html": "<strong>Reading the formats below.</strong> Names in the wire layouts stand for values. Braces group repeated slots, square brackets mark optional parts, and an ellipsis means repeat the preceding group. Those notation marks never appear in the transmitted record. <code>hop</code> is written as <code>H</code> followed by a decimal number.",
+    "inline": [
+      "<code>hop</code>",
+      "<code>H</code>"
+    ]
+  },
+  "legacy-framing-and-observed-wire-formats": {
+    "text": "Legacy framing and observed wire formats"
+  },
+  "the-sysops-configure-the-partner-s-callsign-protocol": {
+    "text": "The sysops configure the partner’s callsign, protocol and connection path. On a TCP/Telnet link the calling node may have to complete a callsign and password prompt. The receiving server must recognise the session as a peer. A normal user login gets the cluster prompt and a rendered spot feed."
+  },
+  "in-this-receiver-led-exchange-opens-the-connection": {
+    "text": "In this receiver-led exchange, {1} opens the connection and {2} receives it. The arrows and {3} markers annotate the example.",
+    "english_html": "In this receiver-led exchange, <code>GB7AAA-2</code> opens the connection and <code>N0XYZ-1</code> receives it. The arrows and <code>CR</code> markers annotate the example.",
+    "inline": [
+      "<code>GB7AAA-2</code>",
+      "<code>N0XYZ-1</code>",
+      "<code>CR</code>"
+    ]
+  },
+  "classic-startup-and-a-ping-after-initialisation": {
+    "text": "Classic startup and a ping after initialisation"
+  },
+  "requests-initialisation-and-identifies-the-receiver-s-software": {
+    "text": "{1} requests initialisation and identifies the receiver’s software or compatibility version. The caller sends the configuration it is allowed to share and closes its phase with {2}. The receiver sends its configuration and {3}. Banners, extra records and the amount of topology exchanged vary with the software and link policy. {4} can then test reachability independently of user counts.",
+    "english_html": "<code>PC18</code> requests initialisation and identifies the receiver’s software or compatibility version. The caller sends the configuration it is allowed to share and closes its phase with <code>PC20</code>. The receiver sends its configuration and <code>PC22</code>. Banners, extra records and the amount of topology exchanged vary with the software and link policy. <code>PC51</code> can then test reachability independently of user counts.",
+    "inline": [
+      "<code>PC18</code>",
+      "<code>PC20</code>",
+      "<code>PC22</code>",
+      "<code>PC51</code>"
+    ]
+  },
+  "broadcast-records-such-as-fan-out-to-eligible": {
+    "text": "Broadcast records such as {1} fan out to eligible links. A relay normally leaves the report’s original spotter and node in place, excludes the ingress link and reduces the hop count. A hop count of zero gives no further broadcast reach. Nodes may also discard duplicates or filter by message type. Directed traffic such as talk, mail or a ping follows an available route toward the named destination. The early protocol advertised each node’s view of reachable stations and worked best with a tree of links. When multiple paths circulated stale or conflicting announcements, two nodes could disagree about whether a third node was already reachable.",
+    "english_html": "Broadcast records such as <code>PC11</code> fan out to eligible links. A relay normally leaves the report’s original spotter and node in place, excludes the ingress link and reduces the hop count. A hop count of zero gives no further broadcast reach. Nodes may also discard duplicates or filter by message type. Directed traffic such as talk, mail or a ping follows an available route toward the named destination. The early protocol advertised each node’s view of reachable stations and worked best with a tree of links. When multiple paths circulated stale or conflicting announcements, two nodes could disagree about whether a third node was already reachable.",
+    "inline": [
+      "<code>PC11</code>"
+    ]
+  },
+  "clx-broadcast-hop-and-link-rules": {
+    "text": "CLX broadcast, hop and link rules"
+  },
+  "these-tables-cover-all-42-record-numbers-in": {
+    "text": "These tables cover all 42 record numbers in the original published appendix. Where that appendix and later implementations differ, the layouts are labelled. In addressed records, {1} and {2} identify the destination and source of that record. Replies normally reverse them.",
+    "english_html": "These tables cover all 42 record numbers in the original published appendix. Where that appendix and later implementations differ, the layouts are labelled. In addressed records, <code>to-node</code> and <code>from-node</code> identify the destination and source of that record. Replies normally reverse them.",
+    "inline": [
+      "<code>to-node</code>",
+      "<code>from-node</code>"
+    ]
+  },
+  "spots-solar-reports-and-history": {
+    "text": "Spots, solar reports and history"
+  },
+  "record": {
+    "text": "Record"
+  },
+  "wire-layout-and-meaning": {
+    "text": "Wire layout and meaning"
+  },
+  "live-dx": {
+    "text": "Live DX"
+  },
+  "order-documented-and-used-by-dxspider-the-ak1a": {
+    "text": "Order documented and used by DXSpider. The AK1A appendix prints"
+  },
+  "the-spotter-heard-the-dx-the-origin-node": {
+    "text": "The spotter heard the DX. The origin node admitted the report and remains the same as the spot crosses other nodes."
+  },
+  "solar-flux-and-geomagnetic-indices-followed-by-a": {
+    "text": "Solar flux and geomagnetic indices, followed by a text forecast and the station and node that reported it."
+  },
+  "merge-request": {
+    "text": "Merge request"
+  },
+  "ask-a-partner-for-up-to-the-specified": {
+    "text": "Ask a partner for up to the specified numbers of recent DX and WWV records. A zero count skips that class. A node can use this exchange to fill gaps after a lost link."
+  },
+  "dx-history": {
+    "text": "DX history"
+  },
+  "one-historical-dx-record-the-original-appendix-names": {
+    "text": "One historical DX record. The original appendix names the last slot as the destination station. DXSpider accepts a form ending {1} with a reserved space after that slot, and its merge handler puts the requester there. Interpret it in the context of the merge and peer dialect.",
+    "english_html": "One historical DX record. The original appendix names the last slot as the destination station. DXSpider accepts a form ending <code>^node^ ^~</code> with a reserved space after that slot, and its merge handler puts the requester there. Interpret it in the context of the merge and peer dialect.",
+    "inline": [
+      "<code>^node^ ^~</code>"
+    ]
+  },
+  "wwv-history": {
+    "text": "WWV history"
+  },
+  "one-historical-wwv-record-the-original-appendix-names": {
+    "text": "One historical WWV record. The original appendix names the final slot as the destination. DXSpider’s generated reply uses the requester there and appends the same space field as {1}.",
+    "english_html": "One historical WWV record. The original appendix names the final slot as the destination. DXSpider’s generated reply uses the requester there and appends the same space field as <code>PC26</code>.",
+    "inline": [
+      "<code>PC26</code>"
+    ]
+  },
+  "the-same-dx-spot-received-and-relayed": {
+    "text": "The same DX spot received and relayed"
+  },
+  "topology-presence-and-link-state": {
+    "text": "Topology, presence and link state"
+  },
+  "user-add": {
+    "text": "User add"
+  },
+  "advertises-one-or-more-users-on-the-host": {
+    "text": "Advertises one or more users on the host. Each tuple is a single caret field with three space-separated values. Conference is {1} for in conference or {2} otherwise. Presence is {3} for here or {4} for away.",
+    "english_html": "Advertises one or more users on the host. Each tuple is a single caret field with three space-separated values. Conference is <code>*</code> for in conference or <code>-</code> otherwise. Presence is <code>1</code> for here or <code>0</code> for away.",
+    "inline": [
+      "<code>*</code>",
+      "<code>-</code>",
+      "<code>1</code>",
+      "<code>0</code>"
+    ]
+  },
+  "user-delete": {
+    "text": "User delete"
+  },
+  "withdraws-the-user-s-attachment-to-that-node": {
+    "text": "Withdraws the user’s attachment to that node. Some summaries swap the first two labels. The AK1A appendix and the DXSpider generator both put the user first."
+  },
+  "request-init": {
+    "text": "Request init"
+  },
+  "starts-initialisation-the-description-is-free-text-the": {
+    "text": "Starts initialisation. The description is free text. The numeric version indicates compatibility. Later banners can carry capability tokens and may end in a bare caret."
+  },
+  "node-add": {
+    "text": "Node add"
+  },
+  "advertises-reachable-nodes-each-node-consumes-four-caret": {
+    "text": "Advertises reachable nodes. Each node consumes four caret-separated fields. Repeat the four fields for each node and put a single hop field at the end."
+  },
+  "init-done": {
+    "text": "Init done"
+  },
+  "marks-the-end-of-the-caller-s-initial": {
+    "text": "Marks the end of the caller’s initial configuration in the exchange shown above."
+  },
+  "node-delete": {
+    "text": "Node delete"
+  },
+  "withdraws-a-route-to-the-named-node-the": {
+    "text": "Withdraws a route to the named node. The reason field is text."
+  },
+  "config-done": {
+    "text": "Config done"
+  },
+  "marks-the-end-of-the-receiver-s-initial": {
+    "text": "Marks the end of the receiver’s initial configuration and completes the exchange shown above."
+  },
+  "presence": {
+    "text": "Presence"
+  },
+  "changes-a-user-s-here-flag-to-or": {
+    "text": "Changes a user’s here flag to {1} or {2} without removing the user from the node.",
+    "english_html": "Changes a user’s here flag to <code>1</code> or <code>0</code> without removing the user from the node.",
+    "inline": [
+      "<code>1</code>",
+      "<code>0</code>"
+    ]
+  },
+  "node-list": {
+    "text": "Node list"
+  },
+  "connected-node-list-used-in-certain-initialisation-exchanges": {
+    "text": "Connected-node list used in certain initialisation exchanges. The original appendix shows a comma-separated field. DXSpider also has a generator that joins calls with carets."
+  },
+  "disconnect": {
+    "text": "Disconnect"
+  },
+  "link-level-node-removal-with-a-reason-dxspider": {
+    "text": "Link-level node removal with a reason. DXSpider’s generator can append a hop field."
+  },
+  "user-count": {
+    "text": "User count"
+  },
+  "advertises-the-node-s-local-user-count-and": {
+    "text": "Advertises the node’s local user count and serves as a periodic liveness signal in some implementations. Counts carry no list of callsigns."
+  },
+  "ping": {
+    "text": "Ping"
+  },
+  "requests-a-response-is-the-reply-with-the": {
+    "text": "{1} requests a response. {2} is the reply, with the node calls exchanged. A node may send a ping to a directly linked or routed destination.",
+    "english_html": "<code>1</code> requests a response. <code>0</code> is the reply, with the node calls exchanged. A node may send a ping to a directly linked or routed destination.",
+    "inline": [
+      "<code>1</code>",
+      "<code>0</code>"
+    ]
+  },
+  "talk-announcements-and-conference": {
+    "text": "Talk, announcements and conference"
+  },
+  "talk": {
+    "text": "Talk"
+  },
+  "for-a-direct-talk-the-first-target-is": {
+    "text": "For a direct talk, the first target is the recipient and the later recipient slot is blank, typically one space. With a via node, the first target is that node and the later slot is the final recipient. The appendix documents bell {1} or {2}. DXSpider emits {3} in that slot.",
+    "english_html": "For a direct talk, the first target is the recipient and the later recipient slot is blank, typically one space. With a via node, the first target is that node and the later slot is the final recipient. The appendix documents bell <code>1</code> or <code>0</code>. DXSpider emits <code>*</code> in that slot.",
+    "inline": [
+      "<code>1</code>",
+      "<code>0</code>",
+      "<code>*</code>"
+    ]
+  },
+  "announce": {
+    "text": "Announce"
+  },
+  "as-destination-broadcasts-the-announcement-a-node-callsign": {
+    "text": "{1} as destination broadcasts the announcement. A node callsign directs it. DXSpider uses {2} in the sysop flag for sysop announcements, a space for ordinary announcements and {3} in the weather flag for weather traffic.",
+    "english_html": "<code>*</code> as destination broadcasts the announcement. A node callsign directs it. DXSpider uses <code>*</code> in the sysop flag for sysop announcements, a space for ordinary announcements and <code>1</code> in the weather flag for weather traffic.",
+    "inline": [
+      "<code>*</code>",
+      "<code>*</code>",
+      "<code>1</code>"
+    ]
+  },
+  "join-conference": {
+    "text": "Join conference"
+  },
+  "advertises-that-the-named-user-entered-the-original": {
+    "text": "Advertises that the named user entered the original conference mode."
+  },
+  "leave-conference": {
+    "text": "Leave conference"
+  },
+  "advertises-that-the-same-user-left-conference-mode": {
+    "text": "Advertises that the same user left conference mode."
+  },
+  "conference-text": {
+    "text": "Conference text"
+  },
+  "carries-a-message-for-conference-participants-modern-group": {
+    "text": "Carries a message for conference participants. Modern group chat generally uses a different message type."
+  },
+  "mail-bulletins-and-file-transfer": {
+    "text": "Mail, bulletins and file transfer"
+  },
+  "the-source-opens-a-transfer-with-the-destination": {
+    "text": "The source opens a transfer with {1}. The destination assigns a stream number in {2}. The source sends {3} lines on that stream, yielding for {4} acknowledgements according to the implementation’s block size. {5} ends the body, {6} confirms completion, and {7} can abort a transfer. The stream number belongs to this exchange, so the node pair and direction matter.",
+    "english_html": "The source opens a transfer with <code>PC28</code>. The destination assigns a stream number in <code>PC30</code>. The source sends <code>PC29</code> lines on that stream, yielding for <code>PC31</code> acknowledgements according to the implementation’s block size. <code>PC32</code> ends the body, <code>PC33</code> confirms completion, and <code>PC42</code> can abort a transfer. The stream number belongs to this exchange, so the node pair and direction matter.",
+    "inline": [
+      "<code>PC28</code>",
+      "<code>PC30</code>",
+      "<code>PC29</code>",
+      "<code>PC31</code>",
+      "<code>PC32</code>",
+      "<code>PC33</code>",
+      "<code>PC42</code>"
+    ]
+  },
+  "subject": {
+    "text": "Subject"
+  },
+  "proposes-a-message-transfer-marks-private-mail-and": {
+    "text": "Proposes a message transfer. {1} marks private mail and {2} marks a bulletin in DXSpider. DXSpider extends the header after the subject with BBS, block-line count, return-receipt flag, via node and origin node slots, in that order.",
+    "english_html": "Proposes a message transfer. <code>1</code> marks private mail and <code>0</code> marks a bulletin in DXSpider. DXSpider extends the header after the subject with BBS, block-line count, return-receipt flag, via node and origin node slots, in that order.",
+    "inline": [
+      "<code>1</code>",
+      "<code>0</code>"
+    ]
+  },
+  "text-line": {
+    "text": "Text line"
+  },
+  "carries-one-body-line-to-the-destination-a": {
+    "text": "Carries one body line to the destination. A blank line can be represented by a single space."
+  },
+  "subject-ack": {
+    "text": "Subject ACK"
+  },
+  "accepts-the-header-and-supplies-the-stream-number": {
+    "text": "Accepts the header and supplies the stream number in a reply to the sender."
+  },
+  "text-ack": {
+    "text": "Text ACK"
+  },
+  "acknowledges-a-block-of-body-lines-and-permits": {
+    "text": "Acknowledges a block of body lines and permits the sender to continue."
+  },
+  "end-text": {
+    "text": "End text"
+  },
+  "signals-that-the-sender-has-finished-transmitting-the": {
+    "text": "Signals that the sender has finished transmitting the body."
+  },
+  "end-ack": {
+    "text": "End ACK"
+  },
+  "returns-the-final-acknowledgement-to-the-sender": {
+    "text": "Returns the final acknowledgement to the sender."
+  },
+  "file-forward": {
+    "text": "File forward"
+  },
+  "opens-a-file-transfer-by-name-the-flag": {
+    "text": "Opens a file transfer by name. The flag indicates bulletin handling. The DXSpider generator uses a line block size in the final slot."
+  },
+  "abort": {
+    "text": "Abort"
+  },
+  "terminates-the-identified-in-progress-transfer": {
+    "text": "Terminates the identified in-progress transfer."
+  },
+  "external-mail": {
+    "text": "External mail"
+  },
+  "original-external-mail-subject-record-its-documented-layout": {
+    "text": "Original external-mail subject record. Its documented layout omits an individual sender. CLX and DXSpider omit support for this historical mail format."
+  },
+  "bulletin-delete": {
+    "text": "Bulletin delete"
+  },
+  "distributes-a-deletion-request-for-the-identified-bulletin": {
+    "text": "Distributes a deletion request for the identified bulletin. Permission and forwarding rules vary by node."
+  },
+  "remote-services-and-user-data": {
+    "text": "Remote services and user data"
+  },
+  "these-records-address-a-node-or-distribute-user": {
+    "text": "These records address a node or distribute user information. Support is optional. Remote command access and database updates depend on the receiving sysop’s configuration."
+  },
+  "command": {
+    "text": "Command"
+  },
+  "legacy-request-to-execute-an-authorised-remote-command": {
+    "text": "Legacy request to execute an authorised remote command."
+  },
+  "command-reply": {
+    "text": "Command reply"
+  },
+  "returns-command-output-to-the-requesting-node": {
+    "text": "Returns command output to the requesting node."
+  },
+  "show-command": {
+    "text": "Show command"
+  },
+  "requests-a-remote-display-or-query-dxspider-dispatches": {
+    "text": "Requests a remote display or query. DXSpider dispatches it through the same handler as {1}.",
+    "english_html": "Requests a remote display or query. DXSpider dispatches it through the same handler as <code>PC34</code>.",
+    "inline": [
+      "<code>PC34</code>"
+    ]
+  },
+  "database-action": {
+    "text": "Database action"
+  },
+  "the-original-appendix-labels-it-as-a-command": {
+    "text": "The original appendix labels it as a command associated with a database update. A later summary shows an additional user before the stream. Treat that layout as version-specific."
+  },
+  "user-info": {
+    "text": "User info"
+  },
+  "publishes-a-property-of-a-callsign-dxspider-interprets": {
+    "text": "Publishes a property of a callsign. DXSpider interprets types {1} as name, {2} as QTH, {3} as latitude and longitude, {4} as home node, and {5} as grid locator.",
+    "english_html": "Publishes a property of a callsign. DXSpider interprets types <code>1</code> as name, <code>2</code> as QTH, <code>3</code> as latitude and longitude, <code>4</code> as home node, and <code>5</code> as grid locator.",
+    "inline": [
+      "<code>1</code>",
+      "<code>2</code>",
+      "<code>3</code>",
+      "<code>4</code>",
+      "<code>5</code>"
+    ]
+  },
+  "database-query": {
+    "text": "Database query"
+  },
+  "requests-a-key-in-the-database-identified-by": {
+    "text": "Requests a key in the database identified by the qualifier, on behalf of the named user."
+  },
+  "query-result": {
+    "text": "Query result"
+  },
+  "returns-data-for-the-request-stream-the-current": {
+    "text": "Returns data for the request stream. The current DXSpider generator ends the line with a bare caret."
+  },
+  "query-complete": {
+    "text": "Query complete"
+  },
+  "marks-the-end-of-results-for-the-stream": {
+    "text": "Marks the end of results for the stream."
+  },
+  "database-update": {
+    "text": "Database update"
+  },
+  "original-database-update-record-the-last-type-slot": {
+    "text": "Original database-update record. The last type slot appears in the AK1A appendix and is omitted from DXSpider’s historical summary."
+  },
+  "user-database": {
+    "text": "User database"
+  },
+  "uses-the-same-field-order-as-for-a": {
+    "text": "Uses the same field order as {1} for a user-database operation. The original appendix labels it an update. Later documentation labels it a request.",
+    "english_html": "Uses the same field order as <code>PC44</code> for a user-database operation. The original appendix labels it an update. Later documentation labels it a request.",
+    "inline": [
+      "<code>PC44</code>"
+    ]
+  },
+  "ak1a-record-list-and-clx-support-matrix": {
+    "text": "AK1A record list and CLX support matrix"
+  },
+  "dxspider-record-generators": {
+    "text": "DXSpider record generators"
+  },
+  "dxspider-mail-state-machine": {
+    "text": "DXSpider mail state machine"
+  },
+  "later-protocol-extensions": {
+    "text": "Later protocol extensions"
+  },
+  "extended-spots-and-pc9x-routing": {
+    "text": "Extended spots and PC9x routing"
+  },
+  "cc-cluster-added-address-metadata-to-spots-dxspider": {
+    "text": "CC Cluster added address metadata to spots. DXSpider added an origin-based routing model and a shared format for talk, announcements and chat. Modern nodes can negotiate these features per link while continuing to exchange classic records with older peers."
+  },
+  "lee-sawkins-ve7cc-introduced-it-follows-the-widely": {
+    "text": "Lee Sawkins, VE7CC, introduced {1}. It follows the widely deployed {2} field order and inserts the originating spotter’s IP address between the origin-node callsign and the hop count. The address can be IPv4 or IPv6. Some revisions and relays accept an empty address slot, while validation and forwarding rules differ. The spotter address is an assertion by the originating system. The TCP peer address identifies only the immediate connection. PC61 can carry a frequency with more fractional digits. DXSpider Mojo’s local formatter still emits one decimal place, so receiving precision can differ from the precision a node generates.",
+    "english_html": "Lee Sawkins, VE7CC, introduced <code>PC61</code>. It follows the widely deployed <code>PC11</code> field order and inserts the originating spotter’s IP address between the origin-node callsign and the hop count. The address can be IPv4 or IPv6. Some revisions and relays accept an empty address slot, while validation and forwarding rules differ. The spotter address is an assertion by the originating system. The TCP peer address identifies only the immediate connection. PC61 can carry a frequency with more fractional digits. DXSpider Mojo’s local formatter still emits one decimal place, so receiving precision can differ from the precision a node generates.",
+    "inline": [
+      "<code>PC61</code>",
+      "<code>PC11</code>"
+    ]
+  },
+  "pc61-on-a-capable-link-and-pc11-on": {
+    "text": "PC61 on a capable link and PC11 on a legacy link"
+  },
+  "in-this-dxspider-style-downgrade-the-relay-removes": {
+    "text": "In this DXSpider-style downgrade, the relay removes the address and uses {1} with the reduced hop count. The generated line ending can vary by implementation. A node that receives both formats for one observation can suppress a duplicate while retaining the address-bearing version where possible. The address in the example is reserved for documentation.",
+    "english_html": "In this DXSpider-style downgrade, the relay removes the address and uses <code>PC11</code> with the reduced hop count. The generated line ending can vary by implementation. A node that receives both formats for one observation can suppress a duplicate while retaining the address-bearing version where possible. The address in the example is reserved for documentation.",
+    "inline": [
+      "<code>PC11</code>"
+    ]
+  },
+  "pc61-and-pc9x-protocol-notes": {
+    "text": "PC61 and PC9x protocol notes"
+  },
+  "dxspider-spot-forwarding": {
+    "text": "DXSpider spot forwarding"
+  },
+  "routing-and-messaging-frames-begin-with-the-origin": {
+    "text": "Routing and messaging frames begin with the origin callsign and a sequence timestamp. The integer part is seconds since midnight UTC, from {1} through {2}. If the same origin issues several records in one second, it adds increasing suffixes such as {3} and {4}. Current DXSpider validates {5} topology and keepalive IDs with at most two suffix digits. Historical documentation describes a more general fractional sequence. At midnight, sequence comparison wraps. Nodes compare against their own UTC clock to reject implausible, stale or replayed records.",
+    "english_html": "Routing and messaging frames begin with the origin callsign and a sequence timestamp. The integer part is seconds since midnight UTC, from <code>0</code> through <code>86399</code>. If the same origin issues several records in one second, it adds increasing suffixes such as <code>.01</code> and <code>.02</code>. Current DXSpider validates <code>PC92</code> topology and keepalive IDs with at most two suffix digits. Historical documentation describes a more general fractional sequence. At midnight, sequence comparison wraps. Nodes compare against their own UTC clock to reject implausible, stale or replayed records.",
+    "inline": [
+      "<code>0</code>",
+      "<code>86399</code>",
+      "<code>.01</code>",
+      "<code>.02</code>",
+      "<code>PC92</code>"
+    ]
+  },
+  "a-node-keys-sequence-and-duplicate-state-to": {
+    "text": "A node keys sequence and duplicate state to the origin, so two paths through the mesh carry the same event identity. Eligible transit broadcasts retain the original callsign, timestamp and payload and lose a hop. The combination lets the mesh carry redundant links without endlessly reprocessing a circulating announcement. Directed talk can use a selected route. PC11 and PC61 retain their own spot timestamps and duplicate handling."
+  },
+  "illustrative-dxspider-startup-based-on-the-published-peer": {
+    "text": "Illustrative DXSpider startup based on the published peer trace"
+  },
+  "the-receiver-advertises-capability-in-in-this-dxspider": {
+    "text": "The receiver advertises capability in {1}. In this DXSpider flow, a valid initial {2} from the configured peer confirms modern routing for that session. {3} and {4} still delimit initialisation. Peer settings can disable PC9x, and DXSpider can select old-style routing when the required peer traffic is absent. Check the completed exchange and subsequent frames when diagnosing the negotiated mode.",
+    "english_html": "The receiver advertises capability in <code>PC18</code>. In this DXSpider flow, a valid initial <code>PC92</code> from the configured peer confirms modern routing for that session. <code>PC20</code> and <code>PC22</code> still delimit initialisation. Peer settings can disable PC9x, and DXSpider can select old-style routing when the required peer traffic is absent. Check the completed exchange and subsequent frames when diagnosing the negotiated mode.",
+    "inline": [
+      "<code>PC18</code>",
+      "<code>PC92</code>",
+      "<code>PC20</code>",
+      "<code>PC22</code>"
+    ]
+  },
+  "documented-dxspider-startup-trace": {
+    "text": "Documented DXSpider startup trace"
+  },
+  "current-sequence-and-handshake-logic": {
+    "text": "Current sequence and handshake logic"
+  },
+  "pc92-topology-and-keepalives": {
+    "text": "PC92 topology and keepalives"
+  },
+  "each-modern-node-originates-its-own-view-of": {
+    "text": "Each modern node originates its own view of direct neighbours and users. It may carry membership for a directly attached classic peer. Other nodes relay eligible advertisements and combine them into their routing view, preserving the origin of each report."
+  },
+  "pc92-subtypes-and-field-order": {
+    "text": "PC92 subtypes and field order"
+  },
+  "subtype": {
+    "text": "Subtype"
+  },
+  "add": {
+    "text": "Add"
+  },
+  "add-or-refresh-the-listed-attachments-for-the": {
+    "text": "Add or refresh the listed attachments for the subject. Omitted objects stay in the existing membership."
+  },
+  "snapshot": {
+    "text": "Snapshot"
+  },
+  "full-configuration-for-the-subject-s-advertised-membership": {
+    "text": "Full configuration for the subject’s advertised membership. The receiver reconciles additions and withdrawals against the previous snapshot. A current native DXSpider C leaves the relay slot empty and begins the object list with the origin node."
+  },
+  "delete": {
+    "text": "Delete"
+  },
+  "withdraws-the-specified-attachments-other-sources-can-still": {
+    "text": "Withdraws the specified attachments. Other sources can still advertise routes to those objects. Current DXSpider can also interpret a relay-only D as withdrawal of that classic relay from the origin."
+  },
+  "keepalive": {
+    "text": "Keepalive"
+  },
+  "refreshes-liveness-and-provides-counts-and-optional-software": {
+    "text": "Refreshes liveness and provides counts and optional software metadata. The node object can contain a compatibility version and build number. The separate address and build-ID slots are optional. With a build ID and no address, keep the empty address slot."
+  },
+  "find": {
+    "text": "Find"
+  },
+  "optional-dxspider-route-finding-request-support-differs-between": {
+    "text": "Optional DXSpider route-finding request. Support differs between implementations and revisions."
+  },
+  "find-reply": {
+    "text": "Find reply"
+  },
+  "optional-reply-returning-the-reported-route-and-latency": {
+    "text": "Optional reply returning the reported route and latency in milliseconds. DXSpider’s handler distinguishes a direct attachment ({1}) from a route through another node ({2}).",
+    "english_html": "Optional reply returning the reported route and latency in milliseconds. DXSpider’s handler distinguishes a direct attachment (<code>1</code>) from a route through another node (<code>2</code>).",
+    "inline": [
+      "<code>1</code>",
+      "<code>2</code>"
+    ]
+  },
+  "the-relay-slot-and-node-or-user-objects": {
+    "text": "The relay slot and node or user objects"
+  },
+  "for-and-the-field-immediately-after-the-subtype": {
+    "text": "For {1}, {2} and {3}, the field immediately after the subtype is reserved for the relay. The empty relay appears as two consecutive carets and means the origin is the subject. With a distinct relay, the origin owns the sequence ID and the relay is the subject whose membership is being described. Older captures may repeat the origin in that reserved slot. In {4} the first field after the subtype is the explicit node object, and the two count slots follow it.",
+    "english_html": "For <code>A</code>, <code>C</code> and <code>D</code>, the field immediately after the subtype is reserved for the relay. The empty relay appears as two consecutive carets and means the origin is the subject. With a distinct relay, the origin owns the sequence ID and the relay is the subject whose membership is being described. Older captures may repeat the origin in that reserved slot. In <code>K</code> the first field after the subtype is the explicit node object, and the two count slots follow it.",
+    "inline": [
+      "<code>A</code>",
+      "<code>C</code>",
+      "<code>D</code>",
+      "<code>K</code>"
+    ]
+  },
+  "an-object-starts-with-one-digit-that-encodes": {
+    "text": "An object starts with one digit that encodes three flags. Add {1} for here, {2} for a traditional external node and {3} for a node. Thus {4} is a present user, {5} is a node whose here bit is clear, {6} is a present node and {7} is a present traditional node. The callsign follows the digit with no separator. Optional metadata follows a colon.",
+    "english_html": "An object starts with one digit that encodes three flags. Add <code>1</code> for here, <code>2</code> for a traditional external node and <code>4</code> for a node. Thus <code>1G4ABC</code> is a present user, <code>4N0XYZ-1</code> is a node whose here bit is clear, <code>5N0XYZ-1</code> is a present node and <code>7W1XYZ-3</code> is a present traditional node. The callsign follows the digit with no separator. Optional metadata follows a colon.",
+    "inline": [
+      "<code>1</code>",
+      "<code>2</code>",
+      "<code>4</code>",
+      "<code>1G4ABC</code>",
+      "<code>4N0XYZ-1</code>",
+      "<code>5N0XYZ-1</code>",
+      "<code>7W1XYZ-3</code>"
+    ]
+  },
+  "in-dxspider-a-c-d-records-an-object": {
+    "text": "In DXSpider A/C/D records, an object can carry a version, an address, or both. The current decoder also accepts historical version/build combinations. For example, {1} adds version metadata and {2} includes an IPv4 address. Embedded IPv6 uses commas where the address normally uses colons. {3} decodes to {4}. The separate address fields in {5} and {6} use normal IP address notation.",
+    "english_html": "In DXSpider A/C/D records, an object can carry a version, an address, or both. The current decoder also accepts historical version/build combinations. For example, <code>7W1XYZ-3:5457</code> adds version metadata and <code>1G4ABC:192.0.2.17</code> includes an IPv4 address. Embedded IPv6 uses commas where the address normally uses colons. <code>2001,db8,,17</code> decodes to <code>2001:db8::17</code>. The separate address fields in <code>PC61</code> and <code>PC92 K</code> use normal IP address notation.",
+    "inline": [
+      "<code>7W1XYZ-3:5457</code>",
+      "<code>1G4ABC:192.0.2.17</code>",
+      "<code>2001,db8,,17</code>",
+      "<code>2001:db8::17</code>",
+      "<code>PC61</code>",
+      "<code>PC92 K</code>"
+    ]
+  },
+  "native-snapshot-user-changes-classic-peer-snapshot-and": {
+    "text": "Native snapshot, user changes, classic-peer snapshot and keepalive"
+  },
+  "the-first-line-gives-s-own-snapshot-the": {
+    "text": "The first line gives {1}’s own snapshot. The next two add {2} and remove {3} from it. The fourth describes a different subject, {4}, reached through a classic link. The final keepalive reports two nodes and one user. Its adjacent carets after the user count leave the separate address blank.",
+    "english_html": "The first line gives <code>GB7AAA-2</code>’s own snapshot. The next two add <code>G4DEF</code> and remove <code>G4ABC</code> from it. The fourth describes a different subject, <code>W1XYZ-3</code>, reached through a classic link. The final keepalive reports two nodes and one user. Its adjacent carets after the user count leave the separate address blank.",
+    "inline": [
+      "<code>GB7AAA-2</code>",
+      "<code>G4DEF</code>",
+      "<code>G4ABC</code>",
+      "<code>W1XYZ-3</code>"
+    ]
+  },
+  "periodic-records-reconcile-missed-changes-and-records-carry": {
+    "text": "Periodic {1} records reconcile missed changes and {2} records carry presence and counts between snapshots. Stale state ages out according to the software and configuration. For example, the reviewed DXSpider Mojo source schedules native snapshots every four hours by default, with a shorter update after link startup, and keepalives every hour. The intervals are local settings. At a classic link boundary, supported legacy node and user records can be translated into PC92 or projected back into old-style announcements. A classic peer’s learned view of distant nodes is weaker evidence than its direct attachments.",
+    "english_html": "Periodic <code>C</code> records reconcile missed changes and <code>K</code> records carry presence and counts between snapshots. Stale state ages out according to the software and configuration. For example, the reviewed DXSpider Mojo source schedules native snapshots every four hours by default, with a shorter update after link startup, and keepalives every hour. The intervals are local settings. At a classic link boundary, supported legacy node and user records can be translated into PC92 or projected back into old-style announcements. A classic peer’s learned view of distant nodes is weaker evidence than its direct attachments.",
+    "inline": [
+      "<code>C</code>",
+      "<code>K</code>"
+    ]
+  },
+  "pc92-generators-and-field-layouts": {
+    "text": "PC92 generators and field layouts"
+  },
+  "pc92-decoding-and-topology-handling": {
+    "text": "PC92 decoding and topology handling"
+  },
+  "dxspider-timing-variables": {
+    "text": "DXSpider timing variables"
+  },
+  "pc93-talk-announcements-and-chat": {
+    "text": "PC93 talk, announcements and chat"
+  },
+  "and-identify-the-pc9x-envelope-the-destination-determines": {
+    "text": "{1} and {2} identify the PC9x envelope. The destination determines delivery. A routable callsign gets directed talk. {3} denotes a general announcement, {4} targets sysops, and {5} denotes weather. Group names such as {6} identify chat. A chat text can start with a serial from {7} to {8} and a space, helping receivers distinguish repeated text. DXSpider accepts {9} as an unrestricted via value. The via field can carry a node or a local-routing restriction in supported cases.",
+    "english_html": "<code>origin</code> and <code>id</code> identify the PC9x envelope. The destination determines delivery. A routable callsign gets directed talk. <code>*</code> denotes a general announcement, <code>SYSOP</code> targets sysops, and <code>WX</code> denotes weather. Group names such as <code>#9000</code> identify chat. A chat text can start with a serial from <code>#1</code> to <code>#999</code> and a space, helping receivers distinguish repeated text. DXSpider accepts <code>*</code> as an unrestricted via value. The via field can carry a node or a local-routing restriction in supported cases.",
+    "inline": [
+      "<code>origin</code>",
+      "<code>id</code>",
+      "<code>*</code>",
+      "<code>SYSOP</code>",
+      "<code>WX</code>",
+      "<code>#9000</code>",
+      "<code>#1</code>",
+      "<code>#999</code>",
+      "<code>*</code>"
+    ]
+  },
+  "the-published-pc93-notes-specify-for-a-caret": {
+    "text": "The published PC93 notes specify {1} for a caret in the text. The reviewed Mojo generator substitutes {2}, so preserve the peer’s encoding when relaying. The optional original node identifies the legacy source behind a gateway-generated envelope, and the optional IP describes the sender. If the IP is supplied on its own, leave the original-node slot empty. IPv4 appears in normal notation. IPv6 handling varies by implementation. In the reviewed Mojo source the generator replaces the first colon with a comma, while the receiver checks the field as an IP address, so address metadata may be lost across some peers.",
+    "english_html": "The published PC93 notes specify <code>%5E</code> for a caret in the text. The reviewed Mojo generator substitutes <code>~</code>, so preserve the peer’s encoding when relaying. The optional original node identifies the legacy source behind a gateway-generated envelope, and the optional IP describes the sender. If the IP is supplied on its own, leave the original-node slot empty. IPv4 appears in normal notation. IPv6 handling varies by implementation. In the reviewed Mojo source the generator replaces the first colon with a comma, while the receiver checks the field as an IP address, so address metadata may be lost across some peers.",
+    "inline": [
+      "<code>%5E</code>",
+      "<code>~</code>"
+    ]
+  },
+  "a-peer-can-deliver-the-message-to-its": {
+    "text": "A peer can deliver the message to its own users, forward the modern frame, or translate appropriate messages to {1} talk and {2} announcements on classic links. These translations can omit newer metadata.",
+    "english_html": "A peer can deliver the message to its own users, forward the modern frame, or translate appropriate messages to <code>PC10</code> talk and <code>PC12</code> announcements on classic links. These translations can omit newer metadata.",
+    "inline": [
+      "<code>PC10</code>",
+      "<code>PC12</code>"
+    ]
+  },
+  "directed-talk-a-broadcast-with-an-address-and": {
+    "text": "Directed talk, a broadcast with an address and group chat"
+  },
+  "published-pc93-definitions": {
+    "text": "Published PC93 definitions"
+  },
+  "mojo-pc93-generator": {
+    "text": "Mojo PC93 generator"
+  },
+  "other-records-and-implementation-differences": {
+    "text": "Other records and implementation differences"
+  },
+  "extended-propagation-bulletin-compared-with-the-wwv-record": {
+    "text": "Extended propagation bulletin. Compared with the WWV record it includes expected K, sunspot number and separate solar activity, geomagnetic field and aurora fields."
+  },
+  "opaque": {
+    "text": "Opaque"
+  },
+  "the-packet-summary-does-not-define-the-payload": {
+    "text": "The packet summary does not define the payload. DXSpider’s handler uses the first payload field as a destination and can relay the record. That behaviour alone establishes no portable payload layout."
+  },
+  "clx-commands": {
+    "text": "CLX commands"
+  },
+  "clx-remote-command-request-and-reply-the-user": {
+    "text": "CLX remote-command request and reply. The user slot identifies the operator in addition to the two node identities. These are later CLX records outside the original AK1A range."
+  },
+  "spot-variant": {
+    "text": "Spot variant"
+  },
+  "dxspider-has-a-timestamped-spot-generator-and-can": {
+    "text": "DXSpider has a timestamped spot generator and can advertise {1} in its banner. In the reviewed Mojo source its normal spot-forwarding branch is disabled. Interoperable spot traffic still uses {2} or {3}.",
+    "english_html": "DXSpider has a timestamped spot generator and can advertise <code>91</code> in its banner. In the reviewed Mojo source its normal spot-forwarding branch is disabled. Interoperable spot traffic still uses <code>PC11</code> or <code>PC61</code>.",
+    "inline": [
+      "<code>91</code>",
+      "<code>PC11</code>",
+      "<code>PC61</code>"
+    ]
+  },
+  "dxspider-negotiates-pc9x-per-peer-modern-sessions-use": {
+    "text": "DXSpider. Negotiates PC9x per peer. Modern sessions use PC92 for topology and PC93 for messaging alongside ordinary spot reports. Legacy peers can still exchange classic frames subject to link configuration.",
+    "english_html": "<strong>DXSpider.</strong> Negotiates PC9x per peer. Modern sessions use PC92 for topology and PC93 for messaging alongside ordinary spot reports. Legacy peers can still exchange classic frames subject to link configuration."
+  },
+  "cc-cluster-originated-pc61-and-also-has-modern": {
+    "text": "CC Cluster. Originated PC61 and also has modern routing exchanges in documented interoperability tests. A CC Cluster session can differ from DXSpider’s receiver-led handshake. {1} and {2} are extended client-facing formats described in the CC User manual.",
+    "english_html": "<strong>CC Cluster.</strong> Originated PC61 and also has modern routing exchanges in documented interoperability tests. A CC Cluster session can differ from DXSpider’s receiver-led handshake. <code>CC11</code> and <code>CC61</code> are extended client-facing formats described in the CC User manual.",
+    "inline": [
+      "<code>CC11</code>",
+      "<code>CC61</code>"
+    ]
+  },
+  "ar-cluster-6-6-offers-a-pcxx-pc9x": {
+    "text": "AR-Cluster 6.6. Offers a PCxx/PC9x peer mode for DXSpider and CC Cluster. Two suitably configured ARC6.6 peers can also negotiate PC9x over ARC6’s own framing. Classic ARC6 configurations can use ARX, and ARC4 has its own compatibility path.",
+    "english_html": "<strong>AR-Cluster 6.6.</strong> Offers a PCxx/PC9x peer mode for DXSpider and CC Cluster. Two suitably configured ARC6.6 peers can also negotiate PC9x over ARC6’s own framing. Classic ARC6 configurations can use ARX, and ARC4 has its own compatibility path."
+  },
+  "gocluster-documents-pc92-a-c-d-k-and": {
+    "text": "GoCluster. Documents PC92 A/C/D/K and specific DXSpider and CC Cluster handshake profiles. Its documented scope covers a subset of classic topology bridging. Feature and startup support should be checked against the peer implementation and version.",
+    "english_html": "<strong>GoCluster.</strong> Documents PC92 A/C/D/K and specific DXSpider and CC Cluster handshake profiles. Its documented scope covers a subset of classic topology bridging. Feature and startup support should be checked against the peer implementation and version."
+  },
+  "cc-user-wire-format-overview": {
+    "text": "CC User wire format overview"
+  },
+  "ar-cluster-peer-modes": {
+    "text": "AR-Cluster peer modes"
+  },
+  "gocluster-peering-reference": {
+    "text": "GoCluster peering reference"
+  },
+  "footer-navigation": {
+    "text": "Site policies"
+  },
+  "policy-contact-title": {
+    "text": "Website contact"
+  },
+  "cookies-title": {
+    "text": "Cookies"
+  },
+  "privacy-title": {
+    "text": "Privacy"
+  },
+  "terms-of-use-title": {
+    "text": "Terms of use"
+  },
+  "cookies-description": {
+    "text": "How DXCluster.net remembers your language choice, and how to change or clear it."
+  },
+  "privacy-description": {
+    "text": "How DXCluster.net uses language preferences, technical request information and correspondence."
+  },
+  "terms-of-use-description": {
+    "text": "Terms for using the DXCluster.net reference and its links to independent DX cluster services."
+  },
+  "cookies-language-title": {
+    "text": "Language preference"
+  },
+  "cookies-language-body": {
+    "text": "DXCluster.net sets a first-party cookie called {1} when you select a language. It stores the language code so the site can open in your chosen language when you return to the main address. The cookie expires 365 days after your most recent selection.",
+    "inline": [
+      "<code>dxcluster_lang</code>"
+    ]
+  },
+  "cookies-choices-title": {
+    "text": "Managing your preference"
+  },
+  "cookies-choices-body": {
+    "text": "Use the language menu to change your preference, or delete or block the cookie in your browser settings. You can still open every language version directly. Sites you visit through our links may set their own cookies."
+  },
+  "privacy-information-title": {
+    "text": "Information used by this site"
+  },
+  "privacy-information-body": {
+    "text": "DXCluster.net is a public reference site. When you request a page, your browser sends your IP address and other technical information. The web host may log details such as the page requested, the time and any errors to deliver the site, protect it from misuse and diagnose problems. Web server logs are rotated weekly. The last 12 weeks of logs are kept, and older logs are deleted. The language cookie remembers your language choice. If you email us, we use your email address and message to respond."
+  },
+  "privacy-linked-services-title": {
+    "text": "Independent nodes and linked services"
+  },
+  "privacy-linked-services-body": {
+    "text": "The spots and protocol messages in this guide are examples. Independently operated DX cluster nodes and other services you access through our links handle their own sign-ins and data under their own privacy policies."
+  },
+  "privacy-rights-title": {
+    "text": "Your rights and questions"
+  },
+  "privacy-rights-body": {
+    "text": "Contact the website maintainer to ask what information is held, how long it is kept or to exercise an applicable data protection right. In the UK, you can raise a concern with the Information Commissioner’s Office (ICO)."
+  },
+  "privacy-ico-link": {
+    "text": "Raise a concern with the ICO"
+  },
+  "terms-of-use-site-use-title": {
+    "text": "Using the site"
+  },
+  "terms-of-use-site-use-body": {
+    "text": "DXCluster.net is a general reference for amateur radio operators. Use the site lawfully and follow the rules of any DX cluster node or other service you use. Software listed here is governed by the licences supplied by its developers."
+  },
+  "terms-of-use-content-title": {
+    "text": "Content and availability"
+  },
+  "terms-of-use-content-body": {
+    "text": "Examples and software listings may become outdated. Pages may change or be temporarily unavailable. Linked services are responsible for their own content and operation."
+  },
+  "terms-of-use-rights-title": {
+    "text": "Your rights"
+  },
+  "terms-of-use-rights-body": {
+    "text": "Your statutory rights and any liability that cannot lawfully be limited are preserved. Contact the website maintainer with questions about these terms."
+  }
+}

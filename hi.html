@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="विश्वव्यापी शौकिया रेडियो डीएक्स क्लस्टर नेटवर्क का एक गाइड। जानें कि डीएक्स रिपोर्ट यात्रा कैसे करती है, एक नोड से कनेक्ट होती है, और वर्तमान और ऐतिहासिक क्लस्टर सॉफ़्टवेयर की खोज करती है।">
+  <meta name="theme-color" content="#101b2d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="डीएक्स क्लस्टर नेटवर्क">
+  <meta property="og:description" content="शौकिया रेडियो डीएक्स रिसेप्शन यात्रा रिपोर्ट कैसे, एक क्लस्टर से कैसे कनेक्ट करें, और नेटवर्क के पीछे सॉफ्टवेयर।">
+  <meta property="og:url" content="https://www.dxcluster.net/hi.html">
+  <title>डीएक्स क्लस्टर नेटवर्क</title>
+  <link rel="canonical" href="https://www.dxcluster.net/hi.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/zh-hans.html">
+  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/es.html">
+  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/">
+  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/hi.html">
+  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/pt.html">
+  <link rel="alternate" hreflang="bn" href="https://www.dxcluster.net/bn.html">
+  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/pa.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/ru.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/ja.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/tr.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dxcluster.net/fr.html">
+  <link rel="alternate" hreflang="de" href="https://www.dxcluster.net/de.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.dxcluster.net/">
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="मुख्य नेविगेशन">
+        <ul class="nav-list">
+          <li><a href="#overview">परिचय</a></li>
+          <li><a href="#network">यह कैसे काम करता है</a></li>
+          <li><a href="protocol-hi.html">प्रोटोकॉल</a></li>
+          <li><a href="#software">सॉफ़्टवेयर</a></li>
+          <li><a class="nav-connect" href="#connect">कनेक्ट करें <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">भाषा </span><span lang="hi">हिन्दी</span></summary>
+        <ul>
+          <li><a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="es.html" lang="es" hreflang="es">Español</a></li>
+          <li><a href="index.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="hi.html" lang="hi" hreflang="hi" aria-current="page">हिन्दी</a></li>
+          <li><a href="pt.html" lang="pt" hreflang="pt">Português</a></li>
+          <li><a href="bn.html" lang="bn" hreflang="bn">বাংলা</a></li>
+          <li><a href="pa.html" lang="pa-Guru" hreflang="pa-Guru">ਪੰਜਾਬੀ</a></li>
+          <li><a href="ru.html" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="ja.html" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="tr.html" lang="tr" hreflang="tr">Türkçe</a></li>
+          <li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero-layout">
+        <div>
+          <p class="eyebrow hero-eyebrow">दुनियाभर का एमेच्योर रेडियो</p>
+          <h1 id="page-title">DX क्लस्टर <span>नेटवर्क</span></h1>
+          <p class="hero-intro">जानें कि कौन-से स्टेशन प्रसारण कर रहे हैं, किस आवृत्ति पर सुनना है और एक रिसीवर पर सुना गया सिग्नल दुनिया भर में साझा की जाने वाली DX रिपोर्ट कैसे बनता है।</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#connect">किसी नोड से जुड़ें <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#software">सॉफ़्टवेयर देखें <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <figure class="schematic">
+          <figcaption><span class="schematic-light" aria-hidden="true"></span> नेटवर्क का चित्र</figcaption>
+          <div class="scope" role="img" aria-label="एक रेडियो ऑपरेटर एक क्लस्टर नोड को डीएक्स रिपोर्ट भेजता है। एक स्किमर फ़ीड डीएक्स रिपोर्ट भी प्रदान करता है, और दो पीर नोड्स क्लस्टर नोड के साथ डीएक्स रिपोर्ट का आदान-प्रदान करते हैं।">
+            <div class="scope-plot" aria-hidden="true">
+              <i class="scope-link link-operator"></i>
+              <i class="scope-link link-skimmer"></i>
+              <i class="scope-link link-peer-a"></i>
+              <i class="scope-link link-peer-b"></i>
+              <span class="scope-point point-operator"><span>ऑपरेटर</span></span>
+              <span class="scope-point point-skimmer"><span>स्किमर फ़ीड</span></span>
+              <span class="scope-point point-peer-a"><span>पीयर नोड A</span></span>
+              <span class="scope-point point-peer-b"><span>पीयर नोड B</span></span>
+              <span class="scope-point point-center"><span>क्लस्टर नोड</span></span>
+            </div>
+          </div>
+          <div class="schematic-key" aria-hidden="true">
+            <span><i></i> रिपोर्ट के स्रोत</span>
+            <span><i></i> क्लस्टर नोड</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="overview" class="section overview" aria-labelledby="overview-title">
+      <div class="container overview-layout">
+        <div>
+          <p class="eyebrow">परिचय</p>
+          <h2 id="overview-title">DX क्लस्टर क्या है?</h2>
+          <p>एमेच्योर रेडियो में DX का अर्थ लंबी दूरी का रेडियो संपर्क है। DX स्पॉट एक संक्षिप्त रिपोर्ट है जो बताती है कि कौन-सा स्टेशन किस आवृत्ति पर सुना गया। इन रिपोर्टों से दुर्लभ कॉलसाइन ढूँढने, DX अभियानों का पता रखने और किसी क्षेत्र की ओर बैंड खुलने का समय जानने में मदद मिलती है।</p>
+          <p>DX क्लस्टर दुनिया भर में स्वतंत्र रूप से संचालित सर्वरों का नेटवर्क है। इन सर्वरों को नोड कहा जाता है। डिक न्यूएल, AK1A, ने 1980 के दशक के अंत में पैकेट रेडियो के लिए मूल PacketCluster बनाया था। आज अधिकतर कनेक्शन इंटरनेट से होते हैं। कुछ नोड अब भी एमेच्योर पैकेट रेडियो से जुड़ने की सुविधा देते हैं।</p>
+          <p class="source-line"><a href="https://www.dxcluster.info/" target="_blank" rel="noopener noreferrer">डीएक्स क्लस्टर इतिहास और संसाधन <span aria-hidden="true">↗</span></a></p>
+        </div>
+
+        <figure class="spot-card">
+          <figcaption><span class="terminal-icon" aria-hidden="true">&gt;_</span> DX रिपोर्ट के हिस्से <span class="sample-label">उदाहरण</span></figcaption>
+          <div class="spot-output"><code>DX de <strong>G4ABC:</strong> <strong>14025.0</strong> <strong>3Y0J</strong> <strong>CW UP 2</strong> <strong>1427Z</strong></code></div>
+          <dl class="spot-fields">
+            <div><dt>G4ABC</dt><dd>स्थान की सूचना देने वाले स्टेशन का कॉल सिग्नल</dd></div>
+            <div><dt>14025.0</dt><dd>किलोग्राम में आवृत्ति, यहाँ 14.025 मेगाहर्ट्ज</dd></div>
+            <div><dt>3Y0J</dt><dd>स्टेशन का कॉल सिग्नल सुना</dd></div>
+            <div><dt>CW UP 2</dt><dd>मोर्स कोड, जो अपने प्रसारण आवृत्ति से ऊपर 2 kHz सुनता है</dd></div>
+            <div><dt>1427Z</dt><dd>14:27 यूटीसी, जिसे कभी-कभी ज़ुलु समय कहा जाता है</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
+    <section id="network" class="section section-tinted" aria-labelledby="network-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">नेटवर्क</p>
+          <h2 id="network-title">DX रिपोर्ट कैसे आगे जाती है</h2>
+          <p>एक रिपोर्ट कई अलग-अलग नोड्स पर ऑपरेटरों तक सेकंड के भीतर पहुंच सकती है। प्रत्येक नोड तय करता है कि वह कौन सी रिपोर्ट स्वीकार करता है, आगे बढ़ाता है और प्रदर्शित करता है।</p>
+        </div>
+
+        <ol class="flow-grid" role="list">
+          <li>
+            <h3>एक स्टेशन सुना जाता है</h3>
+            <p>एक ऑपरेटर हवा में कॉल सिग्नल को कॉपी करता है और इसकी आवृत्ति और वैकल्पिक टिप्पणी प्रस्तुत करता है। एक स्वचालित रिसीवर एक ट्रांसमिशन को भी डिकोड कर सकता है और डीएक्स रिपोर्ट उत्पन्न कर सकता है।</p>
+          </li>
+          <li>
+            <h3>एक नोड स्पॉट साझा करता है</h3>
+            <p>प्राप्त करने वाला नोड अपने स्थानीय नियमों को लागू करता है और पात्र रिपोर्टों को अपने कॉन्फ़िगर किए गए समकक्षों को रिले करता है। समकक्ष नोड्स रिपोर्ट को आगे ले जा सकते हैं, जिसमें फ़िल्टर और दोहरे चेक होते हैं जो प्रत्येक लिंक को आकार देते हैं।</p>
+          </li>
+          <li>
+            <h3>ऑपरेटर रिपोर्ट देखें</h3>
+            <p>टेलनेट क्लाइंट, लॉगिंग प्रोग्राम और वेब डैशबोर्ड उन्हें प्राप्त रिपोर्ट प्रदर्शित करते हैं। फ़िल्टर सॉफ़्टवेयर के आधार पर बैंड, कॉल सिग्नल या रिपोर्टिंग स्टेशन स्थान द्वारा धारा को संकुचित कर सकते हैं।</p>
+          </li>
+        </ol>
+
+        <div class="network-notes">
+          <article>
+            <h3>नोड्स एक दूसरे से कैसे बात करते हैं</h3>
+            <p>ऑपरेटर आमतौर पर एक पठनीय Telnet सत्र का उपयोग करते हैं। पीयर लिंक TCP/IP या, कुछ प्रणालियों पर, AX.25 पैकेट रेडियो के माध्यम से संरचित पैकेट क्लस्टर प्रोटोकॉल संदेशों का आदान-प्रदान करते हैं। <code>PC11</code> एक क्लासिक DX रिपोर्ट संदेश है, जबकि <code>PC61</code> इसे बढ़ाता है। DXSpider रूटिंग जानकारी साझा करने के लिए <code>PC92</code> का भी उपयोग करता है। Sysops समकक्ष लिंक को समन्वयित करता है और अपने सॉफ्टवेयर द्वारा समर्थित प्रोटोकॉल को कॉन्फ़िगर करता है।</p>
+            <p class="source-line"><a href="protocol-hi.html">नोड प्रोटोकॉल की मार्गदर्शिका पढ़ें <span aria-hidden="true">→</span></a></p>
+          </article>
+          <article>
+            <h3>जहां से स्वचालित स्किमर रिसीवरों से रिपोर्ट आती है</h3>
+            <p>सॉफ़्टवेयर रिसीवर स्वचालित रूप से कॉलसिग्नल को डिकोड करते हैं और आवृत्ति, समय और सिग्नल-टू-शोर अनुपात जैसे अवलोकनों की रिपोर्ट करते हैं। रिवर्स बीकन नेटवर्क (आरबीएन) स्वयंसेवक प्राप्तकर्ताओं से रिपोर्ट एकत्र करता है। आरबीएन फ़ीड ले जाने वाले क्लस्टर नोड्स इसे मानव डीएक्स रिपोर्ट के साथ-साथ प्रदान कर सकते हैं, कभी-कभी ऑप्ट-इन सेटिंग के माध्यम से।</p>
+            <p class="source-line"><a href="https://www.reversebeacon.net/pages/Telnet%2Bservers%2B30" target="_blank" rel="noopener noreferrer">रिवर्स बीकन नेटवर्क फ़ीड <span aria-hidden="true">↗</span></a></p>
+          </article>
+        </div>
+        <p class="network-extra">नोड के आधार पर, आप हालिया स्पॉट इतिहास भी खोज सकते हैं, सौर और भू चुंबकीय रिपोर्ट पढ़ सकते हैं, और अन्य ऑपरेटरों के साथ घोषणाओं या प्रत्यक्ष संदेशों का आदान-प्रदान कर सकते हैं।</p>
+      </div>
+    </section>
+
+    <section id="software" class="section" aria-labelledby="software-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">सॉफ़्टवेयर निर्देशिका</p>
+          <h2 id="software-title">नेटवर्क चलाने वाला सॉफ़्टवेयर</h2>
+          <p>नोड सॉफ्टवेयर सर्वर चलाता है जो डीएक्स रिपोर्ट का आदान-प्रदान करते हैं। रिसीवर और फ़ीड टूल्स स्वचालित रिपोर्ट प्रदान करते हैं, जबकि क्लाइंट और लॉगिंग प्रोग्राम ऑपरेटरों को उनका उपयोग करने देते हैं।</p>
+        </div>
+
+        <h3 id="node-software-title" class="subheading">क्लस्टर नोड सॉफ़्टवेयर</h3>
+        <p class="subheading-note">ऐतिहासिक परियोजनाओं सहित सार्वजनिक रूप से प्रलेखित नोड कार्यान्वयन। परियोजना लिंक उपलब्ध होने पर डाउनलोड, स्रोत कोड या अभिलेखीय दस्तावेज की ओर ले जाते हैं।</p>
+        <div class="table-frame">
+          <table class="software-table" aria-labelledby="node-software-title">
+            <thead>
+              <tr><th scope="col">सॉफ़्टवेयर</th><th scope="col">मंच</th><th scope="col">के बारे में</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://dxspider.net/" target="_blank" rel="noopener noreferrer">DXSpider <span aria-hidden="true">↗</span></a><span class="table-credit">G1TLH</span></th>
+                <td>Linux, Windows</td>
+                <td>डिर्क कोपमैन द्वारा ओपन सोर्स पर्ल कार्यान्वयन। इंटरनेट और पैकेट-रेडियो पहुंच, सहकर्मी लिंक और व्यापक डीएक्स रिपोर्ट फ़िल्टर का समर्थन करता है।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://cccluster.info/" target="_blank" rel="noopener noreferrer">CC Cluster <span aria-hidden="true">↗</span></a><span class="table-credit">VE7CC</span></th>
+                <td>Windows</td>
+                <td>फ़िल्टरिंग, सहकर्मी लिंक और उपयोगकर्ता पहुंच के साथ ली सॉवकिंस का क्लस्टर सर्वर। उसी परियोजना में CC User डेस्कटॉप क्लाइंट वितरित किया गया है।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.arcluster.org/" target="_blank" rel="noopener noreferrer">AR-Cluster <span aria-hidden="true">↗</span></a><span class="table-credit">AB5K</span></th>
+                <td>Windows</td>
+                <td>मूल रूप से टेरी Gerdes द्वारा विकसित, मैक्स जॉर्ज द्वारा निरंतर विकास के साथ, NG7M। 6.6 परियोजना में पारस्परिकता और प्रशासनिक उपकरणों को अद्यतन किया गया है।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.n2wq.com/node-operators/" target="_blank" rel="noopener noreferrer">GoCluster <span aria-hidden="true">↗</span></a><span class="table-credit">N2WQ</span></th>
+                <td>Linux, Windows</td>
+                <td>ओपन सोर्स गो सर्वर जो सहकर्मी और स्वचालित फ़ीड को जोड़ता है। Telnet और वेब एक्सेस प्रदान करता है और DXSpider और CC Cluster peering का समर्थन करता है।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://github.com/AI3I/pyCluster" target="_blank" rel="noopener noreferrer">pyCluster <span aria-hidden="true">↗</span></a><span class="table-credit">AI3I</span></th>
+                <td>Linux</td>
+                <td>Telnet के साथ पायथन सर्वर, एक सार्वजनिक वेब इंटरफ़ेस, एक sysop कंसोल, SQLite भंडारण और DXSpider संगत नोड लिंक।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.febo.com/packet/clx/clx.html" target="_blank" rel="noopener noreferrer">CLX <span aria-hidden="true">↗</span></a><span class="table-credit">DJ0ZY, DL6RAI</span></th>
+                <td>Linux</td>
+                <td>फ्रेंटा बेंडल और बेन ब्यूटनर द्वारा ऐतिहासिक पैकेटक्लेस्टर संगत कार्यान्वयन।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.qsl.net/oh4ab/vanha/paketti/clusseman.html" target="_blank" rel="noopener noreferrer">Clusse <span aria-hidden="true">↗</span></a><span class="table-credit">OH7LZB</span></th>
+                <td>DOS</td>
+                <td>ऐतिहासिक फिनिश पैकेट-रेडियो क्लस्टर सर्वर हेकी हनीकाइन द्वारा, अपने स्वयं के कमांड सेट के साथ।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://n1mmwp.hamdocs.com/appendices/dx-clusters/" target="_blank" rel="noopener noreferrer">DxNet <span aria-hidden="true">↗</span></a><span class="table-credit">F5MZN</span></th>
+                <td>DOS, Linux, Windows</td>
+                <td>ओलिवियर ले कैम द्वारा ऐतिहासिक पैकेट क्लस्टर संगत सर्वर, कई ऑपरेटिंग सिस्टम के लिए प्रकाशित।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.dxcluster.info/" target="_blank" rel="noopener noreferrer">PacketCluster <span aria-hidden="true">↗</span></a><span class="table-credit">AK1A</span></th>
+                <td>DOS</td>
+                <td>डिक न्यूवेल का मूल पैकेट-रेडियो क्लस्टर सॉफ्टवेयर। इसके डीएक्स रिपोर्ट प्रारूप और आदेशों ने बाद में किए गए कार्यान्वयन को प्रभावित किया।</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.qsl.net/n2nl/K4FCG.HTM" target="_blank" rel="noopener noreferrer">WinCluster Lite <span aria-hidden="true">↗</span></a><span class="table-credit">KH2D</span></th>
+                <td>Windows</td>
+                <td>जिम केहलर द्वारा ऐतिहासिक विंडोज क्लस्टर पैकेज, K4FCG जैसे नोड्स को चलाने के लिए इस्तेमाल किया।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line directory-source"><a href="https://www.dxcluster.info/dxcsoft.htm" target="_blank" rel="noopener noreferrer">DXCluster.info सॉफ्टवेयर संग्रह <span aria-hidden="true">↗</span></a></p>
+
+        <div class="software-grid">
+          <article class="software-card">
+            <h3>स्किमर और डेटा उपकरण</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://www.dxatlas.com/CwSkimmer/" target="_blank" rel="noopener noreferrer">CW Skimmer</a><span>एक ही समय में कई मोर्स संकेतों को डिक्रिप्ट करता है।</span></li>
+              <li><a href="https://www.dxatlas.com/SkimServer/" target="_blank" rel="noopener noreferrer">CW Skimmer Server</a><span>संगत रिसीवरों से मल्टीबैंड सीडब्ल्यू स्पॉट को फ़ीड करता है।</span></li>
+              <li><a href="https://www.dxatlas.com/RttySkimServ/" target="_blank" rel="noopener noreferrer">RTTY Skimmer Server</a><span>स्वचालित रेडियोटेलीटाइप स्पॉट का उत्पादन करता है।</span></li>
+              <li><a href="https://github.com/HagaleTechnologies/manta" target="_blank" rel="noopener noreferrer">manta</a><span>आरबीएन संगत आउटपुट के साथ ओपन-सोर्स वाइडबैंड मॉर्स स्किमर।</span></li>
+              <li><a href="https://github.com/alexranaldi/CWSL_DIGI" target="_blank" rel="noopener noreferrer">CWSL_DIGI</a><span>डिजिटल सिग्नल को डिक्रिप्ट करता है और आरबीएन एग्रीगेटर को एफटी4 और एफटी8 रिपोर्ट फ़ीड कर सकता है।</span></li>
+              <li><a href="https://beta.reversebeacon.net/pages/Aggregator%2B34" target="_blank" rel="noopener noreferrer">RBN Aggregator</a><span>आरबीएन में डिकोडर रिपोर्ट एकत्र करता है, फ़िल्टर करता है और अपलोड करता है।</span></li>
+              <li><a href="https://www.dxcluster.info/dxcsoft.htm" target="_blank" rel="noopener noreferrer">WPXLOC.RAW</a><span>क्लासिक क्लस्टर सॉफ़्टवेयर के लिए कॉलसिग्नल-प्रीफिक्स और देश संदर्भ डेटा।</span></li>
+            </ul>
+          </article>
+          <article class="software-card">
+            <h3>डेस्कटॉप क्लाइंट और लॉगर</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://cccluster.info/" target="_blank" rel="noopener noreferrer">CC User</a><span>ग्राफिक फिल्टर और लॉगर एकीकरण के साथ विंडोज क्लाइंट।</span></li>
+              <li><a href="https://www.w1hkj.org/flcluster-help/" target="_blank" rel="noopener noreferrer">flcluster</a><span>W1HKJ से समर्पित Telnet ग्राहक।</span></li>
+              <li><a href="https://www.dxlabsuite.com/spotcollector/" target="_blank" rel="noopener noreferrer">DXLab SpotCollector</a><span>विभिन्न फीड से रिपोर्ट एकत्र करता है और फ़िल्टर करता है।</span></li>
+              <li><a href="https://n1mmwp.hamdocs.com/appendices/dx-clusters/" target="_blank" rel="noopener noreferrer">N1MM Logger+</a><span>एक समूह-आधारित बैंड मानचित्र के साथ प्रतियोगिता लॉगर।</span></li>
+              <li><a href="https://www.hamradiodeluxe.com/features/logbook/" target="_blank" rel="noopener noreferrer">Ham Radio Deluxe Logbook</a><span>कॉल सिग्नल खोज और रेडियो ट्यूनिंग के साथ क्लस्टर डिस्प्ले।</span></li>
+              <li><a href="https://www.log4om.com/" target="_blank" rel="noopener noreferrer">Log4OM</a> और <a href="https://www.dogparksoftware.com/MacLoggerDX.html" target="_blank" rel="noopener noreferrer">MacLoggerDX</a><span>स्पॉट डिस्प्ले और रिग एकीकरण के साथ स्टेशन लॉगर।</span></li>
+            </ul>
+          </article>
+          <article class="software-card">
+            <h3>वेब स्पॉटलिंग और अलर्ट</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://www.dxsummit.fi/" target="_blank" rel="noopener noreferrer">DX Summit</a><span>ब्राउज़र आधारित स्पॉट फीड और स्पॉट खोज.</span></li>
+              <li><a href="https://ws.dxwatch.com/" target="_blank" rel="noopener noreferrer">DXWatch</a><span>लाइव स्पॉट, स्पॉट खोज और आंकड़े.</span></li>
+              <li><a href="https://holycluster.iarc.org/" target="_blank" rel="noopener noreferrer">The Holy Cluster</a><span>फ़िल्टर के साथ ब्राउज़र आधारित स्पॉट डिस्प्ले।</span></li>
+              <li><a href="https://hamalert.org/about" target="_blank" rel="noopener noreferrer">HamAlert</a><span>डीएक्स क्लस्टर, आरबीएन और अन्य सेवाओं से मिलान स्थानों के लिए सूचनाएं।</span></li>
+              <li><a href="https://dxdata.io/about/" target="_blank" rel="noopener noreferrer">DX Data</a><span>वेब आधारित स्पॉट डिस्प्ले और लॉगबुक कई फ़ीड के साथ।</span></li>
+              <li><a href="https://spothole.app/" target="_blank" rel="noopener noreferrer">Spothole</a><span>अपने वेब डिस्प्ले और एपीआई के लिए डीएक्स क्लस्टर और आउटडोर प्रोग्राम स्पॉट्स को एकत्र करता है।</span></li>
+            </ul>
+            <p class="source-line"><a href="https://www.dxcluster.info/WebDXCluster/webcluster.htm" target="_blank" rel="noopener noreferrer">अधिक वेब क्लस्टर <span aria-hidden="true">↗</span></a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="connect" class="section connect" aria-labelledby="connect-title">
+      <div class="container connect-layout">
+        <div>
+          <p class="eyebrow">शुरुआत करें</p>
+          <h2 id="connect-title">किसी नोड से जुड़ें</h2>
+          <ol class="connect-steps">
+            <li>एक नोड चुनें। Telnet निर्देशिका में उसके होस्टनाम और पोर्ट खोजें। अपने ब्राउज़र में ब्राउज़ करने के लिए, एक वेब स्पॉटलिंग सेवा खोलें जैसे कि DX Summit।</li>
+            <li>अपने ग्राहक को स्थापित करें. अपने लॉगर या Telnet क्लाइंट में होस्टनाम और पोर्ट दर्ज करें। लॉगिन प्रॉम्प्ट पर, अपना स्वयं का कॉलसिन दर्ज करें और नोड के निर्देशों का पालन करें।</li>
+            <li>रिपोर्ट पढ़ें और फ़िल्टर करें। हाल की रिपोर्ट देखने के लिए <code>show/dx</code> या <code>sh/dx</code> आज़माएँ। अपने नोड के कमांड देखने के लिए <code>help</code> इस्तेमाल करें। कुछ नोड रिपोर्ट स्वीकार करने से पहले पंजीकरण माँगते हैं।</li>
+          </ol>
+          <div class="connect-actions">
+            <a class="button button-primary" href="https://www.dxcluster.info/telnet/" target="_blank" rel="noopener noreferrer">Telnet नोड खोजें <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://wiki.dxcluster.org/wiki/How_to_connect" target="_blank" rel="noopener noreferrer">DXSpider कनेक्शन गाइड <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <aside class="quick-reference" aria-labelledby="reference-title">
+          <h3 id="reference-title">DXSpider त्वरित संदर्भ</h3>
+          <div class="command-example"><code>telnet dxc.hamserve.uk 7300</code></div>
+          <dl class="command-list">
+            <div><dt><code>show/dx</code></dt><dd>हाल के स्थानों की सूची बनाएं।</dd></div>
+            <div><dt><code>dx &lt;kHz&gt; &lt;call&gt; [comment]</code></dt><dd>हवा में एक अवलोकन प्रस्तुत करें।</dd></div>
+            <div><dt><code>set/skimmer</code></dt><dd>स्वचालित स्किमर रिसीवरों से रिपोर्ट सक्षम करें जहां नोड उन्हें ले जाता है।</dd></div>
+            <div><dt><code>bye</code></dt><dd>कनेक्शन बंद करो.</dd></div>
+          </dl>
+          <p class="source-line"><a href="https://www.dxcluster.org/usermanual_en-12.html" target="_blank" rel="noopener noreferrer">DXSpider कमांड संदर्भ <span aria-hidden="true">↗</span></a></p>
+        </aside>
+
+        <div class="operating-note">
+          <h3>प्रसारण और प्रतियोगिता की शिष्टाचार</h3>
+          <p>कॉल करने या पोस्ट करने से पहले कॉल सिग्नल, आवृत्ति और किसी भी विभाजित निर्देशों को सुनें और सत्यापित करें। आपके द्वारा सुने गए स्टेशन के लिए टिप्पणी को प्रासंगिक रखें। यदि आप प्रतिस्पर्धा कर रहे हैं, तो जांचें कि क्या आपकी प्रवेश श्रेणी क्लस्टर और स्किमर सहायता की अनुमति देती है। <a href="https://cqww.com/rules/" target="_blank" rel="noopener noreferrer">सीक्यूडब्ल्यू नियम <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="वेबसाइट की नीतियाँ">
+        <ul class="footer-links">
+          <li><a href="cookies-hi.html">कुकीज़</a></li>
+          <li><a href="privacy-hi.html">गोपनीयता</a></li>
+          <li><a href="terms-of-use-hi.html">उपयोग की शर्तें</a></li>
+        </ul>
+      </nav>
+      <a class="back-to-top" href="#top">ऊपर जाएँ <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

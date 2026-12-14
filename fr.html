@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Un guide du réseau radio amateur DX Cluster. Apprenez comment les rapports DX voyagent, connectez-vous à un nœud et explorez le logiciel de cluster actuel et historique.">
+  <meta name="theme-color" content="#101b2d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Réseau DX Cluster">
+  <meta property="og:description" content="Comment les rapports de réception de radio amateur DX voyagent, comment se connecter à un cluster, et le logiciel derrière le réseau.">
+  <meta property="og:url" content="https://www.dxcluster.net/fr.html">
+  <title>Réseau DX Cluster</title>
+  <link rel="canonical" href="https://www.dxcluster.net/fr.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/zh-hans.html">
+  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/es.html">
+  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/">
+  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/hi.html">
+  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/pt.html">
+  <link rel="alternate" hreflang="bn" href="https://www.dxcluster.net/bn.html">
+  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/pa.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/ru.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/ja.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/tr.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dxcluster.net/fr.html">
+  <link rel="alternate" hreflang="de" href="https://www.dxcluster.net/de.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.dxcluster.net/">
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="#overview">Présentation</a></li>
+          <li><a href="#network">Fonctionnement</a></li>
+          <li><a href="protocol-fr.html">Protocole</a></li>
+          <li><a href="#software">Logiciels</a></li>
+          <li><a class="nav-connect" href="#connect">Se connecter <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Langue </span><span lang="fr">Français</span></summary>
+        <ul>
+          <li><a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="es.html" lang="es" hreflang="es">Español</a></li>
+          <li><a href="index.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="hi.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+          <li><a href="pt.html" lang="pt" hreflang="pt">Português</a></li>
+          <li><a href="bn.html" lang="bn" hreflang="bn">বাংলা</a></li>
+          <li><a href="pa.html" lang="pa-Guru" hreflang="pa-Guru">ਪੰਜਾਬੀ</a></li>
+          <li><a href="ru.html" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="ja.html" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="tr.html" lang="tr" hreflang="tr">Türkçe</a></li>
+          <li><a href="fr.html" lang="fr" hreflang="fr" aria-current="page">Français</a></li>
+          <li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero-layout">
+        <div>
+          <p class="eyebrow hero-eyebrow">Radioamateurisme mondial</p>
+          <h1 id="page-title">Le réseau <span>DX Cluster</span></h1>
+          <p class="hero-intro">Découvrez quelles stations sont à l’antenne, sur quelle fréquence les écouter et comment un signal capté par un récepteur devient un spot DX partagé dans le monde entier.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#connect">Se connecter à un nœud <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#software">Voir les logiciels <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <figure class="schematic">
+          <figcaption><span class="schematic-light" aria-hidden="true"></span> Schéma du réseau</figcaption>
+          <div class="scope" role="img" aria-label="Un opérateur radio soumet un rapport DX à un nœud de cluster. Un flux de skimmer fournit également des rapports DX, et deux nœuds pairs échangent des rapports DX avec le nœud du cluster.">
+            <div class="scope-plot" aria-hidden="true">
+              <i class="scope-link link-operator"></i>
+              <i class="scope-link link-skimmer"></i>
+              <i class="scope-link link-peer-a"></i>
+              <i class="scope-link link-peer-b"></i>
+              <span class="scope-point point-operator"><span>Opérateur</span></span>
+              <span class="scope-point point-skimmer"><span>Flux du skimmer</span></span>
+              <span class="scope-point point-peer-a"><span>Nœud pair A</span></span>
+              <span class="scope-point point-peer-b"><span>Nœud pair B</span></span>
+              <span class="scope-point point-center"><span>Nœud du cluster</span></span>
+            </div>
+          </div>
+          <div class="schematic-key" aria-hidden="true">
+            <span><i></i> Sources de spots</span>
+            <span><i></i> Nœuds du cluster</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="overview" class="section overview" aria-labelledby="overview-title">
+      <div class="container overview-layout">
+        <div>
+          <p class="eyebrow">Présentation</p>
+          <h2 id="overview-title">Qu’est-ce qu’un cluster DX ?</h2>
+          <p>En radioamateurisme, le DX désigne les communications à longue distance. Un spot DX est un bref rapport de réception qui donne l’indicatif de la station entendue et sa fréquence. Les spots aident à trouver des indicatifs rares, à suivre des expéditions DX et à repérer les ouvertures de bande vers une région du monde.</p>
+          <p>Le réseau DX Cluster relie des serveurs indépendants appelés nœuds, partout dans le monde. À la fin des années 1980, Dick Newell, AK1A, a développé le PacketCluster d’origine pour la radio par paquets. Aujourd’hui, la plupart des connexions passent par Internet. Certains nœuds restent accessibles en radio amateur par paquets.</p>
+          <p class="source-line"><a href="https://www.dxcluster.info/" target="_blank" rel="noopener noreferrer">L&#x27;historique et les ressources du cluster DX <span aria-hidden="true">↗</span></a></p>
+        </div>
+
+        <figure class="spot-card">
+          <figcaption><span class="terminal-icon" aria-hidden="true">&gt;_</span> Anatomie d’un spot DX <span class="sample-label">Exemple</span></figcaption>
+          <div class="spot-output"><code>DX de <strong>G4ABC:</strong> <strong>14025.0</strong> <strong>3Y0J</strong> <strong>CW UP 2</strong> <strong>1427Z</strong></code></div>
+          <dl class="spot-fields">
+            <div><dt>G4ABC</dt><dd>Signe d&#x27;appel de la station signalisant le lieu</dd></div>
+            <div><dt>14025.0</dt><dd>Fréquence en kHz, ici 14,025 MHz</dd></div>
+            <div><dt>3Y0J</dt><dd>Signe d&#x27;appel de la station entendue</dd></div>
+            <div><dt>CW UP 2</dt><dd>Code Morse, écoutant 2 kHz au-dessus de sa fréquence de transmission</dd></div>
+            <div><dt>1427Z</dt><dd>14:27 UTC, parfois appelé heure zulou</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
+    <section id="network" class="section section-tinted" aria-labelledby="network-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Le réseau</p>
+          <h2 id="network-title">Comment circule un spot DX</h2>
+          <p>Un rapport peut atteindre les opérateurs sur de nombreux nœuds différents en quelques secondes. Chaque nœud décide quels rapports il accepte, transmet et affiche.</p>
+        </div>
+
+        <ol class="flow-grid" role="list">
+          <li>
+            <h3>Une station est entendue</h3>
+            <p>L&#x27;exploitant copie un signal d&#x27;appel dans l&#x27;air et soumet sa fréquence et un commentaire facultatif. Un récepteur automatisé peut également décoder une transmission et générer des rapports DX.</p>
+          </li>
+          <li>
+            <h3>Un nœud partage le point</h3>
+            <p>Le nœud récepteur applique ses règles locales et transmet des rapports admissibles à ses pairs configurés. Les nœuds de pair peuvent transmettre le rapport, avec des filtres et des contrôles dupliqués qui façonnent ce que chaque lien porte.</p>
+          </li>
+          <li>
+            <h3>Les opérateurs voient le rapport</h3>
+            <p>Les clients de Telnet, les programmes d&#x27;enregistrement et les tableaux de bord Web affichent les rapports qu&#x27;ils reçoivent. Les filtres peuvent restreindre le flux par bande, signe d&#x27;appel ou emplacement de la station de signalement, selon le logiciel.</p>
+          </li>
+        </ol>
+
+        <div class="network-notes">
+          <article>
+            <h3>Comment les nœuds parlent entre eux</h3>
+            <p>Les opérateurs utilisent généralement une session Telnet lisible. Les liens partagés échangent des messages structurés du protocole PacketCluster via TCP/IP ou, sur certains systèmes, par radio de paquet AX.25. <code>PC11</code> est un message classique de rapports DX, tandis que <code>PC61</code> l&#x27;étend. DXSpider utilise également <code>PC92</code> pour partager des informations de routage. Les Sysops coordonnent les liens entre pairs et configurent le protocole que leur logiciel prend en charge.</p>
+            <p class="source-line"><a href="protocol-fr.html">Lire le guide du protocole entre nœuds <span aria-hidden="true">→</span></a></p>
+          </article>
+          <article>
+            <h3>D&#x27;où proviennent les rapports provenant de récepteurs automatiques d&#x27;éclairage</h3>
+            <p>Les récepteurs logiciels décodent automatiquement les signaux d&#x27;appel et rapportent des observations telles que la fréquence, le temps et le rapport signal-bruit. Le Reverse Beacon Network (RBN) recueille des rapports de bénévoles. Les nœuds de cluster qui transportent un flux RBN peuvent l&#x27;offrir aux côtés des rapports DX humains, parfois par un réglage d&#x27;option.</p>
+            <p class="source-line"><a href="https://www.reversebeacon.net/pages/Telnet%2Bservers%2B30" target="_blank" rel="noopener noreferrer">Feeds de réseau en reverse Beacon <span aria-hidden="true">↗</span></a></p>
+          </article>
+        </div>
+        <p class="network-extra">Selon le nœud, vous pouvez également rechercher l&#x27;historique des spots récents, lire les rapports solaires et géomagnétiques, et échanger des annonces ou des messages directs avec d&#x27;autres opérateurs.</p>
+      </div>
+    </section>
+
+    <section id="software" class="section" aria-labelledby="software-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Répertoire des logiciels</p>
+          <h2 id="software-title">Les logiciels du réseau</h2>
+          <p>Le logiciel Node exécute les serveurs qui échangent des rapports DX. Les récepteurs et les outils d&#x27;alimentation fournissent des rapports automatisés, tandis que les clients et les programmes d&#x27;enregistrement permettent aux opérateurs de les utiliser.</p>
+        </div>
+
+        <h3 id="node-software-title" class="subheading">Logiciels pour nœuds de cluster</h3>
+        <p class="subheading-note">Implémentations de nœuds documentées publiquement, y compris des projets historiques. Les liens du projet conduisent à des téléchargements, au code source ou à des documents archivés lorsque ceux-ci sont disponibles.</p>
+        <div class="table-frame">
+          <table class="software-table" aria-labelledby="node-software-title">
+            <thead>
+              <tr><th scope="col">Logiciels</th><th scope="col">Plateforme</th><th scope="col">À propos de</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://dxspider.net/" target="_blank" rel="noopener noreferrer">DXSpider <span aria-hidden="true">↗</span></a><span class="table-credit">G1TLH</span></th>
+                <td>Linux, Windows</td>
+                <td>Implementation Perl open source par Dirk Koopman. Prend en charge l&#x27;accès à Internet et à la radio par paquets, les liens entre pairs et les filtres de rapports DX étendus.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://cccluster.info/" target="_blank" rel="noopener noreferrer">CC Cluster <span aria-hidden="true">↗</span></a><span class="table-credit">VE7CC</span></th>
+                <td>Windows</td>
+                <td>Le serveur de cluster de Lee Sawkins, avec filtrage, liens entre pairs et accès par l&#x27;utilisateur. Le même projet distribue le client de bureau CC User.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.arcluster.org/" target="_blank" rel="noopener noreferrer">AR-Cluster <span aria-hidden="true">↗</span></a><span class="table-credit">AB5K</span></th>
+                <td>Windows</td>
+                <td>Développé à l&#x27;origine par Terry Gerdes, avec le développement continu de Max George, NG7M. Le projet 6.6 met à jour les outils d&#x27;interopérabilité et d&#x27;administration.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.n2wq.com/node-operators/" target="_blank" rel="noopener noreferrer">GoCluster <span aria-hidden="true">↗</span></a><span class="table-credit">N2WQ</span></th>
+                <td>Linux, Windows</td>
+                <td>Serveur Go open-source qui combine des flux partagés et automatisés. Il fournit un accès à Telnet et Web et prend en charge le partage DXSpider et CC Cluster.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://github.com/AI3I/pyCluster" target="_blank" rel="noopener noreferrer">pyCluster <span aria-hidden="true">↗</span></a><span class="table-credit">AI3I</span></th>
+                <td>Linux</td>
+                <td>Serveur Python avec Telnet, une interface Web publique, une console sysop, stockage SQLite et des liens de nœuds compatibles avec DXSpider.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.febo.com/packet/clx/clx.html" target="_blank" rel="noopener noreferrer">CLX <span aria-hidden="true">↗</span></a><span class="table-credit">DJ0ZY, DL6RAI</span></th>
+                <td>Linux</td>
+                <td>Implémentation historique compatible avec le paquetCluster par Franta Bendl et Ben Buettner.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.qsl.net/oh4ab/vanha/paketti/clusseman.html" target="_blank" rel="noopener noreferrer">Clusse <span aria-hidden="true">↗</span></a><span class="table-credit">OH7LZB</span></th>
+                <td>DOS</td>
+                <td>Serveur de cluster de radio-package finlandais historique par Heikki Hannikainen, avec son propre ensemble de commandes.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://n1mmwp.hamdocs.com/appendices/dx-clusters/" target="_blank" rel="noopener noreferrer">DxNet <span aria-hidden="true">↗</span></a><span class="table-credit">F5MZN</span></th>
+                <td>DOS, Linux, Windows</td>
+                <td>Serveur historique compatible avec PacketCluster de Olivier Le Cam, publié pour plusieurs systèmes d&#x27;exploitation.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.dxcluster.info/" target="_blank" rel="noopener noreferrer">PacketCluster <span aria-hidden="true">↗</span></a><span class="table-credit">AK1A</span></th>
+                <td>DOS</td>
+                <td>Le logiciel original de Dick Newell. Le format et les commandes de ses rapports DX ont influencé les mises en œuvre qui ont suivi.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.qsl.net/n2nl/K4FCG.HTM" target="_blank" rel="noopener noreferrer">WinCluster Lite <span aria-hidden="true">↗</span></a><span class="table-credit">KH2D</span></th>
+                <td>Windows</td>
+                <td>Paquet de cluster Windows historique par Jim Kehler, utilisé pour exécuter des nœuds tels que K4FCG.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line directory-source"><a href="https://www.dxcluster.info/dxcsoft.htm" target="_blank" rel="noopener noreferrer">L&#x27;archivage logiciel DXCluster.info <span aria-hidden="true">↗</span></a></p>
+
+        <div class="software-grid">
+          <article class="software-card">
+            <h3>Des skimmers et des outils de données</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://www.dxatlas.com/CwSkimmer/" target="_blank" rel="noopener noreferrer">CW Skimmer</a><span>Décode plusieurs signaux Morse à la fois.</span></li>
+              <li><a href="https://www.dxatlas.com/SkimServer/" target="_blank" rel="noopener noreferrer">CW Skimmer Server</a><span>Il alimente des points de CW multibande à partir de récepteurs compatibles.</span></li>
+              <li><a href="https://www.dxatlas.com/RttySkimServ/" target="_blank" rel="noopener noreferrer">RTTY Skimmer Server</a><span>Produit des taches automatiques de type radiotelette.</span></li>
+              <li><a href="https://github.com/HagaleTechnologies/manta" target="_blank" rel="noopener noreferrer">manta</a><span>Skimmer Morse à large bande open source avec sortie compatible avec RBN.</span></li>
+              <li><a href="https://github.com/alexranaldi/CWSL_DIGI" target="_blank" rel="noopener noreferrer">CWSL_DIGI</a><span>Décode des signaux numériques et peut fournir des rapports FT4 et FT8 à RBN Aggregator.</span></li>
+              <li><a href="https://beta.reversebeacon.net/pages/Aggregator%2B34" target="_blank" rel="noopener noreferrer">RBN Aggregator</a><span>Il recueille, filtre et télécharge des rapports de décodeur au RBN.</span></li>
+              <li><a href="https://www.dxcluster.info/dxcsoft.htm" target="_blank" rel="noopener noreferrer">WPXLOC.RAW</a><span>Le préfixe du signe d&#x27;appel et les données de référence des pays pour le logiciel classique de cluster.</span></li>
+            </ul>
+          </article>
+          <article class="software-card">
+            <h3>Clients de bureau et loggers</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://cccluster.info/" target="_blank" rel="noopener noreferrer">CC User</a><span>Client Windows avec filtres graphiques et intégration de logiciels.</span></li>
+              <li><a href="https://www.w1hkj.org/flcluster-help/" target="_blank" rel="noopener noreferrer">flcluster</a><span>Client Telnet dédié de W1HKJ.</span></li>
+              <li><a href="https://www.dxlabsuite.com/spotcollector/" target="_blank" rel="noopener noreferrer">DXLab SpotCollector</a><span>Il collecte et filtre les rapports de plusieurs flux.</span></li>
+              <li><a href="https://n1mmwp.hamdocs.com/appendices/dx-clusters/" target="_blank" rel="noopener noreferrer">N1MM Logger+</a><span>Enregistreur de concours avec une carte de bande alimentée par cluster.</span></li>
+              <li><a href="https://www.hamradiodeluxe.com/features/logbook/" target="_blank" rel="noopener noreferrer">Ham Radio Deluxe Logbook</a><span>Affichage de cluster avec recherche de signaux d&#x27;appel et réglage radio.</span></li>
+              <li><a href="https://www.log4om.com/" target="_blank" rel="noopener noreferrer">Log4OM</a> et <a href="https://www.dogparksoftware.com/MacLoggerDX.html" target="_blank" rel="noopener noreferrer">MacLoggerDX</a><span>Loggers de stations avec affichage à l&#x27;emplacement et intégration de la plateforme.</span></li>
+            </ul>
+          </article>
+          <article class="software-card">
+            <h3>Détection et alertes sur le Web</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://www.dxsummit.fi/" target="_blank" rel="noopener noreferrer">DX Summit</a><span>Réseau de recherche et de navigation.</span></li>
+              <li><a href="https://ws.dxwatch.com/" target="_blank" rel="noopener noreferrer">DXWatch</a><span>Des spots en direct, des recherches et des statistiques.</span></li>
+              <li><a href="https://holycluster.iarc.org/" target="_blank" rel="noopener noreferrer">The Holy Cluster</a><span>Affichage à l&#x27;emplacement basé sur le navigateur avec des filtres.</span></li>
+              <li><a href="https://hamalert.org/about" target="_blank" rel="noopener noreferrer">HamAlert</a><span>Notifications pour les points correspondants du Cluster DX, RBN et autres services.</span></li>
+              <li><a href="https://dxdata.io/about/" target="_blank" rel="noopener noreferrer">DX Data</a><span>Affichage sur le Web et journal avec plusieurs flux.</span></li>
+              <li><a href="https://spothole.app/" target="_blank" rel="noopener noreferrer">Spothole</a><span>Aggregates DX Cluster et spots de programmes extérieurs pour son affichage Web et son API.</span></li>
+            </ul>
+            <p class="source-line"><a href="https://www.dxcluster.info/WebDXCluster/webcluster.htm" target="_blank" rel="noopener noreferrer">Plus de clusters Web <span aria-hidden="true">↗</span></a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="connect" class="section connect" aria-labelledby="connect-title">
+      <div class="container connect-layout">
+        <div>
+          <p class="eyebrow">Premiers pas</p>
+          <h2 id="connect-title">Se connecter à un nœud</h2>
+          <ol class="connect-steps">
+            <li>Choisissez un nœud. Recherchez son nom d&#x27;hôte et son port dans le répertoire Telnet. Pour naviguer dans votre navigateur, ouvrez un service de détection Web comme DX Summit.</li>
+            <li>Mettez votre client en place. Entrez le nom de l&#x27;hôte et le port dans votre logger ou client Telnet. Lors de la demande de connexion, entrez votre propre signe d&#x27;appel et suivez les instructions du nœud.</li>
+            <li>Lisez et filtrez les spots. Essayez <code>show/dx</code> ou <code>sh/dx</code> pour afficher les spots récents. Utilisez <code>help</code> pour consulter les commandes du nœud. Certains nœuds exigent une inscription avant d’accepter vos spots.</li>
+          </ol>
+          <div class="connect-actions">
+            <a class="button button-primary" href="https://www.dxcluster.info/telnet/" target="_blank" rel="noopener noreferrer">Trouver un nœud Telnet <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://wiki.dxcluster.org/wiki/How_to_connect" target="_blank" rel="noopener noreferrer">Guide de connexion DXSpider <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <aside class="quick-reference" aria-labelledby="reference-title">
+          <h3 id="reference-title">DXSpider référence rapide</h3>
+          <div class="command-example"><code>telnet dxc.hamserve.uk 7300</code></div>
+          <dl class="command-list">
+            <div><dt><code>show/dx</code></dt><dd>Faites une liste des lieux récents.</dd></div>
+            <div><dt><code>dx &lt;kHz&gt; &lt;call&gt; [comment]</code></dt><dd>Faites une observation aérienne.</dd></div>
+            <div><dt><code>set/skimmer</code></dt><dd>Activer les rapports des récepteurs automatiques de skimmer où le nœud les transporte.</dd></div>
+            <div><dt><code>bye</code></dt><dd>Fermez la connexion.</dd></div>
+          </dl>
+          <p class="source-line"><a href="https://www.dxcluster.org/usermanual_en-12.html" target="_blank" rel="noopener noreferrer">Référence de commande DXSpider <span aria-hidden="true">↗</span></a></p>
+        </aside>
+
+        <div class="operating-note">
+          <h3>Étiquette de l&#x27;émission et du concours</h3>
+          <p>Écoutez et vérifiez le signal d&#x27;appel, la fréquence et les instructions partagées avant d&#x27;appeler ou de publier. Gardez les commentaires pertinents pour la station que vous avez entendue. Si vous participez, vérifiez si votre catégorie d&#x27;entrée autorise l&#x27;assistance des groupes et des skimmers. <a href="https://cqww.com/rules/" target="_blank" rel="noopener noreferrer">Règles de CQW <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="Politiques du site">
+        <ul class="footer-links">
+          <li><a href="cookies-fr.html">Cookies</a></li>
+          <li><a href="privacy-fr.html">Confidentialité</a></li>
+          <li><a href="terms-of-use-fr.html">Conditions d’utilisation</a></li>
+        </ul>
+      </nav>
+      <a class="back-to-top" href="#top">Retour en haut <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="मूल AK1A PC10PC51 रिकॉर्ड और नए PC61, PC92 और PC93 एक्सटेंशन को कवर करने वाले क्षेत्र-दर-क्षेत्र DX क्लस्टर नोड प्रोटोकॉल संदर्भ।">
+  <meta name="theme-color" content="#101b2d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="∙ प्रोटोकॉल डीएक्स क्लस्टर नेटवर्क">
+  <meta property="og:description" content="मूल पैकेटक्लास्टर पीयर प्रोटोकॉल और डीएक्सस्पाइडर, सीसी क्लस्टर, एआर-क्लास्टर और अन्य नोड्स द्वारा उपयोग किए जाने वाले एक्सटेंशन।">
+  <meta property="og:url" content="https://www.dxcluster.net/protocol-hi.html">
+  <title>∙ प्रोटोकॉल डीएक्स क्लस्टर नेटवर्क</title>
+  <link rel="canonical" href="https://www.dxcluster.net/protocol-hi.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/protocol-zh-hans.html">
+  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/protocol-es.html">
+  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/protocol.html">
+  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/protocol-hi.html">
+  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/protocol-pt.html">
+  <link rel="alternate" hreflang="bn" href="https://www.dxcluster.net/protocol-bn.html">
+  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/protocol-pa.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/protocol-ru.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/protocol-ja.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/protocol-tr.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dxcluster.net/protocol-fr.html">
+  <link rel="alternate" hreflang="de" href="https://www.dxcluster.net/protocol-de.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.dxcluster.net/protocol.html">
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="hi.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="मुख्य नेविगेशन">
+        <ul class="nav-list">
+          <li><a href="hi.html#overview">परिचय</a></li>
+          <li><a href="hi.html#network">यह कैसे काम करता है</a></li>
+          <li><a href="protocol-hi.html" aria-current="page">प्रोटोकॉल</a></li>
+          <li><a href="hi.html#software">सॉफ़्टवेयर</a></li>
+          <li><a class="nav-connect" href="hi.html#connect">कनेक्ट करें <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">भाषा </span><span lang="hi">हिन्दी</span></summary>
+        <ul>
+          <li><a href="protocol-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="protocol-es.html" lang="es" hreflang="es">Español</a></li>
+          <li><a href="protocol.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="protocol-hi.html" lang="hi" hreflang="hi" aria-current="page">हिन्दी</a></li>
+          <li><a href="protocol-pt.html" lang="pt" hreflang="pt">Português</a></li>
+          <li><a href="protocol-bn.html" lang="bn" hreflang="bn">বাংলা</a></li>
+          <li><a href="protocol-pa.html" lang="pa-Guru" hreflang="pa-Guru">ਪੰਜਾਬੀ</a></li>
+          <li><a href="protocol-ru.html" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="protocol-ja.html" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="protocol-tr.html" lang="tr" hreflang="tr">Türkçe</a></li>
+          <li><a href="protocol-fr.html" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="protocol-de.html" lang="de" hreflang="de">Deutsch</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="hero protocol-hero">
+      <div class="container">
+        <p class="eyebrow hero-eyebrow">डीएक्स क्लस्टर तकनीकी संदर्भ</p>
+        <h1>प्रोटोकॉल</h1>
+        <p class="hero-intro">जानें कि पीयर नोड कैसे लिंक बनाते हैं, DX रिपोर्ट साझा करते हैं और रूट बनाए रखते हैं। इसमें AK1A के मूल PacketCluster रिकॉर्ड से लेकर DXSpider के PC9x विस्तार तक शामिल हैं।</p>
+      </div>
+    </header>
+
+    <div class="container protocol-layout">
+      <nav class="protocol-contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">इस पृष्ठ पर</h2>
+        <ul>
+          <li><a href="#packetcluster">मूल PacketCluster</a>
+            <ul>
+              <li><a href="#framing">रिकॉर्ड की सीमाएँ और फ़ील्ड का अंकन</a></li>
+              <li><a href="#classic-link">लिंक की स्थापना और अग्रेषण</a></li>
+              <li><a href="#classic-records">PC10–PC51 रिकॉर्ड संदर्भ</a></li>
+            </ul>
+          </li>
+          <li><a href="#extensions">प्रोटोकॉल के विस्तार</a>
+            <ul>
+              <li><a href="#pc61">PC61 DX रिपोर्ट</a></li>
+              <li><a href="#pc9x">PC9x अनुक्रम और आरंभ</a></li>
+              <li><a href="#pc92">PC92 टोपोलॉजी</a></li>
+              <li><a href="#pc93">PC93 संदेश</a></li>
+              <li><a href="#other-extensions">अन्य रिकॉर्ड और संगतता</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="protocol-article">
+        <section class="protocol-section" aria-labelledby="packetcluster">
+          <p class="eyebrow">मूल प्रोटोकॉल</p>
+          <h2 id="packetcluster">AK1A का PacketCluster</h2>
+          <p class="protocol-lead">डिक न्यूएल, AK1A, ने पैकेट रेडियो से जुड़े नोडों के लिए PC प्रोटोकॉल बनाया। अलग-अलग क्लस्टर सॉफ़्टवेयर आज भी DX रिपोर्टों के आदान-प्रदान के लिए इसके टेक्स्ट रिकॉर्डों का उपयोग करते हैं। मूल कॉन्फ़्रेंस, मेल, डेटाबेस और प्रशासनिक सुविधाओं में से हर सॉफ़्टवेयर अलग सुविधाएँ उपलब्ध कराता है।</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">CLX मैनुअल में संरक्षित मूल पैकेटक्लास्टर अनुलग्नक <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="framing">रिकॉर्ड की सीमाएँ और फ़ील्ड का अंकन</h3>
+          <ul class="protocol-list">
+            <li>रिकॉर्ड की सीमा। पारंपरिक रिकॉर्ड ASCII <code>PC</code> और दो अंकों से शुरू होता है। मूल पैकेट लिंक हर पैकेट में एक रिकॉर्ड भेजता है, जिसके अंत में कैरिज रिटर्न (<code>CR</code>, बाइट <code>0x0D</code>) होता है। TCP पर एक बार पढ़ने में किसी रिकॉर्ड का हिस्सा या कई रिकॉर्ड मिल सकते हैं। लिंक के लाइन-अंत पहचानें, जिनमें इस्तेमाल होने पर <code>CRLF</code> भी शामिल है। Telnet नेगोशिएशन को रिकॉर्ड के डेटा से अलग संभालें।</li>
+            <li>क्षेत्र सीमा। एक विभाजक प्रतीक (<code>^</code>, बाइट <code>0x5E</code>) फ़ील्ड को अलग करता है। रिकॉर्ड आमतौर पर लाइन के अंदर या तो <code>^</code> या <code>^~</code> के साथ समाप्त होते हैं। <code>^^</code> में विभाजक प्रतीकों के बीच एक खाली क्षेत्र है। <code>^ ^</code> एक स्थान है। वर्तमान कार्यान्वयन में डीएक्स रिपोर्ट टिप्पणी का हिस्सा हो सकता है, इसलिए इसकी स्थिति मायने रखती है।</li>
+            <li>समय और आवृत्ति। स्पॉट आवृत्ति केएचजी में होती है, आमतौर पर पुराने लिंक पर एक दशमलव के साथ। स्पॉट टाइमस्टैम्प्स में आमतौर पर UTC में <code>DD-Mon-YYYY</code> और <code>HHMMZ</code> का उपयोग किया जाता है। DXSpider एक अंक वाले दिनों में एक अग्रणी स्थान जोड़ता है, जैसे कि <code>␠7-Dec-2026</code> में, जहां <code>␠</code> एक ASCII स्थान का प्रतिनिधित्व करता है। सौर रिकॉर्ड में <code>00</code> से <code>23</code> UTC तक की तारीख और एक घंटा है। एक नोड कॉल सिग्नल में एक SSID हो सकता है, जैसे कि <code>GB7AAA-2</code>।</li>
+            <li>नीचे दिए गए प्रारूपों को पढ़ना। तार लेआउट में नाम मूल्य के लिए खड़े हैं। ब्रैसेस समूह दोहराए गए स्लॉट, वर्ग ब्रैकेट वैकल्पिक भागों को चिह्नित करते हैं, और एलिप्सिस का अर्थ है पिछले समूह को दोहराएं। ये अंकन चिह्न प्रेषित रिकॉर्ड में कभी नहीं दिखाई देते हैं। <code>hop</code> को <code>H</code> के रूप में लिखा जाता है जिसके बाद दशमलव संख्या होती है।</li>
+          </ul>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">विरासत फ्रेमिंग और देखे गए तार प्रारूप <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-link">लिंक की स्थापना और अग्रेषण</h3>
+          <p>नोड प्रशासक भागीदार के कॉल सिग्नल, प्रोटोकॉल और कनेक्शन पथ को कॉन्फ़िगर करते हैं। TCP/Telnet लिंक पर कॉल नोड को एक कॉल सिग्नल और पासवर्ड प्रॉम्प्ट पूरा करना पड़ सकता है। प्राप्त करने वाले सर्वर को सत्र को समकक्ष के रूप में पहचानना होगा। एक सामान्य उपयोगकर्ता लॉगिन क्लस्टर संकेत और एक रेंडर डीएक्स रिपोर्ट फ़ीड प्राप्त करता है।</p>
+          <p>इस रिसीवर के नेतृत्व वाले एक्सचेंज में, <code>GB7AAA-2</code> कनेक्शन खोलता है और <code>N0XYZ-1</code> इसे प्राप्त करता है। तीर और <code>CR</code> मार्कर उदाहरण को नोट करते हैं।</p>
+          <figure class="wire-example">
+            <figcaption>क्लासिक स्टार्टअप और प्रारंभ के बाद पिंग</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^PacketCluster^5457^~        [CR]
+GB7AAA-2 → N0XYZ-1   PC19^1^GB7AAA-2^0^5457^H5^      [CR]
+GB7AAA-2 → N0XYZ-1   PC16^GB7AAA-2^G4ABC - 1^H5^     [CR]
+GB7AAA-2 → N0XYZ-1   PC20^                            [CR]
+N0XYZ-1 → GB7AAA-2   PC19^1^N0XYZ-1^0^5457^H5^       [CR]
+N0XYZ-1 → GB7AAA-2   PC22^                            [CR]
+GB7AAA-2 → N0XYZ-1   PC51^N0XYZ-1^GB7AAA-2^1^        [CR]
+N0XYZ-1 → GB7AAA-2   PC51^GB7AAA-2^N0XYZ-1^0^        [CR]</code></pre>
+          </figure>
+          <p><code>PC18</code> आरंभिकरण का अनुरोध करता है और प्राप्तकर्ता के सॉफ़्टवेयर या संगतता संस्करण की पहचान करता है। कॉल करने वाला कॉन्फ़िगरेशन भेजता है जिसे उसे साझा करने की अनुमति है और <code>PC20</code> के साथ अपना चरण बंद करता है। रिसीवर अपना कॉन्फ़िगरेशन और <code>PC22</code> भेजता है। बैनर, अतिरिक्त रिकॉर्ड और आदान-प्रदान किए गए टोपोलॉजी की मात्रा सॉफ्टवेयर और लिंक नीति के अनुसार भिन्न होती है। <code>PC51</code> तब उपयोगकर्ता संख्याओं से स्वतंत्र रूप से उपलब्धता का परीक्षण कर सकता है।</p>
+          <p><code>PC11</code> जैसे प्रसारण रिकॉर्ड पात्र लिंक पर फैन्स करें। एक रिले आमतौर पर रिपोर्ट के मूल रिपोर्टिंग स्टेशन और नोड को अपने स्थान पर छोड़ देता है, प्रवेश लिंक को बाहर करता है और शेष नेटवर्क हॉप्स की संख्या को कम करता है। कुछ शेष नेटवर्क शून्य की छलांगों से प्रसारण की कोई और पहुंच नहीं मिलती है। नोड्स संदेश प्रकार के अनुसार डुप्लिकेट या फ़िल्टर भी निकाल सकते हैं। बातचीत, मेल या पिंग जैसे निर्देशित यातायात नामित गंतव्य की ओर उपलब्ध मार्ग का अनुसरण करता है। प्रारंभिक प्रोटोकॉल ने प्रत्येक नोड के दृष्टिकोण को सुलभ स्टेशनों का विज्ञापन दिया और लिंक के पेड़ के साथ सबसे अच्छा काम किया। जब कई पथ पुराने या विरोधाभासी घोषणाओं को प्रसारित करते हैं, तो दो नोड्स इस बारे में असहमत हो सकते हैं कि क्या एक तीसरा नोड पहले से ही पहुंच योग्य था।</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-3.html" target="_blank" rel="noopener noreferrer">सीएलएक्स प्रसारण, हॉप और लिंक नियम <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-records">PC10–PC51 रिकॉर्ड संदर्भ</h3>
+          <p>इन तालिकाओं में मूल रूप से प्रकाशित अनुलग्नक में सभी 42 रिकॉर्ड संख्याएं शामिल हैं। यदि यह अनुलग्नक और बाद के कार्यान्वयन में भिन्नता है, तो लेआउट को लेबल किया जाएगा। निर्देशित रिकॉर्ड में, <code>to-node</code> और <code>from-node</code> उस रिकॉर्ड के गंतव्य और स्रोत की पहचान करते हैं। उत्तर आमतौर पर उन्हें उलट देते हैं।</p>
+
+          <h4 id="classic-spots">स्थान, सौर रिपोर्ट और इतिहास</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-spots">
+              <thead><tr><th scope="col">रिकॉर्ड</th><th scope="col">प्रेषित प्रारूप और अर्थ</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC11</code> लाइव डीएक्स</th><td><code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>आदेश दस्तावेज और DXSpider द्वारा इस्तेमाल किया. AK1A अनुलग्नक प्रिंट <code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>comment^<wbr>date^<wbr>utc^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>रिपोर्टिंग स्टेशन ने डीएक्स को सुना। मूल नोड ने रिपोर्ट को स्वीकार किया और डीएक्स रिपोर्ट अन्य नोड को पार करते समय समान रहता है।</td></tr>
+                <tr><th scope="row"><code>PC23</code> WWV</th><td><code class="wire-format">PC23^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>origin-node^<wbr>hop^~</code>सौर प्रवाह और भू-चुंबकीय सूचकांक, इसके बाद एक पाठ पूर्वानुमान और स्टेशन और नोड जो इसे रिपोर्ट करता है।</td></tr>
+                <tr><th scope="row"><code>PC25</code> विलय का अनुरोध</th><td><code class="wire-format">PC25^<wbr>to-node^<wbr>from-node^<wbr>dx-count^<wbr>wwv-count^</code>हालिया डीएक्स और डब्ल्यूडब्ल्यूवी रिकॉर्ड की निर्दिष्ट संख्या तक के लिए एक साथी से पूछें। एक शून्य गिनती उस वर्ग छोड़ देता है। एक नोड खोए हुए लिंक के बाद रिक्तियों को भरने के लिए इस एक्सचेंज का उपयोग कर सकता है।</td></tr>
+                <tr><th scope="row"><code>PC26</code> डीएक्स इतिहास</th><td><code class="wire-format">PC26^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>node^~</code>एक ऐतिहासिक डीएक्स रिकॉर्ड। मूल परिशिष्ट में अंतिम स्लॉट को गंतव्य स्टेशन के रूप में नामित किया गया है। DXSpider उस स्लॉट के बाद एक आरक्षित स्थान के साथ <code>^node^ ^~</code> को समाप्त करने वाले एक फॉर्म को स्वीकार करता है, और इसका विलय हैंडल अनुरोधकर्ता को वहां रखता है। इसे विलय और समकक्ष बोली के संदर्भ में व्याख्या करें।</td></tr>
+                <tr><th scope="row"><code>PC27</code> WWV इतिहास</th><td><code class="wire-format">PC27^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>node^~</code>एक ऐतिहासिक WWV रिकॉर्ड। मूल परिशिष्ट अंतिम स्लॉट को गंतव्य के रूप में नामित करता है। DXSpiders द्वारा उत्पन्न उत्तर वहां अनुरोधकर्ता का उपयोग करता है और <code>PC26</code> के समान अंतरिक्ष क्षेत्र को जोड़ता है।</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="wire-example">
+            <figcaption>प्राप्त और प्रसारित किया गया वही डीएक्स रिसेप्शन रिपोर्ट</figcaption>
+            <pre tabindex="0"><code>PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H5^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H4^~</code></pre>
+          </figure>
+
+          <h4 id="classic-routing">स्थलाकृति, उपस्थिति और लिंक स्थिति</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-routing">
+              <thead><tr><th scope="col">रिकॉर्ड</th><th scope="col">प्रेषित प्रारूप और अर्थ</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC16</code> उपयोगकर्ता जोड़ें</th><td><code class="wire-format">PC16^<wbr>host-node^<wbr>{user conference here}^<wbr>…^<wbr>hop^</code>मेजबान पर एक या अधिक उपयोगकर्ताओं का विज्ञापन करता है। प्रत्येक टूपल तीन अंतरिक्ष-पृथक मानों के साथ एक एकल विभाजक प्रतीक क्षेत्र है। सम्मेलन में <code>*</code> के लिए सम्मेलन या <code>-</code> अन्यथा है। उपस्थिति यहाँ के लिए <code>1</code> है या दूर के लिए <code>0</code> है।</td></tr>
+                <tr><th scope="row"><code>PC17</code> उपयोगकर्ता हटाना</th><td><code class="wire-format">PC17^<wbr>user^<wbr>host-node^<wbr>hop^</code>उस नोड पर उपयोगकर्ता के संलग्नक को वापस ले लेता है। कुछ सारांश पहले दो लेबलों को बदलते हैं। AK1A परिशिष्ट और DXSpider जनरेटर दोनों उपयोगकर्ता को पहले स्थान पर रखते हैं।</td></tr>
+                <tr><th scope="row"><code>PC18</code> अनुरोध init</th><td><code class="wire-format">PC18^<wbr>software-description^<wbr>compat-version^~</code>आरंभिकरण शुरू होता है। विवरण मुक्त पाठ है। संख्यात्मक संस्करण संगतता को दर्शाता है। बाद के बैनर क्षमता टोकन ले जा सकते हैं और एक नग्न विभाजक प्रतीक में समाप्त हो सकते हैं।</td></tr>
+                <tr><th scope="row"><code>PC19</code> नोड जोड़ें</th><td><code class="wire-format">PC19^<wbr>{here^<wbr>node^<wbr>talk-flag^<wbr>compat-version}^<wbr>…^<wbr>hop^</code>संपर्क करने योग्य नोड्स का विज्ञापन करता है। प्रत्येक नोड में चार विभाजक प्रतीक से अलग क्षेत्र होते हैं। प्रत्येक नोड के लिए चार फ़ील्ड दोहराएं और अंत में एक ही हॉप फ़ील्ड डालें।</td></tr>
+                <tr><th scope="row"><code>PC20</code> प्रारंभ किया गया</th><td><code class="wire-format">PC20^</code>ऊपर दिखाए गए एक्सचेंज में कॉल करने वाले के प्रारंभिक कॉन्फ़िगरेशन का अंत चिह्नित करता है।</td></tr>
+                <tr><th scope="row"><code>PC21</code> नोड हटाना</th><td><code class="wire-format">PC21^<wbr>node^<wbr>reason^<wbr>hop^</code>नामित नोड के लिए एक मार्ग वापस ले जाता है. कारण फ़ील्ड पाठ है।</td></tr>
+                <tr><th scope="row"><code>PC22</code> कॉन्फ़िगर किया गया</th><td><code class="wire-format">PC22^</code>रिसीवर की प्रारंभिक कॉन्फ़िगरेशन के अंत को चिह्नित करता है और ऊपर दिखाए गए आदान-प्रदान को पूरा करता है।</td></tr>
+                <tr><th scope="row"><code>PC24</code> उपस्थिति</th><td><code class="wire-format">PC24^<wbr>user^<wbr>here^<wbr>hop^</code>नोड से उपयोगकर्ता को हटाने के बिना यहाँ उपयोगकर्ताs ध्वज को <code>1</code> या <code>0</code> में बदलता है।</td></tr>
+                <tr><th scope="row"><code>PC38</code> नोड सूची</th><td><code class="wire-format">PC38^<wbr>node1,node2,…^~</code>कुछ आरंभिकरण विनिमय में प्रयुक्त कनेक्टेड नोड सूची। मूल परिशिष्ट में अल्पविराम से अलग क्षेत्र दिखाया गया है। DXSpider में एक जनरेटर भी है जो अलगाव प्रतीक के साथ कॉल को जोड़ता है।</td></tr>
+                <tr><th scope="row"><code>PC39</code> डिस्कनेक्ट</th><td><code class="wire-format">PC39^<wbr>node^<wbr>reason^</code>एक कारण के साथ लिंक-स्तर नोड हटाने. DXSpiders जनरेटर एक हॉप क्षेत्र जोड़ सकते हैं.</td></tr>
+                <tr><th scope="row"><code>PC50</code> उपयोगकर्ता संख्या</th><td><code class="wire-format">PC50^<wbr>node^<wbr>users^<wbr>hop^</code>नोड के स्थानीय उपयोगकर्ता संख्या का विज्ञापन करता है और कुछ कार्यान्वयनों में आवधिक जीवन संकेत के रूप में कार्य करता है। गणनाओं में कॉलसिग्नल की कोई सूची नहीं होती है।</td></tr>
+                <tr><th scope="row"><code>PC51</code> पिंग</th><td><code class="wire-format">PC51^<wbr>to-node^<wbr>from-node^<wbr>flag^</code><code>1</code> प्रतिक्रिया का अनुरोध करता है। <code>0</code> उत्तर है, नोड कॉल के साथ आदान-प्रदान किया। एक नोड सीधे जुड़े या रूट किए गए गंतव्य पर पिंग भेज सकता है।</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-messaging">वार्ता, घोषणाएं और सम्मेलन</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-messaging">
+              <thead><tr><th scope="col">रिकॉर्ड</th><th scope="col">प्रेषित प्रारूप और अर्थ</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC10</code> बात करो</th><td><code class="wire-format">PC10^<wbr>sender^<wbr>target-or-via^<wbr>text^<wbr>bell^<wbr>recipient-slot^<wbr>origin-node^~</code>प्रत्यक्ष वार्तालाप के लिए, पहला लक्ष्य प्राप्तकर्ता है और बाद में प्राप्तकर्ता स्लॉट रिक्त है, आमतौर पर एक स्थान। एक माध्यम नोड के साथ, पहला लक्ष्य वह नोड है और बाद का स्लॉट अंतिम प्राप्तकर्ता है। अनुलग्नक में <code>1</code> या <code>0</code> का दस्तावेज है। DXSpider उस स्लॉट में <code>*</code> उत्सर्जित करता है।</td></tr>
+                <tr><th scope="row"><code>PC12</code> घोषणा करें</th><td><code class="wire-format">PC12^<wbr>sender^<wbr>destination^<wbr>text^<wbr>sysop-flag^<wbr>origin-node^<wbr>wx-flag^<wbr>hop^~</code><code>*</code> गंतव्य के रूप में घोषणा को प्रसारित करता है। एक नोड कॉल सिग्नल इसे निर्देशित करता है। DXSpider Sysop घोषणाओं के लिए Sysop ध्वज में <code>*</code> का उपयोग करता है, सामान्य घोषणाओं के लिए एक स्थान और मौसम यातायात के लिए मौसम ध्वज में <code>1</code> का उपयोग करते हैं।</td></tr>
+                <tr><th scope="row"><code>PC13</code> सम्मेलन में शामिल हों</th><td><code class="wire-format">PC13^<wbr>user^<wbr>hop^</code>विज्ञापन कि नामित उपयोगकर्ता ने मूल सम्मेलन चैट मोड में प्रवेश किया है।</td></tr>
+                <tr><th scope="row"><code>PC14</code> सम्मेलन छोड़ें</th><td><code class="wire-format">PC14^<wbr>user^<wbr>hop^</code>विज्ञापन है कि एक ही उपयोगकर्ता सम्मेलन चैट मोड छोड़ दिया.</td></tr>
+                <tr><th scope="row"><code>PC15</code> सम्मेलन का पाठ</th><td><code class="wire-format">PC15^<wbr>sender^<wbr>text^<wbr>hop^</code>सम्मेलन प्रतिभागियों के लिए एक संदेश है। आधुनिक समूह चैट आम तौर पर एक अलग संदेश प्रकार का उपयोग करता है।</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-mail">मेल, बुलेटिन और फाइल ट्रांसफर</h4>
+          <p>स्रोत <code>PC28</code> के साथ एक स्थानांतरण खोलता है। गंतव्य <code>PC30</code> में एक धारा संख्या आवंटित करता है। स्रोत उस स्ट्रीम पर <code>PC29</code> लाइनें भेजता है, जो कार्यान्वयन के ब्लॉक आकार के अनुसार <code>PC31</code> की पुष्टि करता है। <code>PC32</code> शरीर को समाप्त करता है, <code>PC33</code> पूरा होने की पुष्टि करता है, और <code>PC42</code> एक स्थानांतरण बंद कर सकते हैं। धारा संख्या इस आदान-प्रदान से संबंधित है, इसलिए नोड जोड़ी और दिशा मायने रखते हैं।</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-mail">
+              <thead><tr><th scope="col">रिकॉर्ड</th><th scope="col">प्रेषित प्रारूप और अर्थ</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC28</code> विषय</th><td><code class="wire-format">PC28^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>sender^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^~</code>संदेश स्थानांतरण का प्रस्ताव देता है। <code>1</code> निजी मेल और <code>0</code> DXSpider में एक बुलेटिन चिह्नित करता है। DXSpider शीर्षक को विषय के बाद BBS, ब्लॉक-लाइन गिनती, रिटर्न-रिसीव ध्वज के साथ, नोड और मूल नोड स्लॉट के माध्यम से, उस क्रम में बढ़ाता है।</td></tr>
+                <tr><th scope="row"><code>PC29</code> पाठ पंक्ति</th><td><code class="wire-format">PC29^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>text^~</code>गंतव्य के लिए एक शरीर लाइन ले जाता है। एक खाली रेखा को एक ही स्थान द्वारा दर्शाया जा सकता है।</td></tr>
+                <tr><th scope="row"><code>PC30</code> विषय एसीके</th><td><code class="wire-format">PC30^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>हेडर को स्वीकार करता है और प्रेषक को उत्तर में धारा संख्या प्रदान करता है।</td></tr>
+                <tr><th scope="row"><code>PC31</code> पाठ ACK</th><td><code class="wire-format">PC31^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>शरीर की रेखाओं के एक ब्लॉक को पहचानता है और प्रेषक को जारी रखने की अनुमति देता है।</td></tr>
+                <tr><th scope="row"><code>PC32</code> अंतिम पाठ</th><td><code class="wire-format">PC32^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>संकेत है कि प्रेषक ने शरीर को प्रसारित करना समाप्त कर दिया है।</td></tr>
+                <tr><th scope="row"><code>PC33</code> अंत एसीके</th><td><code class="wire-format">PC33^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>अंतिम पुष्टिकरण प्रेषक को लौटा देता है।</td></tr>
+                <tr><th scope="row"><code>PC40</code> फ़ाइल आगे</th><td><code class="wire-format">PC40^<wbr>to-node^<wbr>from-node^<wbr>filename^<wbr>bulletin-flag^<wbr>lines^</code>नाम से फ़ाइल स्थानांतरण खोलता है। ध्वज बुलेटिन के संचालन को दर्शाता है। DXSpider जनरेटर अंतिम स्लॉट में एक लाइन ब्लॉक आकार का उपयोग करता है।</td></tr>
+                <tr><th scope="row"><code>PC42</code> गर्भपात</th><td><code class="wire-format">PC42^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>निर्धारित प्रगतिशील हस्तांतरण को समाप्त करता है।</td></tr>
+                <tr><th scope="row"><code>PC43</code> बाहरी मेल</th><td><code class="wire-format">PC43^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^<wbr>line-count^~</code>मूल बाहरी मेल विषय रिकॉर्ड। इसका प्रलेखित लेआउट एक व्यक्तिगत प्रेषक को छोड़ देता है। CLX और DXSpider इस ऐतिहासिक मेल प्रारूप के लिए समर्थन छोड़ देते हैं।</td></tr>
+                <tr><th scope="row"><code>PC49</code> बुलेटिन हटाना</th><td><code class="wire-format">PC49^<wbr>sender^<wbr>subject^<wbr>hop^~</code>पहचान की गई बुलेटिन के लिए एक हटाने का अनुरोध वितरित करता है। अनुमतियों और प्रेषण के नियम नोड के अनुसार भिन्न होते हैं।</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-services">दूरस्थ सेवाएं और उपयोगकर्ता डेटा</h4>
+          <p>ये रिकॉर्ड नोड को संबोधित करते हैं या उपयोगकर्ता जानकारी वितरित करते हैं। समर्थन वैकल्पिक है। रिमोट कमांड एक्सेस और डेटाबेस अपडेट प्राप्त करने वाले सिस्टम के कॉन्फ़िगरेशन पर निर्भर करते हैं।</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-services">
+              <thead><tr><th scope="col">रिकॉर्ड</th><th scope="col">प्रेषित प्रारूप और अर्थ</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC34</code> कमांड</th><td><code class="wire-format">PC34^<wbr>to-node^<wbr>from-node^<wbr>command^~</code>एक अधिकृत रिमोट कमांड निष्पादित करने के लिए विरासत अनुरोध।</td></tr>
+                <tr><th scope="row"><code>PC35</code> आदेश उत्तर</th><td><code class="wire-format">PC35^<wbr>to-node^<wbr>from-node^<wbr>output^~</code>अनुरोध करने वाले नोड को कमांड आउटपुट लौटाता है।</td></tr>
+                <tr><th scope="row"><code>PC36</code> दिखाएँ कमांड</th><td><code class="wire-format">PC36^<wbr>to-node^<wbr>from-node^<wbr>show-command^~</code>रिमोट डिस्प्ले या क्वेरी का अनुरोध करता है। DXSpider इसे <code>PC34</code> के समान हैंडल के माध्यम से भेजता है।</td></tr>
+                <tr><th scope="row"><code>PC37</code> डेटाबेस कार्रवाई</th><td><code class="wire-format">PC37^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>command^~</code>मूल परिशिष्ट इसे डेटाबेस अद्यतन से जुड़े कमांड के रूप में लेबल करता है। एक बाद का सारांश धारा से पहले एक अतिरिक्त उपयोगकर्ता दिखाता है। उस लेआउट को संस्करण-विशिष्ट के रूप में व्यवहार करें।</td></tr>
+                <tr><th scope="row"><code>PC41</code> उपयोगकर्ता जानकारी</th><td><code class="wire-format">PC41^<wbr>user^<wbr>type^<wbr>value^<wbr>hop^~</code>एक कॉल सिग्नल की संपत्ति प्रकाशित करता है। DXSpider प्रकार व्याख्या <code>1</code> नाम के रूप में, <code>2</code> QTH के रूप में, <code>3</code> अक्षांश और देशांतर के रूप में, <code>4</code> होम नोड के रूप में, और <code>5</code> ग्रिड लोकेटर के रूप में।</td></tr>
+                <tr><th scope="row"><code>PC44</code> डेटाबेस क्वेरी</th><td><code class="wire-format">PC44^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>database^<wbr>key^<wbr>user^</code>नामित उपयोगकर्ता की ओर से योग्यताकर्ता द्वारा पहचाने गए डेटाबेस में एक कुंजी का अनुरोध करता है।</td></tr>
+                <tr><th scope="row"><code>PC45</code> क्वेरी का परिणाम</th><td><code class="wire-format">PC45^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>result^~</code>अनुरोध धारा के लिए डेटा लौटाता है। वर्तमान DXSpider जनरेटर एक नग्न विभाजक प्रतीक के साथ लाइन को समाप्त करता है।</td></tr>
+                <tr><th scope="row"><code>PC46</code> प्रश्न पूर्ण</th><td><code class="wire-format">PC46^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>धारा के लिए परिणामों के अंत को चिह्नित करता है।</td></tr>
+                <tr><th scope="row"><code>PC47</code> डेटाबेस अद्यतन</th><td><code class="wire-format">PC47^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>database^<wbr>key^<wbr>stream^<wbr>type^</code>मूल डेटाबेस-अपडेट रिकॉर्ड। अंतिम प्रकार स्लॉट AK1A परिशिष्ट में दिखाई देता है और DXSpider के ऐतिहासिक सारांश में छोड़ दिया गया है।</td></tr>
+                <tr><th scope="row"><code>PC48</code> उपयोगकर्ता डेटाबेस</th><td><code class="wire-format">PC48^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>qualifier^<wbr>key^<wbr>user^</code>उपयोगकर्ता-डेटाबेस ऑपरेशन के लिए <code>PC44</code> के समान फ़ील्ड ऑर्डर का उपयोग करता है। मूल अनुलग्नक इसे एक अद्यतन लेबल करता है। बाद के दस्तावेजों में इसे एक अनुरोध के रूप में दर्शाया गया है।</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">AK1A रिकॉर्ड सूची और CLX समर्थन मैट्रिक्स <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">DXSpider रिकॉर्ड जनरेटर <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXMsg.pm" target="_blank" rel="noopener noreferrer">DXSpider मेल स्टेट मशीन <span aria-hidden="true">↗</span></a></p>
+        </section>
+
+        <section class="protocol-section" aria-labelledby="extensions">
+          <p class="eyebrow">प्रोटोकॉल के बाद के विस्तार</p>
+          <h2 id="extensions">विस्तारित DX रिपोर्ट और PC9x रूटिंग</h2>
+          <p class="protocol-lead">CC Cluster ने DX रिपोर्टों में पते की जानकारी जोड़ी। DXSpider ने स्रोत पर आधारित रूटिंग और सीधे संदेशों, घोषणाओं तथा चैट के लिए साझा प्रारूप जोड़ा। आधुनिक नोड हर लिंक पर इन सुविधाओं पर सहमति बना सकते हैं और पुराने नोडों के साथ पारंपरिक रिकॉर्डों का आदान-प्रदान जारी रख सकते हैं।</p>
+
+          <h3 id="pc61">PC61 DX रिपोर्ट</h3>
+          <p>ली सॉवकिंस, वीई 7 सीसी ने <code>PC61</code> पेश किया। यह व्यापक रूप से तैनात <code>PC11</code> फ़ील्ड ऑर्डर का पालन करता है और मूल नोड कॉलसिग्नल और हॉप काउंटर के बीच मूल रिपोर्टिंग स्टेशन का आईपी पता डाला जाता है। पता IPv4 या IPv6 हो सकता है। कुछ संशोधन और रिले एक खाली पता स्लॉट को स्वीकार करते हैं, जबकि सत्यापन और अग्रेषण नियम अलग-अलग होते हैं। रिपोर्टिंग स्टेशन का पता मूल प्रणाली द्वारा एक दावा है। टीसीपी पीयर पता केवल तत्काल कनेक्शन की पहचान करता है। पीसी 61 अधिक आंशिक अंकों के साथ आवृत्ति ले सकता है। डीएक्सस्पाइडर मोजो के स्थानीय प्रारूपक अभी भी एक दशमलव स्थान उत्सर्जित करता है, इसलिए सटीकता एक नोड उत्पन्न करने से भिन्न हो सकती है।</p>
+          <figure class="wire-example">
+            <figcaption>सक्षम लिंक पर PC61 और पुराने लिंक पर PC11</figcaption>
+            <pre tabindex="0"><code>PC61^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^192.0.2.17^H4^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H3^</code></pre>
+          </figure>
+          <p>इस DXSpider शैली डाउनग्रेड में, रिले पते को हटा देता है और शेष नेटवर्क हॉप्स की कम संख्या के साथ <code>PC11</code> का उपयोग करता है। उत्पन्न पंक्ति अंत कार्यान्वयन के अनुसार भिन्न हो सकता है। एक नोड जो एक अवलोकन के लिए दोनों प्रारूपों को प्राप्त करता है, वह जहां संभव हो, पते वाले संस्करण को बनाए रखते हुए एक डुप्लिकेट को दबा सकता है। उदाहरण में पता दस्तावेज के लिए आरक्षित है।</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">PC61 और PC9x प्रोटोकॉल नोट्स <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProt.pm" target="_blank" rel="noopener noreferrer">DXSpider स्पॉट प्रेषण <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc9x">PC9x अनुक्रम और आरंभ</h3>
+          <p>रूटिंग और मैसेजिंग फ्रेम उत्पत्ति कॉलसिन और एक अनुक्रम समय टिकट से शुरू होते हैं। पूर्णांक भाग <code>0</code> से <code>86399</code> तक मध्यरात्रि UTC से सेकंड है। यदि एक ही मूल एक सेकंड में कई रिकॉर्ड जारी करता है, तो यह <code>.01</code> और <code>.02</code> जैसे बढ़ते प्रत्यय जोड़ता है। वर्तमान DXSpider <code>PC92</code> टोपोलॉजी और रखरखाव आईडी को अधिकतम दो प्रत्यय अंकों के साथ मान्य करता है। ऐतिहासिक दस्तावेज एक अधिक सामान्य अंश अनुक्रम का वर्णन करते हैं। मध्यरात्रि में, अनुक्रम तुलना समाप्त होती है। नोड्स अपने स्वयं के यूटीसी घड़ी की तुलना में अविश्वसनीय, पुरानी या फिर से खेली गई रिकॉर्ड को अस्वीकार करने के लिए करते हैं।</p>
+          <p>एक नोड अनुक्रम की कुंजी है और मूल के लिए दोहराव राज्य है, इसलिए जाल के माध्यम से दो पथ एक ही घटना पहचान ले जाते हैं। पात्र पारगमन प्रसारण मूल कॉल सिग्नल, समय टिकट और उपयोगिता लोड को बनाए रखते हैं और एक छलांग खो देते हैं। यह संयोजन एक प्रसारित सूचना को अंतहीन रीप्रोसेस किए बिना जाल में अपर्याप्त लिंक ले जाने की अनुमति देता है। निर्देशित भाषण का चयनित मार्ग का उपयोग किया जा सकता है। पीसी11 और पीसी61 अपने स्वयं के डीएक्स रिपोर्ट टाइमस्टैम्प और डुप्लिकेट हैंडलिंग रखते हैं।</p>
+          <figure class="wire-example">
+            <figcaption>प्रकाशित सहकर्मी निशान के आधार पर चित्रात्मक DXSpider स्टार्टअप</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^DXSpider Version: 1.57 Build: 569 pc9x^5457^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320^A^^5N0XYZ-1^H99^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320.01^K^5GB7AAA-2:5457:569^1^1^H99^
+GB7AAA-2 → N0XYZ-1   PC20^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320^A^^5GB7AAA-2^H99^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320.01^K^5N0XYZ-1:5457:569^1^0^H99^
+N0XYZ-1 → GB7AAA-2   PC22^</code></pre>
+          </figure>
+          <p>रिसीवर <code>PC18</code> में क्षमता का विज्ञापन करता है। इस DXSpider प्रवाह में, कॉन्फ़िगर किए गए समकक्ष से एक वैध प्रारंभिक <code>PC92</code> उस सत्र के लिए आधुनिक रूटिंग की पुष्टि करता है। <code>PC20</code> और <code>PC22</code> अभी भी आरंभिकरण को सीमांकित करते हैं। पीयर सेटिंग्स PC9x को अक्षम कर सकती हैं, और DXSpider पुराने शैली के रूटिंग का चयन कर सकता है जब आवश्यक पीयर ट्रैफ़िक अनुपस्थित है। बातचीत मोड का निदान करते समय पूरा आदान-प्रदान और बाद के फ्रेम की जांच करें।</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">दस्तावेजीकृत DXSpider स्टार्टअप ट्रैक <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">वर्तमान अनुक्रम और हाथ मिलाव तर्क <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc92">पीसी92 टोपोलॉजी और रखरखाव संदेश</h3>
+          <p>प्रत्येक आधुनिक नोड प्रत्यक्ष पड़ोसियों और उपयोगकर्ताओं के बारे में अपना दृष्टिकोण बनाता है। यह सीधे जुड़े हुए क्लासिक समकक्ष के लिए सदस्यता ले सकता है। अन्य नोड्स पात्र विज्ञापनों को रिलीज़ करते हैं और उन्हें अपने रूटिंग दृश्य में जोड़ते हैं, जिससे प्रत्येक रिपोर्ट की उत्पत्ति को संरक्षित किया जाता है।</p>
+
+          <h4 id="pc92-actions">पीसी92 उपप्रकार और क्षेत्र क्रम</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="pc92-actions">
+              <thead><tr><th scope="col">उपप्रकार</th><th scope="col">प्रेषित प्रारूप और अर्थ</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>A</code> जोड़ें</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>A^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>विषय के लिए सूचीबद्ध अनुलग्नक जोड़ें या ताज़ा करें। छोड़ दी गई वस्तुएं मौजूदा सदस्यता में रहती हैं।</td></tr>
+                <tr><th scope="row"><code>C</code> स्नैपशॉट</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>C^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>विषय के विज्ञापन सदस्यता के लिए पूर्ण विन्यास। प्राप्तकर्ता पिछले स्नैपशॉट के साथ जोड़ों और निकासीओं को मेल खाता है। एक वर्तमान देशी DXSpider C रिले स्लॉट खाली छोड़ देता है और मूल नोड के साथ ऑब्जेक्ट सूची शुरू करता है।</td></tr>
+                <tr><th scope="row"><code>D</code> हटाना</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>D^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>निर्दिष्ट संलग्नक वापस ले लेता है। अन्य स्रोत अभी भी उन वस्तुओं के लिए मार्गों का विज्ञापन कर सकते हैं। वर्तमान DXSpider भी मूल से उस क्लासिक रिले की वापसी के रूप में एक रिले-केवल डी को व्याख्या कर सकता है।</td></tr>
+                <tr><th scope="row"><code>K</code> रखवाला</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>K^<wbr>node-object^<wbr>node-count^<wbr>user-count[^<wbr>address][^<wbr>build-id]^<wbr>hop^</code>जीवन को ताज़ा करता है और गणना और वैकल्पिक सॉफ्टवेयर मेटाडेटा प्रदान करता है। नोड ऑब्जेक्ट में संगतता संस्करण और बिल्ड नंबर हो सकता है। अलग-अलग पते और बिल्ड-आईडी स्लॉट वैकल्पिक हैं। एक बिल्ड आईडी और कोई पता के साथ, खाली पता स्लॉट रखें.</td></tr>
+                <tr><th scope="row"><code>F</code> खोजें</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>F^<wbr>requester^<wbr>target^<wbr>hop^</code>वैकल्पिक DXSpider मार्ग खोज अनुरोध। समर्थन कार्यान्वयन और संशोधनों के बीच भिन्न होता है।</td></tr>
+                <tr><th scope="row"><code>R</code> उत्तर खोजें</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>R^<wbr>recipient^<wbr>target^<wbr>route-flag^<wbr>ping-ms^<wbr>hop^</code>वैकल्पिक उत्तर जो मिलीसेकंड में रिपोर्ट किए गए मार्ग और विलंबता को लौटाता है। DXSpiders हैंडल एक प्रत्यक्ष संलग्नक (<code>1</code>) को दूसरे नोड (<code>2</code>) के माध्यम से एक मार्ग से अलग करता है।</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>रिले स्लॉट और नोड या उपयोगकर्ता वस्तुएं</h4>
+          <p><code>A</code>, <code>C</code> और <code>D</code> के लिए, उपप्रकार के तुरंत बाद का फ़ील्ड रिले के लिए आरक्षित है। रिक्त रिले दो लगातार विभाजक प्रतीकों के रूप में दिखाई देता है और इसका अर्थ है कि मूल विषय है। एक अलग रिले के साथ, मूल अनुक्रम आईडी का मालिक है और रिले वह विषय है जिसकी सदस्यता का वर्णन किया जा रहा है। पुराने कैच उस आरक्षित स्लॉट में मूल को दोहरा सकते हैं। <code>K</code> में उपप्रकार के बाद पहला फ़ील्ड स्पष्ट नोड ऑब्जेक्ट है, और दो गिनती स्लॉट इसके बाद आते हैं।</p>
+          <p>एक वस्तु एक अंक से शुरू होती है जो तीन ध्वज को कोडित करती है। यहां के लिए <code>1</code> जोड़ें, पारंपरिक बाहरी नोड के लिए <code>2</code> और नोड के लिए <code>4</code>। इस प्रकार <code>1G4ABC</code> एक वर्तमान उपयोगकर्ता है, <code>4N0XYZ-1</code> एक नोड है जिसका यहाँ बिट स्पष्ट है, <code>5N0XYZ-1</code> एक वर्तमान नोड है और <code>7W1XYZ-3</code> एक वर्तमान पारंपरिक नोड है। कॉल सिग्नल बिना विभाजक के अंक का अनुसरण करता है। वैकल्पिक मेटाडेटा कोलोन का अनुसरण करता है।</p>
+          <p>DXSpider ए / सी / डी रिकॉर्ड में, एक वस्तु एक संस्करण, एक पता, या दोनों ले जा सकता है। वर्तमान डिकोडर ऐतिहासिक संस्करण/निर्माण संयोजनों को भी स्वीकार करता है। उदाहरण के लिए, <code>7W1XYZ-3:5457</code> संस्करण मेटाडेटा जोड़ता है और <code>1G4ABC:192.0.2.17</code> में एक IPv4 पता शामिल है। एम्बेडेड आईपीवी 6 में अल्पविरामों का उपयोग किया जाता है जहां पता आमतौर पर कॉलम का उपयोग करता है। <code>2001,db8,,17</code> को <code>2001:db8::17</code> में डिकोड करें। <code>PC61</code> और <code>PC92 K</code> में अलग-अलग पते के फ़ील्ड सामान्य आईपी पते की संकेतन का उपयोग करते हैं।</p>
+          <figure class="wire-example">
+            <figcaption>मूल स्नैपशॉट, उपयोगकर्ता परिवर्तन, क्लासिक-पीयर स्नैपशॉट और रखरखाव संदेश</figcaption>
+            <pre tabindex="0"><code>PC92^GB7AAA-2^52321^C^^5GB7AAA-2:5457^5N0XYZ-1^1G4ABC:2001,db8,,17^H99^
+PC92^GB7AAA-2^52322^A^^1G4DEF^H99^
+PC92^GB7AAA-2^52323^D^^1G4ABC^H99^
+PC92^GB7AAA-2^52324^C^7W1XYZ-3:5457^1K1XYZ^H99^
+PC92^GB7AAA-2^52325^K^5GB7AAA-2:5457:940^2^1^^mojo/example^H99^</code></pre>
+          </figure>
+          <p>पहली पंक्ति में <code>GB7AAA-2</code> का अपना स्नैपशॉट दिया जाता है। अगले दो <code>G4DEF</code> जोड़ते हैं और इससे <code>G4ABC</code> को हटा देते हैं। चौथी एक अलग विषय, <code>W1XYZ-3</code> का वर्णन करती है, जिसे क्लासिक लिंक के माध्यम से पहुंचा जाता है। अंतिम रखरखाव संदेश दो नोड्स और एक उपयोगकर्ता की रिपोर्ट करता है। उपयोगकर्ता गिनती के बाद इसके आसन्न कैरेट्स अलग पता खाली छोड़ देते हैं।</p>
+          <p>आवधिक <code>C</code> रिकॉर्ड याद किए गए परिवर्तनों को मेल खाते हैं और <code>K</code> रिकॉर्ड स्नैपशॉट के बीच उपस्थिति और गिनती रखते हैं। सॉफ़्टवेयर और कॉन्फ़िगरेशन के अनुसार स्टेल स्टेट का समय समाप्त हो जाता है। उदाहरण के लिए, समीक्षा की गई DXSpider Mojo स्रोत डिफ़ॉल्ट रूप से हर चार घंटे में मूल स्नैपशॉट शेड्यूल करता है, लिंक स्टार्टअप के बाद एक छोटा अपडेट के साथ, और हर घंटे में keepalives। अंतराल स्थानीय सेटिंग्स हैं। एक क्लासिक लिंक सीमा पर, समर्थित विरासत नोड और उपयोगकर्ता रिकॉर्ड को PC92 में अनुवादित किया जा सकता है या पुरानी शैली की घोषणाओं में वापस प्रोजेक्ट किया जा सकता है। दूरस्थ नोड्स के बारे में एक क्लासिक समकक्ष द्वारा सीखे गए दृष्टिकोण इसके प्रत्यक्ष संलग्नकों की तुलना में कमज़ोर सबूत है।</p>
+          <p class="source-line"><a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">पीसी92 जनरेटर और फील्ड लेआउट <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">पीसी92 डिकोडिंग और टोपोलॉजी हैंडलिंग <span aria-hidden="true">↗</span></a> · <a href="https://wiki.dxcluster.org/wiki/DXSpider_Variables_Reference" target="_blank" rel="noopener noreferrer">DXSpider समय चर <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc93">पीसी93 वार्ता, घोषणाएं और चैट</h3>
+          <code class="wire-format">PC93^<wbr>origin^<wbr>id^<wbr>destination^<wbr>sender^<wbr>via^<wbr>text[^<wbr>original-node][^<wbr>sender-ip]^<wbr>hop^</code>
+          <p><code>origin</code> और <code>id</code> PC9x परिपत्र की पहचान करते हैं। गंतव्य वितरण निर्धारित करता है। रूटेबल कॉल सिग्नल को निर्देशित वार्तालाप मिलता है। <code>*</code> एक सामान्य घोषणा को दर्शाता है, <code>SYSOP</code> नोड प्रशासकों को लक्षित करता है, और <code>WX</code> मौसम को दर्शाता है। <code>#9000</code> जैसे समूह नाम चैट की पहचान करते हैं। एक चैट टेक्स्ट <code>#1</code> से <code>#999</code> तक एक सीरियल और एक स्पेस के साथ शुरू हो सकता है, जिससे प्राप्तकर्ता दोहराए गए पाठ को अलग करने में मदद मिलती है। DXSpider <code>*</code> को अनियंत्रित मूल्य के रूप में स्वीकार करता है। समर्थित मामलों में via फ़ील्ड एक नोड या स्थानीय रूटिंग प्रतिबंध ले सकता है।</p>
+          <p>प्रकाशित पीसी93 नोट्स में पाठ में विभाजक प्रतीक के लिए <code>%5E</code> निर्दिष्ट किया गया है। समीक्षा की गई मोजो जनरेटर <code>~</code> को प्रतिस्थापित करता है, इसलिए रिले करते समय सहकर्मी एन्कोडिंग को संरक्षित करें। वैकल्पिक मूल नोड गेटवे द्वारा उत्पन्न लिफाफे के पीछे विरासत स्रोत की पहचान करता है, और वैकल्पिक आईपी प्रेषक का वर्णन करता है। यदि आईपी स्वयं प्रदान की जाती है, तो मूल नोड स्लॉट खाली छोड़ दें। IPv4 सामान्य संकेतन में दिखाई देता है। IPv6 प्रबंधन कार्यान्वयन के अनुसार भिन्न होता है। समीक्षा किए गए मोजो स्रोत में जनरेटर पहले कॉलन वर्ण को अल्पविराम के साथ बदल देता है, जबकि प्राप्तकर्ता क्षेत्र को आईपी पते के रूप में जांचता है, इसलिए कुछ समकक्षों में पता मेटाडेटा खोया जा सकता है।</p>
+          <p>एक सहकर्मी अपने स्वयं के उपयोगकर्ताओं को संदेश वितरित कर सकता है, आधुनिक फ्रेम को आगे बढ़ा सकता है, या क्लासिक लिंक पर <code>PC10</code> वार्ता और <code>PC12</code> घोषणाओं में उपयुक्त संदेशों का अनुवाद कर सकता है। ये अनुवाद नए मेटाडेटा को छोड़ सकते हैं।</p>
+          <figure class="wire-example">
+            <figcaption>निर्देशित भाषण, पते और समूह चैट के साथ प्रसारण</figcaption>
+            <pre tabindex="0"><code>PC93^GB7AAA-2^52330^K1XYZ^G4ABC^*^Are you on 20m?^H99^
+PC93^GB7AAA-2^52331^*^G4ABC^*^Club net at 1800Z^^192.0.2.17^H99^
+PC93^GB7AAA-2^52332^#9000^G4ABC^*^#27 Good evening^H99^</code></pre>
+          </figure>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">प्रकाशित पीसी93 परिभाषाएँ <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">मोजो पीसी 93 जनरेटर <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="other-extensions">अन्य रिकॉर्ड और कार्यान्वयन में अंतर</h3>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="other-extensions">
+              <thead><tr><th scope="col">रिकॉर्ड</th><th scope="col">प्रेषित प्रारूप और अर्थ</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC73</code> WCY</th><td><code class="wire-format">PC73^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>expected-k^<wbr>sunspots^<wbr>solar-activity^<wbr>geomagnetic-field^<wbr>aurora^<wbr>reporter^<wbr>origin-node^<wbr>hop^</code>विस्तारित प्रसार बुलेटिन। डब्ल्यूडब्ल्यूवी रिकॉर्ड की तुलना में इसमें अपेक्षित के, सूर्य स्पॉट संख्या और अलग सौर गतिविधि, भू चुंबकीय क्षेत्र और प्रकाश क्षेत्र शामिल हैं।</td></tr>
+                <tr><th scope="row"><code>PC75</code> अस्पष्ट</th><td>पैकेट सारांश पेलोड को परिभाषित नहीं करता है। DXSpider s हैंडलर पहले पेलोड फ़ील्ड का उपयोग गंतव्य के रूप में करता है और रिकॉर्ड को रिले कर सकता है। यह व्यवहार अकेले कोई पोर्टेबल पेलोड लेआउट स्थापित नहीं करता है।</td></tr>
+                <tr><th scope="row"><code>PC84</code> / <code>PC85</code> CLX कमांड</th><td><code class="wire-format">PC84^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>command^~<br>PC85^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>output^~</code>CLX रिमोट कमांड अनुरोध और उत्तर। उपयोगकर्ता स्लॉट दो नोड पहचानों के अतिरिक्त ऑपरेटर की पहचान करता है। ये मूल AK1A रेंज के बाहर बाद में CLX रिकॉर्ड हैं।</td></tr>
+                <tr><th scope="row"><code>PC91</code> स्पॉट वेरिएंट</th><td><code class="wire-format">PC91^<wbr>origin^<wbr>id^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>address^<wbr>hop^~</code>DXSpider में एक टाइमस्टैम्प डीएक्स रिपोर्ट जनरेटर है और यह अपने बैनर में <code>91</code> का विज्ञापन कर सकता है। समीक्षा किए गए मोजो स्रोत में इसकी सामान्य डीएक्स रिपोर्ट-फॉरवर्डिंग शाखा निष्क्रिय है। इंटरऑपरेबल डीएक्स रिपोर्ट ट्रैफ़िक अभी भी <code>PC11</code> या <code>PC61</code> का उपयोग करता है।</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="protocol-list">
+            <li>डीएक्स स्पाइडर. पीसी 9x प्रति समकक्ष पर बातचीत करता है। आधुनिक सत्रों में सामान्य डीएक्स रिपोर्ट रिपोर्टों के साथ-साथ टॉपॉलॉजी के लिए पीसी 92 और मैसेजिंग के लिए पीसी 93 का उपयोग किया जाता है। विरासत समकक्ष अभी भी लिंक कॉन्फ़िगरेशन के अधीन क्लासिक फ्रेम का आदान-प्रदान कर सकते हैं।</li>
+            <li>CC Cluster. मूलतः PC61 और इसमें दस्तावेजीकृत इंटरऑपरेबिलिटी परीक्षणों में भी आधुनिक रूटिंग एक्सचेंज हैं। एक CC Cluster सत्र DXSpiders रिसीवर-नेतृत्व वाले हैंडशैक से भिन्न हो सकता है। <code>CC11</code> और <code>CC61</code> CC उपयोगकर्ता मैनुअल में वर्णित विस्तारित क्लाइंट-मुखी प्रारूप हैं।</li>
+            <li>AR-Cluster 6.6 DXSpider और CC Cluster के लिए PCxx/PC9x पीयर मोड प्रदान करता है। दो उपयुक्त रूप से कॉन्फ़िगर किए गए ARC6.6 पीयर्स भी ARC6 के अपने फ्रेमिंग पर PC9x पर बातचीत कर सकते हैं। क्लासिक ARC6 कॉन्फ़िगरेशन ARX का उपयोग कर सकते हैं, और ARC4 का अपना संगतता पथ है।</li>
+            <li>GoCluster. दस्तावेज PC92 A/C/D/K और विशिष्ट DXSpider और CC Cluster हस्तमैथुन प्रोफाइल। इसका प्रलेखित दायरा क्लासिक टोपोलॉजी ब्रिजिंग के एक उपसमूह को कवर करता है। फीचर और स्टार्टअप सपोर्ट की तुलना सहकर्मी कार्यान्वयन और संस्करण के साथ की जानी चाहिए।</li>
+          </ul>
+          <p class="source-line"><a href="https://www.g4ifb.com/CC_User_Manual.pdf#page=8" target="_blank" rel="noopener noreferrer">CC उपयोगकर्ता वायर प्रारूप का अवलोकन <span aria-hidden="true">↗</span></a> · <a href="https://www.arcluster.org/sysop-guide/" target="_blank" rel="noopener noreferrer">एआर-क्लास्टर समकक्ष मोड <span aria-hidden="true">↗</span></a> · <a href="https://github.com/N2WQ/GoCluster/blob/main/peer/README.md" target="_blank" rel="noopener noreferrer">GoCluster समकक्ष संदर्भ <span aria-hidden="true">↗</span></a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="hi.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="वेबसाइट की नीतियाँ">
+        <ul class="footer-links">
+          <li><a href="cookies-hi.html">कुकीज़</a></li>
+          <li><a href="privacy-hi.html">गोपनीयता</a></li>
+          <li><a href="terms-of-use-hi.html">उपयोग की शर्तें</a></li>
+        </ul>
+      </nav>
+      <a class="back-to-top" href="#top">ऊपर जाएँ <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

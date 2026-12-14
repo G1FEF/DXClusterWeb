@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="逐字段介绍 DX Cluster 的节点间协议，包括 AK1A 的原始 PC10–PC51 记录，以及后续的 PC61、PC92 和 PC93 扩展。">
+  <meta name="theme-color" content="#101b2d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="协议DX集群网络">
+  <meta property="og:description" content="原始的PacketCluster同行协议和DXSpider,CC Cluster,AR-Cluster和其他节点使用的扩展。">
+  <meta property="og:url" content="https://www.dxcluster.net/protocol-zh-hans.html">
+  <title>协议DX集群网络</title>
+  <link rel="canonical" href="https://www.dxcluster.net/protocol-zh-hans.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/protocol-zh-hans.html">
+  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/protocol-es.html">
+  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/protocol.html">
+  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/protocol-hi.html">
+  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/protocol-pt.html">
+  <link rel="alternate" hreflang="bn" href="https://www.dxcluster.net/protocol-bn.html">
+  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/protocol-pa.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/protocol-ru.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/protocol-ja.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/protocol-tr.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dxcluster.net/protocol-fr.html">
+  <link rel="alternate" hreflang="de" href="https://www.dxcluster.net/protocol-de.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.dxcluster.net/protocol.html">
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳转到正文</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="zh-hans.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="主导航">
+        <ul class="nav-list">
+          <li><a href="zh-hans.html#overview">概览</a></li>
+          <li><a href="zh-hans.html#network">工作原理</a></li>
+          <li><a href="protocol-zh-hans.html" aria-current="page">协议</a></li>
+          <li><a href="zh-hans.html#software">软件</a></li>
+          <li><a class="nav-connect" href="zh-hans.html#connect">连接 <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">语言 </span><span lang="zh-Hans">简体中文</span></summary>
+        <ul>
+          <li><a href="protocol-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></li>
+          <li><a href="protocol-es.html" lang="es" hreflang="es">Español</a></li>
+          <li><a href="protocol.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="protocol-hi.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+          <li><a href="protocol-pt.html" lang="pt" hreflang="pt">Português</a></li>
+          <li><a href="protocol-bn.html" lang="bn" hreflang="bn">বাংলা</a></li>
+          <li><a href="protocol-pa.html" lang="pa-Guru" hreflang="pa-Guru">ਪੰਜਾਬੀ</a></li>
+          <li><a href="protocol-ru.html" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="protocol-ja.html" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="protocol-tr.html" lang="tr" hreflang="tr">Türkçe</a></li>
+          <li><a href="protocol-fr.html" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="protocol-de.html" lang="de" hreflang="de">Deutsch</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="hero protocol-hero">
+      <div class="container">
+        <p class="eyebrow hero-eyebrow">DX集团技术参考</p>
+        <h1>协议</h1>
+        <p class="hero-intro">了解对等节点如何建立链路、交换 DX 报告并维护路由，从 AK1A 的原始 PacketCluster 记录讲到 DXSpider 的 PC9x 扩展。</p>
+      </div>
+    </header>
+
+    <div class="container protocol-layout">
+      <nav class="protocol-contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">本页目录</h2>
+        <ul>
+          <li><a href="#packetcluster">原版 PacketCluster</a>
+            <ul>
+              <li><a href="#framing">记录边界与字段记法</a></li>
+              <li><a href="#classic-link">链路建立与转发</a></li>
+              <li><a href="#classic-records">PC10–PC51 记录参考</a></li>
+            </ul>
+          </li>
+          <li><a href="#extensions">协议扩展</a>
+            <ul>
+              <li><a href="#pc61">PC61 DX 报告</a></li>
+              <li><a href="#pc9x">PC9x 序列与初始化</a></li>
+              <li><a href="#pc92">PC92 拓扑</a></li>
+              <li><a href="#pc93">PC93 消息</a></li>
+              <li><a href="#other-extensions">其他记录与兼容性</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="protocol-article">
+        <section class="protocol-section" aria-labelledby="packetcluster">
+          <p class="eyebrow">原始协议</p>
+          <h2 id="packetcluster">AK1A PacketCluster</h2>
+          <p class="protocol-lead">Dick Newell（AK1A）为通过分组无线电互联的节点设计了 PC 协议。不同集群软件至今仍以这种文本记录作为交换 DX 报告的共同基础。各实现对原有的会议、邮件、数据库和管理功能支持程度不同。</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">原始的PacketCluster附件，保存在CLX手册中 <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="framing">记录边界与字段记法</h3>
+          <ul class="protocol-list">
+            <li>记录边界。传统记录以 ASCII 字符 <code>PC</code> 和两位数字开头。在原始分组链路上，每个分组携带一条记录，以回车符（<code>CR</code>，字节 <code>0x0D</code>）结束。在 TCP 上，一次读取可能得到半条记录或多条记录。应按链路采用的换行方式分隔记录，包括链路使用的 <code>CRLF</code>。Telnet 协商数据与记录正文应分别处理。</li>
+            <li>字段边界。脱字符（<code>^</code>，字节 <code>0x5E</code>）用于分隔字段。一行内的记录通常以 <code>^</code> 或 <code>^~</code> 结尾。<code>^^</code> 表示两个脱字符之间的字段为空。<code>^ ^</code> 表示字段中有一个空格。某些现行实现允许报告备注包含单独的波浪号，因此应结合它在记录中的位置判断其含义。</li>
+            <li>时间和频率。现场频率在kHz,通常在旧链接上是10分之一。时刻标记通常使用<code>DD-Mon-YYYY</code>和<code>HHMMZ</code>在UTC.DXSpider 将一个数字天的领先空间添加到一个数字天，就像在<code>␠7-Dec-2026</code>中，<code>␠</code>代表ASCII空间。太阳能记录包含一个日期和一个小时从<code>00</code>到<code>23</code> UTC.一个节点调用标志可能包含一个SSID,如<code>GB7AAA-2</code>.</li>
+            <li>阅读下面的格式。在线布局中的名称代表值。括号组重复插槽，方形括号标记可选部分，而 ellipsis意味着重复前一组。这些标记从未出现在传输记录中。<code>hop</code>字母是<code>H</code>,其次是十数。</li>
+          </ul>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">遗留的框架和观察到的电线格式 <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-link">链路建立与转发</h3>
+          <p>节点管理员配置对端的呼号、协议和连接路径。在 TCP/Telnet 链路上，发起连接的节点可能需要按提示提供呼号和密码。接收端必须将会话识别为对等节点连接。普通用户登录后会看到集群命令提示符和格式化的报告流。</p>
+          <p>在接收器领导的交换中，<code>GB7AAA-2</code>打开连接，<code>N0XYZ-1</code>接收。箭头和<code>CR</code>标记说明了这个例子。</p>
+          <figure class="wire-example">
+            <figcaption>经典的启动和启动后的 ping</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^PacketCluster^5457^~        [CR]
+GB7AAA-2 → N0XYZ-1   PC19^1^GB7AAA-2^0^5457^H5^      [CR]
+GB7AAA-2 → N0XYZ-1   PC16^GB7AAA-2^G4ABC - 1^H5^     [CR]
+GB7AAA-2 → N0XYZ-1   PC20^                            [CR]
+N0XYZ-1 → GB7AAA-2   PC19^1^N0XYZ-1^0^5457^H5^       [CR]
+N0XYZ-1 → GB7AAA-2   PC22^                            [CR]
+GB7AAA-2 → N0XYZ-1   PC51^N0XYZ-1^GB7AAA-2^1^        [CR]
+N0XYZ-1 → GB7AAA-2   PC51^GB7AAA-2^N0XYZ-1^0^        [CR]</code></pre>
+          </figure>
+          <p><code>PC18</code> 请求初始化，并标明接收端的软件或兼容版本。主叫端发送获准共享的配置，并用 <code>PC20</code> 结束这一阶段。接收端随后发送自身配置和 <code>PC22</code>。欢迎信息、附加记录以及交换的拓扑数据量取决于软件和链路策略。之后可用 <code>PC51</code> 单独测试可达性，而无需查询用户数。</p>
+          <p><code>PC11</code> 等广播记录会发往符合条件的链路。中继通常保留原始报告者和源节点，跳过收到该记录的链路，并将剩余跳数减一。跳数为零时不再继续广播。节点也可丢弃重复记录或按消息类型过滤。通话、邮件和 ping 等定向流量会沿可用路由发往指定目的地。早期协议由每个节点公布自己所见的可达电台，最适合树状连接。多条路径传播过时或矛盾的通告时，不同节点可能对第三个节点是否可达得出不同结论。</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-3.html" target="_blank" rel="noopener noreferrer">CLX广播，跳转和链接规则 <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-records">PC10–PC51 记录参考</h3>
+          <p>这些表述了原本出版的附录中所有42个记录号码。如果该附件和后续实施不同，则将标记布局。在地址记录中，<code>to-node</code>和<code>from-node</code>确定该记录的目的地和来源。答案通常会扭转它们。</p>
+
+          <h4 id="classic-spots">位置，太阳能报道和历史</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-spots">
+              <thead><tr><th scope="col">记录</th><th scope="col">传输格式与含义</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC11</code> 现场DX</th><td><code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>订单由DXSpider记录和使用。印记AK1A附录 <code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>comment^<wbr>date^<wbr>utc^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>报道局听到DX.原始节点承认了报告，并且保持相同的DX报告穿越其他节点。</td></tr>
+                <tr><th scope="row"><code>PC23</code> WWV</th><td><code class="wire-format">PC23^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>origin-node^<wbr>hop^~</code>太阳流量和地磁指标，随后是文本预测以及报告的站点和节点。</td></tr>
+                <tr><th scope="row"><code>PC25</code> 合并请求</th><td><code class="wire-format">PC25^<wbr>to-node^<wbr>from-node^<wbr>dx-count^<wbr>wwv-count^</code>问一个合作伙伴提供最近的DX和WWV记录。一个零计数会跳过课程。一个节点可以使用这种交换来填补失去链接后的空白。</td></tr>
+                <tr><th scope="row"><code>PC26</code> 经验记录</th><td><code class="wire-format">PC26^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>node^~</code>一个历史性的DX记录。原文附录将最后一个插槽命名为目的地站。DXSpider接收了<code>^node^ ^~</code>结束的表格，在该插槽之后保留了一个空间，其合并处理器将请求者放在那里。在融合和同行方言的背景下解释。</td></tr>
+                <tr><th scope="row"><code>PC27</code> 世界杯历史</th><td><code class="wire-format">PC27^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>node^~</code>一条历史 WWV 记录。原始附录把最后一个字段定义为目的地。DXSpider 生成的应答在该字段填写请求方，并像 <code>PC26</code> 一样在末尾附加一个只含空格的字段。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="wire-example">
+            <figcaption>收到和传递的DX报告</figcaption>
+            <pre tabindex="0"><code>PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H5^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H4^~</code></pre>
+          </figure>
+
+          <h4 id="classic-routing">拓扑、在线状态与链路状态</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-routing">
+              <thead><tr><th scope="col">记录</th><th scope="col">传输格式与含义</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC16</code> 用户添加</th><td><code class="wire-format">PC16^<wbr>host-node^<wbr>{user conference here}^<wbr>…^<wbr>hop^</code>在主机上广告一个或多个用户。每个图普尔是一个单个分区符号字段，具有三个空间分区的值。会议是<code>*</code>为会议或<code>-</code>以其他方式。现场是<code>1</code>在这里或<code>0</code>远方。</td></tr>
+                <tr><th scope="row"><code>PC17</code> 用户删除</th><td><code class="wire-format">PC17^<wbr>user^<wbr>host-node^<wbr>hop^</code>撤销用户与该节点之间的关联。部分摘要调换了前两个字段的名称。AK1A 附录和 DXSpider 生成器都把用户置于首位。</td></tr>
+                <tr><th scope="row"><code>PC18</code> 要求 init</th><td><code class="wire-format">PC18^<wbr>software-description^<wbr>compat-version^~</code>开始初始化。描述字段为自由文本，数字版本表示兼容级别。后续实现可在标识信息中加入能力标记，也可让记录以单个脱字符结尾。</td></tr>
+                <tr><th scope="row"><code>PC19</code> 节点添加</th><td><code class="wire-format">PC19^<wbr>{here^<wbr>node^<wbr>talk-flag^<wbr>compat-version}^<wbr>…^<wbr>hop^</code>广告可访问的节点。每个节点都消耗了四个分离符号分离的领域。重复每个节点的四个字段，最后设置一个跳跃字段。</td></tr>
+                <tr><th scope="row"><code>PC20</code> 开始完成</th><td><code class="wire-format">PC20^</code>在上述交换中标记了调用者的初始配置的结束。</td></tr>
+                <tr><th scope="row"><code>PC21</code> 删除节点</th><td><code class="wire-format">PC21^<wbr>node^<wbr>reason^<wbr>hop^</code>撤回向命名节点的路线。原因字段是短信。</td></tr>
+                <tr><th scope="row"><code>PC22</code> 配置完成</th><td><code class="wire-format">PC22^</code>标记接收器的初始配置结束，完成上述交换。</td></tr>
+                <tr><th scope="row"><code>PC24</code> 存在</th><td><code class="wire-format">PC24^<wbr>user^<wbr>here^<wbr>hop^</code>将用户的在场标志设为 <code>1</code> 或 <code>0</code>，同时保留用户与节点的关联。</td></tr>
+                <tr><th scope="row"><code>PC38</code> 节点列表</th><td><code class="wire-format">PC38^<wbr>node1,node2,…^~</code>在某些初始化交易所中使用的连接节点列表。原文附录显示一个逗号分离的字段。另外，DXSpider还有一个将电话与分区符号结合在一起的发电机。</td></tr>
+                <tr><th scope="row"><code>PC39</code> 断开连接</th><td><code class="wire-format">PC39^<wbr>node^<wbr>reason^</code>在链路层移除节点并附上原因。DXSpider 生成器可以在末尾添加跳数字段。</td></tr>
+                <tr><th scope="row"><code>PC50</code> 用户数量</th><td><code class="wire-format">PC50^<wbr>node^<wbr>users^<wbr>hop^</code>广告节点的本地用户数量，并在某些实现中作为周期性活力信号。账户没有电话标志的列表。</td></tr>
+                <tr><th scope="row"><code>PC51</code> Ping 探测</th><td><code class="wire-format">PC51^<wbr>to-node^<wbr>from-node^<wbr>flag^</code><code>1</code>要求回复。答案是<code>0</code>,并交换了节点调用。一个节点可以向直接连接或路由目的地发送一个ping.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-messaging">演讲，公告和会议</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-messaging">
+              <thead><tr><th scope="col">记录</th><th scope="col">传输格式与含义</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC10</code> 谈话</th><td><code class="wire-format">PC10^<wbr>sender^<wbr>target-or-via^<wbr>text^<wbr>bell^<wbr>recipient-slot^<wbr>origin-node^~</code>在直接谈话中，第一个目标是接收者，通过节点，第一个目标是那个节点，后来的插槽是最终接收者。附录文档标记 <code>1</code>或 <code>0</code>.在那个插槽中，DXSpider发射了<code>*</code>.</td></tr>
+                <tr><th scope="row"><code>PC12</code> 宣布</th><td><code class="wire-format">PC12^<wbr>sender^<wbr>destination^<wbr>text^<wbr>sysop-flag^<wbr>origin-node^<wbr>wx-flag^<wbr>hop^~</code>作为目的地，<code>*</code>将发出公告。一个节点调用标志指导它。DXSpider在sysop标志中使用<code>*</code>用于sysop公告，一个空间用于普通的公告和<code>1</code>在天气标志中用于天气交通。</td></tr>
+                <tr><th scope="row"><code>PC13</code> 加入会议</th><td><code class="wire-format">PC13^<wbr>user^<wbr>hop^</code>广告表示名字的用户进入了原始会议模式。</td></tr>
+                <tr><th scope="row"><code>PC14</code> 离开会议</th><td><code class="wire-format">PC14^<wbr>user^<wbr>hop^</code>广告表示同一个用户离开会议模式。</td></tr>
+                <tr><th scope="row"><code>PC15</code> 会议文本</th><td><code class="wire-format">PC15^<wbr>sender^<wbr>text^<wbr>hop^</code>为会议参与者带来了信息。现代群体聊天通常使用不同的信息类型。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-mail">邮件，公告和文件转移</h4>
+          <p>源开放一个转移，使用<code>PC28</code>.目的地将<code>PC30</code>中的流数分配给。来源发送 <code>PC29</code> 在那条流线上，产生 <code>PC31</code> 根据实施区块大小的确认。<code>PC32</code> 终结了身体， <code>PC33</code> 确认完成，并 <code>PC42</code> 可以取消转移。流数属于这个交换，所以节点对和方向是重要的。</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-mail">
+              <thead><tr><th scope="col">记录</th><th scope="col">传输格式与含义</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC28</code> 主题</th><td><code class="wire-format">PC28^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>sender^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^~</code>发起消息传输。在 DXSpider 中，<code>1</code> 表示私人邮件，<code>0</code> 表示公告。DXSpider 在主题之后依次加入 BBS、每块行数、回执标志、经由节点和源节点字段。</td></tr>
+                <tr><th scope="row"><code>PC29</code> 文本行</th><td><code class="wire-format">PC29^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>text^~</code>运送一个尸体线到目的地。一个空行可以由单个空间表示。</td></tr>
+                <tr><th scope="row"><code>PC30</code> 主题ACK</th><td><code class="wire-format">PC30^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>接受标题，并向发送者提供流号码。</td></tr>
+                <tr><th scope="row"><code>PC31</code> 文字 ACK</th><td><code class="wire-format">PC31^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>识别一个体线块，并允许发送者继续。</td></tr>
+                <tr><th scope="row"><code>PC32</code> 最终文本</th><td><code class="wire-format">PC32^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>发送者已经完成传输尸体的信号。</td></tr>
+                <tr><th scope="row"><code>PC33</code> 终结ACK</th><td><code class="wire-format">PC33^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>返回最终确认给发送者。</td></tr>
+                <tr><th scope="row"><code>PC40</code> 文件向前</th><td><code class="wire-format">PC40^<wbr>to-node^<wbr>from-node^<wbr>filename^<wbr>bulletin-flag^<wbr>lines^</code>打开一个名字传输文件。标志着公告的处理。在最后的插槽中，DXSpider发电机使用了线块大小。</td></tr>
+                <tr><th scope="row"><code>PC42</code> 堕胎</th><td><code class="wire-format">PC42^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>终止已确定正在进行的转移。</td></tr>
+                <tr><th scope="row"><code>PC43</code> 外部邮件</th><td><code class="wire-format">PC43^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^<wbr>line-count^~</code>原始的外部邮件主题记录。它的文档布局忽略了单个发送者。CLX和DXSpider不支持此历史邮件格式。</td></tr>
+                <tr><th scope="row"><code>PC49</code> 删除公告</th><td><code class="wire-format">PC49^<wbr>sender^<wbr>subject^<wbr>hop^~</code>发送已识别的公告删除请求。允许和转发的规则因节点而异。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-services">远程服务和用户数据</h4>
+          <p>这些记录将一个节点的地址传递给用户信息。支持是可选的。远程命令访问和数据库更新取决于接收系统的配置。</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-services">
+              <thead><tr><th scope="col">记录</th><th scope="col">传输格式与含义</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC34</code> 司令部</th><td><code class="wire-format">PC34^<wbr>to-node^<wbr>from-node^<wbr>command^~</code>遗产请求执行授权远程命令。</td></tr>
+                <tr><th scope="row"><code>PC35</code> 命令回复</th><td><code class="wire-format">PC35^<wbr>to-node^<wbr>from-node^<wbr>output^~</code>返回命令输出到请求节点。</td></tr>
+                <tr><th scope="row"><code>PC36</code> 显示命令</th><td><code class="wire-format">PC36^<wbr>to-node^<wbr>from-node^<wbr>show-command^~</code>要求远程显示或查询。通过<code>PC34</code>相同的处理器发送它。</td></tr>
+                <tr><th scope="row"><code>PC37</code> 数据库行动</th><td><code class="wire-format">PC37^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>command^~</code>原附录标记为与数据库更新相关的命令。之后的摘要显示了在流之前的额外用户。处理这个布局是版本特定的。</td></tr>
+                <tr><th scope="row"><code>PC41</code> 用户信息</th><td><code class="wire-format">PC41^<wbr>user^<wbr>type^<wbr>value^<wbr>hop^~</code>发布一个调用标志的属性。DXSpider将<code>1</code>类型解释为名称，<code>2</code>作为QTH,<code>3</code>作为宽度和长度，<code>4</code>作为家庭节点，<code>5</code>作为电网定位器。</td></tr>
+                <tr><th scope="row"><code>PC44</code> 数据库查询</th><td><code class="wire-format">PC44^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>database^<wbr>key^<wbr>user^</code>代表命名的用户，要求符合条件的数据库中的密钥。</td></tr>
+                <tr><th scope="row"><code>PC45</code> 查询结果</th><td><code class="wire-format">PC45^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>result^~</code>返回请求流的数据。现在的DXSpider发电机用一个裸体的分离符号结束了线。</td></tr>
+                <tr><th scope="row"><code>PC46</code> 查询完整</th><td><code class="wire-format">PC46^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>标志着流量结果的结束。</td></tr>
+                <tr><th scope="row"><code>PC47</code> 数据库更新</th><td><code class="wire-format">PC47^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>database^<wbr>key^<wbr>stream^<wbr>type^</code>原始的数据库更新记录。最后的类型字段见于 AK1A 附录，DXSpider 的历史摘要省略了该字段。</td></tr>
+                <tr><th scope="row"><code>PC48</code> 用户数据库</th><td><code class="wire-format">PC48^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>qualifier^<wbr>key^<wbr>user^</code>使用与<code>PC44</code>相同的字段顺序用于用户数据库操作。在原始附录中，它是更新的。后来的文件将其标记为请求。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">AK1A记录列表和CLX支持矩阵 <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">DXSpider记录发电机 <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXMsg.pm" target="_blank" rel="noopener noreferrer">DXSpider邮件状态机 <span aria-hidden="true">↗</span></a></p>
+        </section>
+
+        <section class="protocol-section" aria-labelledby="extensions">
+          <p class="eyebrow">后续协议扩展</p>
+          <h2 id="extensions">扩展 DX 报告与 PC9x 路由</h2>
+          <p class="protocol-lead">CC Cluster 为 DX 报告加入了地址元数据。DXSpider 引入了以源节点为基础的路由模型，以及通话、通告和群聊共用的消息格式。现代节点可以按链路协商这些功能，同时继续与旧节点交换传统记录。</p>
+
+          <h3 id="pc61">PC61 DX 报告</h3>
+          <p>Lee Sawkins（VE7CC）引入了 <code>PC61</code>。它沿用广泛部署的 <code>PC11</code> 字段顺序，在源节点呼号与跳数之间加入原始报告者的 IP 地址。地址可以是 IPv4 或 IPv6。部分版本和中继允许地址字段为空，验证和转发规则也因实现而异。报告者地址由源系统提供，TCP 对端地址只标识直接连接的一端。PC61 可传输小数位更多的频率。DXSpider Mojo 的本地格式化程序仍生成一位小数，因此接收精度可能与生成精度不同。</p>
+          <figure class="wire-example">
+            <figcaption>在功能性链上使用PC61和在旧链上使用PC11</figcaption>
+            <pre tabindex="0"><code>PC61^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^192.0.2.17^H4^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H3^</code></pre>
+          </figure>
+          <p>在这种DXSpider式降级中，继电器删除了地址并使用<code>PC11</code>,减少了剩余的网络跳转数量。根据实施，生成的线路结尾可能会有所不同。一个接收两个格式的节点可以在可能的情况下删除重复，同时保留具有地址版本。在示例中的地址仅供文档使用。</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">PC61 和 PC9x 协议说明 <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProt.pm" target="_blank" rel="noopener noreferrer">DXSpider DX 发送报告 <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc9x">PC9x 序列与初始化</h3>
+          <p>路由和消息帧以源节点呼号及序列时间戳开头。时间戳的整数部分是从 UTC 午夜起算的秒数，范围为 <code>0</code> 到 <code>86399</code>。同一来源在一秒内发出多条记录时，会添加递增后缀，例如 <code>.01</code> 和 <code>.02</code>。当前 DXSpider 验证 <code>PC92</code> 拓扑和保活记录标识时，只接受最多两位数字的后缀。历史文档描述了更通用的小数序列。午夜过后，序列比较按一天的周期回绕。节点利用自己的 UTC 时钟拒绝不合理、过时或重放的记录。</p>
+          <p>一个节点键序列和重复状态到起源，所以通过网格的两个路径携带相同的事件身份。符合条件的运输广播保留原来的呼叫标志，时间邮票和有效载荷，并且失去跳转。这种组合使得网格可以携带冗余的链接，而不必无休止地重新处理流通的广告。引导演讲可以使用选择的路线。PC11和PC61保留了自己的DX报告时刻标志和重复处理。</p>
+          <figure class="wire-example">
+            <figcaption>基于发布的同行追踪的插图 DXSpider 启动</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^DXSpider Version: 1.57 Build: 569 pc9x^5457^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320^A^^5N0XYZ-1^H99^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320.01^K^5GB7AAA-2:5457:569^1^1^H99^
+GB7AAA-2 → N0XYZ-1   PC20^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320^A^^5GB7AAA-2^H99^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320.01^K^5N0XYZ-1:5457:569^1^0^H99^
+N0XYZ-1 → GB7AAA-2   PC22^</code></pre>
+          </figure>
+          <p>接收器在<code>PC18</code>中宣传功能。在此DXSpider流程中，从配置的同行中有效的初始<code>PC92</code>证实了该会议的现代路由。始化仍然限制了<code>PC20</code>和<code>PC22</code>.同行设置可以禁用PC9x,并且DXSpider可以在缺少所需的同行流量时选择旧式路由。在诊断谈判模式时检查完成的交换和随后的框架。</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">记录的DXSpider启动痕迹 <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">目前序列和握手逻辑 <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc92">PC92 拓扑与保活</h3>
+          <p>每个现代节点都会对直接邻居和用户产生自己的观点。它可能是直接连接的经典同行的成员。其他节点传递符合条件的广告并将其组合到它们的路由视图中，保持每个报告的来源。</p>
+
+          <h4 id="pc92-actions">PC92子类型和场次序</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="pc92-actions">
+              <thead><tr><th scope="col">亚型</th><th scope="col">传输格式与含义</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>A</code> 加入</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>A^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>添加或更新列出的相关附件。遗弃的物体仍然存在于现有的成员中。</td></tr>
+                <tr><th scope="row"><code>C</code> 快照</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>C^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>所描述节点公布的完整成员配置。接收方将快照与上一次快照比较，应用新增和撤销的成员关系。当前原生 DXSpider 生成的 C 记录将中继字段留空，对象列表以源节点开头。</td></tr>
+                <tr><th scope="row"><code>D</code> 删除</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>D^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>取消指定附件。其他消息来源仍然可以宣传到这些物体的路线。目前的DXSpider也可以解释一个只继电器的D作为从原始中撤回经典继电器。</td></tr>
+                <tr><th scope="row"><code>K</code> 保持性</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>K^<wbr>node-object^<wbr>node-count^<wbr>user-count[^<wbr>address][^<wbr>build-id]^<wbr>hop^</code>提供计算和可选的软件元数据。节点对象可以包含兼容性版本和构建号码。单独的地址和构建ID插槽是可选的。如果有构建身份证，没有地址，请保留空置地址。</td></tr>
+                <tr><th scope="row"><code>F</code> 找到</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>F^<wbr>requester^<wbr>target^<wbr>hop^</code>选项 DXSpider 路线寻找请求。实施和修改之间有所不同。</td></tr>
+                <tr><th scope="row"><code>R</code> 找到答案</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>R^<wbr>recipient^<wbr>target^<wbr>route-flag^<wbr>ping-ms^<wbr>hop^</code>可选应答，返回获知的路由以及以毫秒计的延迟。DXSpider 的处理程序区分直接连接（<code>1</code>）和经另一节点可达的路由（<code>2</code>）。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>继电器插槽和节点或用户对象</h4>
+          <p>对于<code>A</code>,<code>C</code>和<code>D</code>,在子型后立即的场为继电器保留。虚空的继电器作为两个连续的分离符号出现，意味着源头是主体。通过不同的继电器，源头拥有序列识别符号，继电器是所描述的成员。旧捕捞可能会重复在该保留区的起源。在<code>K</code>中，次类型后的第一个字段是明确节点对象，两个计数区块跟随它。</p>
+          <p>对象以一个数字开头，用于编码三个标志。<code>1</code> 表示在场，<code>2</code> 表示传统外部节点，<code>4</code> 表示节点，适用的数值相加。例如，<code>1G4ABC</code> 表示在场用户，<code>4N0XYZ-1</code> 表示未设置在场位的节点，<code>5N0XYZ-1</code> 表示在场节点，<code>7W1XYZ-3</code> 表示在场的传统节点。呼号紧跟数字，中间没有分隔符。可选元数据以冒号分隔。</p>
+          <p>在DXSpider A/C/D记录中，一个对象可以携带一个版本，一个地址或两者。目前的解码器还接受历史版本/构建组合。例如，<code>7W1XYZ-3:5457</code>添加版本元数据，<code>1G4ABC:192.0.2.17</code>包含IPv4地址。嵌入式IPv6使用逗号，通常地址使用柱子。编码<code>2001,db8,,17</code>为<code>2001:db8::17</code>.在<code>PC61</code>和<code>PC92 K</code>中的单独地址字段使用正常的IP地址符号。</p>
+          <figure class="wire-example">
+            <figcaption>原创快照，用户变化，经典同龄快照和保持活跃</figcaption>
+            <pre tabindex="0"><code>PC92^GB7AAA-2^52321^C^^5GB7AAA-2:5457^5N0XYZ-1^1G4ABC:2001,db8,,17^H99^
+PC92^GB7AAA-2^52322^A^^1G4DEF^H99^
+PC92^GB7AAA-2^52323^D^^1G4ABC^H99^
+PC92^GB7AAA-2^52324^C^7W1XYZ-3:5457^1K1XYZ^H99^
+PC92^GB7AAA-2^52325^K^5GB7AAA-2:5457:940^2^1^^mojo/example^H99^</code></pre>
+          </figure>
+          <p>第一个行给出 <code>GB7AAA-2</code>自己的快照。接下来的两个添加<code>G4DEF</code>,然后从中删除<code>G4ABC</code>.第四部分描述了一个不同的主题， <code>W1XYZ-3</code>,最后的存储器报告了两个节点和一个用户。使用者数量后，其相邻的分区符号将单独地址空白。</p>
+          <p>定期的<code>C</code>记录将错过的变化结合起来，而<code>K</code>记录在瞬间之间保持存在和数量。根据软件和配置。例如，经过审查的DXSpider Mojo源按默认情况下每四个小时就会调整原生快照，链接启动后会更新更短，每小时都会保持活跃。间隔是本地设置。在经典链接边界，支持的遗产节点和用户记录可以转换为PC92或重新投影成旧式的公告。一个经典的同行对遥远节点的看法比它的直接附件更弱。</p>
+          <p class="source-line"><a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">PC92发电机和场地布局 <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">PC92 解码与拓扑处理 <span aria-hidden="true">↗</span></a> · <a href="https://wiki.dxcluster.org/wiki/DXSpider_Variables_Reference" target="_blank" rel="noopener noreferrer">DXSpider时间变量 <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc93">PC93 谈话，公告和聊天</h3>
+          <code class="wire-format">PC93^<wbr>origin^<wbr>id^<wbr>destination^<wbr>sender^<wbr>via^<wbr>text[^<wbr>original-node][^<wbr>sender-ip]^<wbr>hop^</code>
+          <p>标识PC9x包裹的<code>origin</code>和<code>id</code>.目的地决定交付。一个可导航的呼叫信号得到了指导通话。<code>*</code>表示一般公告， <code>SYSOP</code>针对节点管理员， <code>WX</code>表示天气。集团名称如<code>#9000</code>标识聊天。聊天文本可以从<code>#1</code>到<code>#999</code>的序列和空间开始，帮助接收者区分重复的文本。DXSpider 接受<code>*</code>作为无限制的价值。在支持情况下，通过字段可以携带节点或本地路由限制。</p>
+          <p>已发表的PC93备注中，文本中指定<code>%5E</code>为分区符号。经过审查的Mojo发电机取代了<code>~</code>,所以在转载时保持同行编码。选择性原始节点识别了通过网关生成的包裹背后的遗产源，而选择性IP描述了发送者。如果 IP 单独提供，则留下原始节点的插槽空。IPv4 在正常标记中出现。根据实现，IPv6处理不同。在经过审查的Mojo源中，生成器将第一个直角字符取代为逗号，而接收器则检查该字段为IP地址，因此地址元数据可能会在一些同行中丢失。</p>
+          <p>一个同行可以将消息传递给自己的用户，转发现代框架，或者在经典链接上翻译适当的信息到<code>PC10</code>谈话和<code>PC12</code>公告。这些翻译可以忽略更新的元数据。</p>
+          <figure class="wire-example">
+            <figcaption>导演演讲，广播与地址和团体聊天</figcaption>
+            <pre tabindex="0"><code>PC93^GB7AAA-2^52330^K1XYZ^G4ABC^*^Are you on 20m?^H99^
+PC93^GB7AAA-2^52331^*^G4ABC^*^Club net at 1800Z^^192.0.2.17^H99^
+PC93^GB7AAA-2^52332^#9000^G4ABC^*^#27 Good evening^H99^</code></pre>
+          </figure>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">发布的PC93定义 <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">摩乔PC93发电机 <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="other-extensions">其他记录和实施差异</h3>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="other-extensions">
+              <thead><tr><th scope="col">记录</th><th scope="col">传输格式与含义</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC73</code> WCY</th><td><code class="wire-format">PC73^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>expected-k^<wbr>sunspots^<wbr>solar-activity^<wbr>geomagnetic-field^<wbr>aurora^<wbr>reporter^<wbr>origin-node^<wbr>hop^</code>延长传播公告。与WWV记录相比，它包括预期的K,太阳点数和单独的太阳活动，地磁场和光线场。</td></tr>
+                <tr><th scope="row"><code>PC75</code> 不透明</th><td>报文摘要未定义该负载。DXSpider 的处理程序把负载的第一个字段用作目的地，并可转发该记录。不同实现之间没有由此确立的通用负载格式。</td></tr>
+                <tr><th scope="row"><code>PC84</code> / <code>PC85</code> CLX命令</th><td><code class="wire-format">PC84^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>command^~<br>PC85^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>output^~</code>CLX远程控制请求和回复。用户插槽除了两个节点身份外，还识别操作员。这些是在原始AK1A范围之外的后来的CLX记录。</td></tr>
+                <tr><th scope="row"><code>PC91</code> 斑点变体</th><td><code class="wire-format">PC91^<wbr>origin^<wbr>id^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>address^<wbr>hop^~</code>DXSpider 包含能生成带序列时间戳的报告记录的程序，可在能力标识中公布 <code>91</code>。在所查阅的 Mojo 源码中，常规报告转发路径未启用这一分支。用于互通的报告流量仍使用 <code>PC11</code> 或 <code>PC61</code>。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="protocol-list">
+            <li>DXSpider。按对等节点协商 PC9x。现代会话使用 PC92 交换拓扑，使用 PC93 交换消息，并照常交换 DX 报告。根据链路配置，传统对等节点仍可交换旧格式记录。</li>
+            <li>CC Cluster。首创 PC61，已公布的互操作性测试也记录了其现代路由交换。CC Cluster 的会话建立过程可与 DXSpider 由接收端发起的握手不同。CC User 手册介绍了供客户端使用的扩展格式 <code>CC11</code> 和 <code>CC61</code>。</li>
+            <li>AR-Cluster 6.6。提供与 DXSpider 和 CC Cluster 互联的 PCxx/PC9x 对等模式。两个配置适当的 ARC6.6 对等节点也可在 ARC6 自有的帧格式上协商 PC9x。传统 ARC6 配置可以使用 ARX，ARC4 则有自己的兼容路径。</li>
+            <li>GoCluster。文档介绍了 PC92 的 A/C/D/K 子类型，以及与 DXSpider 和 CC Cluster 互联的特定握手流程。它所说明的兼容范围涵盖部分传统拓扑转换。应根据对端实现和版本核实功能及初始化支持情况。</li>
+          </ul>
+          <p class="source-line"><a href="https://www.g4ifb.com/CC_User_Manual.pdf#page=8" target="_blank" rel="noopener noreferrer">CC 用户电缆格式概述 <span aria-hidden="true">↗</span></a> · <a href="https://www.arcluster.org/sysop-guide/" target="_blank" rel="noopener noreferrer">AR-集群同行模式 <span aria-hidden="true">↗</span></a> · <a href="https://github.com/N2WQ/GoCluster/blob/main/peer/README.md" target="_blank" rel="noopener noreferrer">在GoCluster的同行指标中 <span aria-hidden="true">↗</span></a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="zh-hans.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="网站政策">
+        <ul class="footer-links">
+          <li><a href="cookies-zh-hans.html">Cookie</a></li>
+          <li><a href="privacy-zh-hans.html">隐私</a></li>
+          <li><a href="terms-of-use-zh-hans.html">使用条款</a></li>
+        </ul>
+      </nav>
+      <a class="back-to-top" href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

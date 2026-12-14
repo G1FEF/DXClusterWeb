@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Una referencia de protocolo de nodo del grupo DX campo por campo que cubre los registros PC10PC51 originales AK1A y las nuevas extensiones PC61, PC92 y PC93.">
+  <meta name="theme-color" content="#101b2d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="La Red de Clústeres DX">
+  <meta property="og:description" content="El protocolo de pares original de PacketCluster y las extensiones utilizadas por DXSpider, CC Cluster, AR-Cluster y otros nodos.">
+  <meta property="og:url" content="https://www.dxcluster.net/protocol-es.html">
+  <title>La Red de Clústeres DX</title>
+  <link rel="canonical" href="https://www.dxcluster.net/protocol-es.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/protocol-zh-hans.html">
+  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/protocol-es.html">
+  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/protocol.html">
+  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/protocol-hi.html">
+  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/protocol-pt.html">
+  <link rel="alternate" hreflang="bn" href="https://www.dxcluster.net/protocol-bn.html">
+  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/protocol-pa.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/protocol-ru.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/protocol-ja.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/protocol-tr.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dxcluster.net/protocol-fr.html">
+  <link rel="alternate" hreflang="de" href="https://www.dxcluster.net/protocol-de.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.dxcluster.net/protocol.html">
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="es.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="es.html#overview">Visión general</a></li>
+          <li><a href="es.html#network">Cómo funciona</a></li>
+          <li><a href="protocol-es.html" aria-current="page">Protocolo</a></li>
+          <li><a href="es.html#software">Software</a></li>
+          <li><a class="nav-connect" href="es.html#connect">Conectarse <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Idioma </span><span lang="es">Español</span></summary>
+        <ul>
+          <li><a href="protocol-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="protocol-es.html" lang="es" hreflang="es" aria-current="page">Español</a></li>
+          <li><a href="protocol.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="protocol-hi.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+          <li><a href="protocol-pt.html" lang="pt" hreflang="pt">Português</a></li>
+          <li><a href="protocol-bn.html" lang="bn" hreflang="bn">বাংলা</a></li>
+          <li><a href="protocol-pa.html" lang="pa-Guru" hreflang="pa-Guru">ਪੰਜਾਬੀ</a></li>
+          <li><a href="protocol-ru.html" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="protocol-ja.html" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="protocol-tr.html" lang="tr" hreflang="tr">Türkçe</a></li>
+          <li><a href="protocol-fr.html" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="protocol-de.html" lang="de" hreflang="de">Deutsch</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="hero protocol-hero">
+      <div class="container">
+        <p class="eyebrow hero-eyebrow">Referencia técnica del grupo DX</p>
+        <h1>Protocolo</h1>
+        <p class="hero-intro">Cómo se enlazan los nodos, intercambian avisos DX y mantienen sus rutas, desde los registros originales de PacketCluster de AK1A hasta las extensiones PC9x de DXSpider.</p>
+      </div>
+    </header>
+
+    <div class="container protocol-layout">
+      <nav class="protocol-contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">En esta página</h2>
+        <ul>
+          <li><a href="#packetcluster">PacketCluster original</a>
+            <ul>
+              <li><a href="#framing">Delimitación y notación de campos</a></li>
+              <li><a href="#classic-link">Establecimiento del enlace y reenvío</a></li>
+              <li><a href="#classic-records">Referencia de registros PC10–PC51</a></li>
+            </ul>
+          </li>
+          <li><a href="#extensions">Extensiones del protocolo</a>
+            <ul>
+              <li><a href="#pc61">Avisos DX PC61</a></li>
+              <li><a href="#pc9x">Secuencias e inicio de PC9x</a></li>
+              <li><a href="#pc92">Topología PC92</a></li>
+              <li><a href="#pc93">Mensajería PC93</a></li>
+              <li><a href="#other-extensions">Otros registros y compatibilidad</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="protocol-article">
+        <section class="protocol-section" aria-labelledby="packetcluster">
+          <p class="eyebrow">Protocolo original</p>
+          <h2 id="packetcluster">PacketCluster de AK1A</h2>
+          <p class="protocol-lead">Dick Newell, AK1A, diseñó el protocolo PC para nodos enlazados por radio de paquetes. Sus registros de texto siguen siendo la base común para intercambiar avisos DX entre distintas implementaciones. Cada programa admite un conjunto propio de las funciones originales de conferencia, correo, base de datos y administración.</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">Apéndice original de PacketCluster, conservado en el manual CLX <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="framing">Delimitación y notación de campos</h3>
+          <ul class="protocol-list">
+            <li>Límite de registro. Un registro clásico comienza con <code>PC</code> en ASCII y dos dígitos. El enlace original envía un registro por paquete y lo termina con un retorno de carro (<code>CR</code>, byte <code>0x0D</code>). En TCP, una lectura puede contener un fragmento de registro o varios registros. Usa los finales de línea del enlace, incluido <code>CRLF</code> cuando corresponda. Procesa la negociación Telnet por separado del contenido del registro.</li>
+            <li>Frontera de campo. Un símbolo de separador (<code>^</code>, byte <code>0x5E</code>) separa los campos. Los registros terminan comúnmente con <code>^</code> o <code>^~</code> dentro de la línea. <code>^^</code> tiene un campo vacío entre los símbolos del separador. <code>^ ^</code> tiene un espacio. Un tilde desnudo puede ser parte de un comentario de los informes DX en las implementaciones actuales, por lo que su posición importa.</li>
+            <li>Tiempo y frecuencia. La frecuencia pontual es en kHz, comúnmente con un decimal en los enlaces heredados. Las marcas de tiempo de los puntos normalmente utilizan <code>DD-Mon-YYYY</code> y <code>HHMMZ</code> en UTC. DXSpider agrega un espacio de liderazgo a los días de un dígito, como en <code>␠7-Dec-2026</code>, donde <code>␠</code> representa un espacio ASCII. Los registros solares contienen una fecha y una hora desde <code>00</code> a <code>23</code> UTC. Una señal de llamada de nodo puede incluir un SSID, como <code>GB7AAA-2</code>.</li>
+            <li>Leyendo los formatos de abajo. Los nombres en los diseños de cable representan valores. Los brackets de grupo repiten ranuras, los brackets cuadrados marcan partes opcionales, y una elipsis significa repetir el grupo anterior. Esas marcas no aparecen nunca en el registro transmitido. <code>hop</code> se escribe como <code>H</code> seguido de un número decimal.</li>
+          </ul>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Enmarcamiento heredado y formatos de alambre observados <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-link">Establecimiento del enlace y reenvío</h3>
+          <p>Los administradores de nodos configuran la señal de llamada, el protocolo y la ruta de conexión del socio. En un enlace TCP/Telnet, el nodo de llamada puede tener que completar una señal de llamada y una señal de contraseña. El servidor receptor debe reconocer que la sesión es igual. Un usuario normal de inicio de sesión obtiene la solicitud del grupo y un renderizado de informes DX.</p>
+          <p>En este intercambio dirigido por el receptor, <code>GB7AAA-2</code> abre la conexión y <code>N0XYZ-1</code> la recibe. Las flechas y los marcadores <code>CR</code> anotan el ejemplo.</p>
+          <figure class="wire-example">
+            <figcaption>Inicio clásico y un ping después de la inicialización</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^PacketCluster^5457^~        [CR]
+GB7AAA-2 → N0XYZ-1   PC19^1^GB7AAA-2^0^5457^H5^      [CR]
+GB7AAA-2 → N0XYZ-1   PC16^GB7AAA-2^G4ABC - 1^H5^     [CR]
+GB7AAA-2 → N0XYZ-1   PC20^                            [CR]
+N0XYZ-1 → GB7AAA-2   PC19^1^N0XYZ-1^0^5457^H5^       [CR]
+N0XYZ-1 → GB7AAA-2   PC22^                            [CR]
+GB7AAA-2 → N0XYZ-1   PC51^N0XYZ-1^GB7AAA-2^1^        [CR]
+N0XYZ-1 → GB7AAA-2   PC51^GB7AAA-2^N0XYZ-1^0^        [CR]</code></pre>
+          </figure>
+          <p><code>PC18</code> solicita la inicialización e identifica el software o la versión de compatibilidad del receptor. El llamador envía la configuración que se le permite compartir y cierra su fase con <code>PC20</code>. El receptor envía su configuración y <code>PC22</code>. Los banners, los registros adicionales y la cantidad de topología intercambiada varían según el software y la política de enlace. <code>PC51</code> puede luego probar la accesibilidad independientemente del número de usuarios.</p>
+          <p>Los registros de difusión como <code>PC11</code> se expanden a los enlaces elegibles. Un relaje normalmente deja en su lugar la estación y nodo de información originales del informe, excluye el enlace de entrada y reduce el número de saltos de red restantes. Un número de saltos restantes de la red de cero no dan más alcance de transmisión. Los nodos también pueden descartar los duplicados o filtrar por tipo de mensaje. El tráfico dirigido, como el chat, el correo o un ping, sigue una ruta disponible hacia el destino designado. El protocolo inicial anunciaba la vista de cada nodo de las estaciones accesibles y funcionaba mejor con un árbol de enlaces. Cuando varios caminos circulaban anuncios obsoletos o contradictorios, dos nodos podían estar en desacuerdo sobre si un tercer nodo ya era accesible.</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-3.html" target="_blank" rel="noopener noreferrer">Reglas de transmisión CLX, saltos y enlaces <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-records">Referencia de registros PC10–PC51</h3>
+          <p>Estas tablas cubren los 42 números de registro del apéndice original publicado. Cuando dicho apéndice y las implementaciones posteriores difieran, se etiquetarán los diseños. En los registros dirigidos, <code>to-node</code> y <code>from-node</code> identifican el destino y la fuente de dicho registro. Las respuestas suelen revertirlas.</p>
+
+          <h4 id="classic-spots">Puntos, informes solares y historia</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-spots">
+              <thead><tr><th scope="col">Registro</th><th scope="col">Formato de transmisión y significado</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC11</code> DX en vivo</th><td><code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>Pedido documentado y utilizado por DXSpider. Las huellas del apéndice AK1A <code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>comment^<wbr>date^<wbr>utc^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>La estación de noticias escuchó el DX. El nodo de origen admitió el informe y sigue siendo el mismo que los informes DX cruzan otros nodos.</td></tr>
+                <tr><th scope="row"><code>PC23</code> WWV</th><td><code class="wire-format">PC23^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>origin-node^<wbr>hop^~</code>Flujo solar e índices geomagnéticos, seguidos de un pronóstico de texto y la estación y nodo que lo informaron.</td></tr>
+                <tr><th scope="row"><code>PC25</code> Solicitud de fusión</th><td><code class="wire-format">PC25^<wbr>to-node^<wbr>from-node^<wbr>dx-count^<wbr>wwv-count^</code>Pida a un socio hasta el número especificado de registros recientes de DX y WWV. Un conteo cero se salta de esa clase. Un nodo puede utilizar este intercambio para llenar los vacíos después de un enlace perdido.</td></tr>
+                <tr><th scope="row"><code>PC26</code> Historia de DX</th><td><code class="wire-format">PC26^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>node^~</code>Un disco histórico de DX. El apéndice original nombra la última ranura como la estación de destino. DXSpider acepta un formulario que termina con <code>^node^ ^~</code> con un espacio reservado después de esa ranura, y su manipulador de fusión pone al solicitante allí. Interpretarlo en el contexto del dialecto de la fusión y de los pares.</td></tr>
+                <tr><th scope="row"><code>PC27</code> Historia de la WWV</th><td><code class="wire-format">PC27^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>node^~</code>Un registro histórico de WWV. El apéndice original nombra la ranura final como destino. La respuesta generada por DXSpider utiliza el solicitante allí y añade el mismo campo espacial que <code>PC26</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="wire-example">
+            <figcaption>El mismo informe de recepción de DX recibido y transmitido</figcaption>
+            <pre tabindex="0"><code>PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H5^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H4^~</code></pre>
+          </figure>
+
+          <h4 id="classic-routing">Topología, presencia y estado de enlace</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-routing">
+              <thead><tr><th scope="col">Registro</th><th scope="col">Formato de transmisión y significado</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC16</code> Agregación de usuario</th><td><code class="wire-format">PC16^<wbr>host-node^<wbr>{user conference here}^<wbr>…^<wbr>hop^</code>Anuncia a uno o más usuarios en el host. Cada tuple es un solo campo de símbolo separador con tres valores separados por espacio. Conferencia es <code>*</code> para en conferencia o <code>-</code> de otro modo. La presencia es <code>1</code> para aquí o <code>0</code> para lejos.</td></tr>
+                <tr><th scope="row"><code>PC17</code> Eliminación del usuario</th><td><code class="wire-format">PC17^<wbr>user^<wbr>host-node^<wbr>hop^</code>Retira el vínculo del usuario a ese nodo. Algunos resúmenes intercambian las dos primeras etiquetas. El apéndice AK1A y el generador DXSpider ponen al usuario primero.</td></tr>
+                <tr><th scope="row"><code>PC18</code> Solicitud init</th><td><code class="wire-format">PC18^<wbr>software-description^<wbr>compat-version^~</code>Comienza la inicialización. La descripción es de texto libre. La versión numérica indica la compatibilidad. Las pancartas posteriores pueden llevar tokens de capacidad y pueden terminar en un símbolo de separador desnudo.</td></tr>
+                <tr><th scope="row"><code>PC19</code> Añadir nodos</th><td><code class="wire-format">PC19^<wbr>{here^<wbr>node^<wbr>talk-flag^<wbr>compat-version}^<wbr>…^<wbr>hop^</code>Anuncia los nodos accesibles. Cada nodo consume cuatro campos separados por símbolos separadores. Repita los cuatro campos para cada nodo y coloque un solo campo de salto al final.</td></tr>
+                <tr><th scope="row"><code>PC20</code> Se terminó.</th><td><code class="wire-format">PC20^</code>Marca el final de la configuración inicial del llamador en el intercambio mostrado anteriormente.</td></tr>
+                <tr><th scope="row"><code>PC21</code> Eliminar los nodos</th><td><code class="wire-format">PC21^<wbr>node^<wbr>reason^<wbr>hop^</code>Retira una ruta al nodo nombrado. El campo de la razón es texto.</td></tr>
+                <tr><th scope="row"><code>PC22</code> Configuración hecha</th><td><code class="wire-format">PC22^</code>Marca el final de la configuración inicial del receptor y completa el intercambio mostrado anteriormente.</td></tr>
+                <tr><th scope="row"><code>PC24</code> Presencia</th><td><code class="wire-format">PC24^<wbr>user^<wbr>here^<wbr>hop^</code>Cambia una bandera de usuario s aquí a <code>1</code> o <code>0</code> sin eliminar al usuario del nodo.</td></tr>
+                <tr><th scope="row"><code>PC38</code> Lista de nodos</th><td><code class="wire-format">PC38^<wbr>node1,node2,…^~</code>Lista de nodos conectados utilizados en ciertos intercambios de inicialización. El apéndice original muestra un campo separado por comas. DXSpider también tiene un generador que une llamadas con símbolos separadores.</td></tr>
+                <tr><th scope="row"><code>PC39</code> Desconectar</th><td><code class="wire-format">PC39^<wbr>node^<wbr>reason^</code>Eliminación de nodos de nivel de enlace con una razón. El generador de DXSpider puede agregar un campo de salto.</td></tr>
+                <tr><th scope="row"><code>PC50</code> Número de usuarios</th><td><code class="wire-format">PC50^<wbr>node^<wbr>users^<wbr>hop^</code>Anuncia el número de usuarios locales del nodo y sirve como una señal de vitalidad periódica en algunas implementaciones. Las cuentas no tienen lista de señales de llamada.</td></tr>
+                <tr><th scope="row"><code>PC51</code> Ping</th><td><code class="wire-format">PC51^<wbr>to-node^<wbr>from-node^<wbr>flag^</code><code>1</code> solicita una respuesta. <code>0</code> es la respuesta, con las llamadas de los nodos intercambiadas. Un nodo puede enviar un ping a un destino directamente vinculado o enrutado.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-messaging">Habla, anuncios y conferencia</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-messaging">
+              <thead><tr><th scope="col">Registro</th><th scope="col">Formato de transmisión y significado</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC10</code> Habla</th><td><code class="wire-format">PC10^<wbr>sender^<wbr>target-or-via^<wbr>text^<wbr>bell^<wbr>recipient-slot^<wbr>origin-node^~</code>Para una charla directa, el primer objetivo es el receptor y la ranura posterior del receptor está en blanco, típicamente un espacio. Con un nodo via, el primer objetivo es ese nodo y la ranura posterior es el receptor final. El apéndice documenta la llamada <code>1</code> o <code>0</code>. DXSpider emite <code>*</code> en esa ranura.</td></tr>
+                <tr><th scope="row"><code>PC12</code> Anunciar</th><td><code class="wire-format">PC12^<wbr>sender^<wbr>destination^<wbr>text^<wbr>sysop-flag^<wbr>origin-node^<wbr>wx-flag^<wbr>hop^~</code><code>*</code> como destino transmite el anuncio. Una señal de llamadas del nodo lo dirige. DXSpider utiliza <code>*</code> en la bandera sysop para los anuncios de sysop, un espacio para los anuncios ordinarios y <code>1</code> en la señal meteorológica para el tráfico meteorológico.</td></tr>
+                <tr><th scope="row"><code>PC13</code> Únete a la conferencia</th><td><code class="wire-format">PC13^<wbr>user^<wbr>hop^</code>Anuncios de que el usuario nombrado entró en el modo de chat de conferencia original.</td></tr>
+                <tr><th scope="row"><code>PC14</code> Conferencia de salida</th><td><code class="wire-format">PC14^<wbr>user^<wbr>hop^</code>Anuncia que el mismo usuario dejó el modo de chat de conferencia.</td></tr>
+                <tr><th scope="row"><code>PC15</code> Textos de la conferencia</th><td><code class="wire-format">PC15^<wbr>sender^<wbr>text^<wbr>hop^</code>Lleva un mensaje para los participantes de la conferencia. Los chats de grupo modernos generalmente utilizan un tipo de mensaje diferente.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-mail">Correos, boletines y transferencia de archivos</h4>
+          <p>La fuente abre una transferencia con <code>PC28</code>. El destino asigna un número de corriente en <code>PC30</code>. La fuente envía líneas <code>PC29</code> en esa corriente, produciendo reconocimientos de <code>PC31</code> de acuerdo con el tamaño del bloque de la implementación. <code>PC32</code> termina el cuerpo, <code>PC33</code> confirma la finalización, y <code>PC42</code> puede abortar una transferencia. El número de corriente pertenece a este intercambio, por lo que el par de nodos y la dirección importan.</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-mail">
+              <thead><tr><th scope="col">Registro</th><th scope="col">Formato de transmisión y significado</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC28</code> Subyecto</th><td><code class="wire-format">PC28^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>sender^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^~</code>Propone una transferencia de mensaje. <code>1</code> marca el correo privado y <code>0</code> marca un boletín en DXSpider. DXSpider extiende el encabezado después del sujeto con BBS, recuento de líneas de bloqueo, bandera de recibo de devolución, a través de los espacios de nodo y nodo de origen, en ese orden.</td></tr>
+                <tr><th scope="row"><code>PC29</code> Línea de texto</th><td><code class="wire-format">PC29^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>text^~</code>Lleva una línea de cuerpo al destino. Una línea en blanco puede ser representada por un solo espacio.</td></tr>
+                <tr><th scope="row"><code>PC30</code> Subyecto ACK</th><td><code class="wire-format">PC30^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Acepta el encabezado y proporciona el número de transmisión en respuesta al remitente.</td></tr>
+                <tr><th scope="row"><code>PC31</code> El texto ACK</th><td><code class="wire-format">PC31^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Reconoce un bloque de líneas del cuerpo y permite al remitente continuar.</td></tr>
+                <tr><th scope="row"><code>PC32</code> Texto final</th><td><code class="wire-format">PC32^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Las señales de que el remitente ha terminado de transmitir el cuerpo.</td></tr>
+                <tr><th scope="row"><code>PC33</code> Fin de ACK</th><td><code class="wire-format">PC33^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Retorna el reconocimiento final al remitente.</td></tr>
+                <tr><th scope="row"><code>PC40</code> Artículo hacia adelante</th><td><code class="wire-format">PC40^<wbr>to-node^<wbr>from-node^<wbr>filename^<wbr>bulletin-flag^<wbr>lines^</code>Abre una transferencia de archivos por nombre. La bandera indica el manejo del boletín. El generador DXSpider utiliza un tamaño de bloque de línea en la ranura final.</td></tr>
+                <tr><th scope="row"><code>PC42</code> Aborto</th><td><code class="wire-format">PC42^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Pone fin a la transferencia identificada en curso.</td></tr>
+                <tr><th scope="row"><code>PC43</code> Correos externos</th><td><code class="wire-format">PC43^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^<wbr>line-count^~</code>Registro original del tema de correo externo. Su diseño documentado omite un remitente individual. CLX y DXSpider omiten el soporte para este formato de correo histórico.</td></tr>
+                <tr><th scope="row"><code>PC49</code> Eliminar el boletín</th><td><code class="wire-format">PC49^<wbr>sender^<wbr>subject^<wbr>hop^~</code>Distribuye una solicitud de eliminación del boletín identificado. Las reglas de autorización y reenvío varían según el nodo.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-services">Servicios remotos y datos de usuarios</h4>
+          <p>Estos registros se dirigen a un nodo o distribuyen información del usuario. El apoyo es opcional. El acceso a comandos remotos y las actualizaciones de la base de datos dependen de la configuración del sistema receptor.</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-services">
+              <thead><tr><th scope="col">Registro</th><th scope="col">Formato de transmisión y significado</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC34</code> El mando</th><td><code class="wire-format">PC34^<wbr>to-node^<wbr>from-node^<wbr>command^~</code>Solicitud de legado para ejecutar un comando remoto autorizado.</td></tr>
+                <tr><th scope="row"><code>PC35</code> Respuesta del comando</th><td><code class="wire-format">PC35^<wbr>to-node^<wbr>from-node^<wbr>output^~</code>Retorna la salida de comandos al nodo solicitante.</td></tr>
+                <tr><th scope="row"><code>PC36</code> Muestra el comando</th><td><code class="wire-format">PC36^<wbr>to-node^<wbr>from-node^<wbr>show-command^~</code>Solicita una pantalla remota o consulta. DXSpider lo envía a través del mismo procesador que <code>PC34</code>.</td></tr>
+                <tr><th scope="row"><code>PC37</code> Acción en base de datos</th><td><code class="wire-format">PC37^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>command^~</code>El apéndice original lo etiqueta como un comando asociado con una actualización de la base de datos. Un resumen posterior muestra un usuario adicional antes de la transmisión. Trata ese diseño como específico de la versión.</td></tr>
+                <tr><th scope="row"><code>PC41</code> Información del usuario</th><td><code class="wire-format">PC41^<wbr>user^<wbr>type^<wbr>value^<wbr>hop^~</code>Publica una propiedad de un signo de llamada. DXSpider interpreta los tipos <code>1</code> como nombre, <code>2</code> como QTH, <code>3</code> como latitud y longitud, <code>4</code> como nodo de origen y <code>5</code> como localizador de red.</td></tr>
+                <tr><th scope="row"><code>PC44</code> Encuesta de base de datos</th><td><code class="wire-format">PC44^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>database^<wbr>key^<wbr>user^</code>Solicita una clave en la base de datos identificada por el calificador, en nombre del usuario designado.</td></tr>
+                <tr><th scope="row"><code>PC45</code> Resultado de la consulta</th><td><code class="wire-format">PC45^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>result^~</code>Retorna datos para el flujo de solicitudes. El generador actual de DXSpider termina la línea con un símbolo de separador desnudo.</td></tr>
+                <tr><th scope="row"><code>PC46</code> Pregunta completa</th><td><code class="wire-format">PC46^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Marca el final de los resultados para la corriente.</td></tr>
+                <tr><th scope="row"><code>PC47</code> Actualización de la base de datos</th><td><code class="wire-format">PC47^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>database^<wbr>key^<wbr>stream^<wbr>type^</code>Registro original de actualización de la base de datos. La última ranura de tipo aparece en el apéndice AK1A y se omite del resumen histórico de DXSpider.</td></tr>
+                <tr><th scope="row"><code>PC48</code> Base de datos de usuarios</th><td><code class="wire-format">PC48^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>qualifier^<wbr>key^<wbr>user^</code>Utiliza el mismo orden de campo que <code>PC44</code> para una operación de base de datos de usuarios. El apéndice original lo etiqueta como una actualización. Una documentación posterior lo etiqueta como una solicitud.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">Lista de registros AK1A y matriz de apoyo CLX <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">Generadores de registro DXSpider <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXMsg.pm" target="_blank" rel="noopener noreferrer">Máquina de estado de correo DXSpider <span aria-hidden="true">↗</span></a></p>
+        </section>
+
+        <section class="protocol-section" aria-labelledby="extensions">
+          <p class="eyebrow">Extensiones posteriores del protocolo</p>
+          <h2 id="extensions">Avisos DX ampliados y enrutamiento PC9x</h2>
+          <p class="protocol-lead">CC Cluster añadió metadatos de dirección a los avisos DX. DXSpider incorporó un modelo de enrutamiento basado en el origen y un formato común para mensajes directos, anuncios y chats. Los nodos modernos pueden negociar estas funciones en cada enlace y seguir intercambiando registros clásicos con nodos antiguos.</p>
+
+          <h3 id="pc61">Avisos DX PC61</h3>
+          <p>Lee Sawkins, VE7CC, introdujo <code>PC61</code>. Sigue el amplio orden de campo <code>PC11</code> y inserta la dirección IP de la estación de informes originaria entre el signo de llamada del nodo de origen y el recuento de espera. La dirección puede ser IPv4 o IPv6. Algunas revisiones y relés aceptan una ranura de direcciones vacía, mientras que las reglas de validación y reenvío difieren. La dirección de la estación de informes es una afirmación del sistema originario. La dirección de peer TCP solo identifica la conexión inmediata. PC61 puede llevar una frecuencia con más dígitos fraccionados.</p>
+          <figure class="wire-example">
+            <figcaption>PC61 en un enlace capaz y PC11 en un enlace heredado</figcaption>
+            <pre tabindex="0"><code>PC61^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^192.0.2.17^H4^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H3^</code></pre>
+          </figure>
+          <p>En esta rebaja de estilo DXSpider, el relé elimina la dirección y utiliza <code>PC11</code> con el número reducido de saltos de red restantes. El final de línea generado puede variar según la implementación. Un nodo que recibe ambos formatos para una observación puede suprimir un duplicado manteniendo la versión con dirección cuando sea posible. La dirección del ejemplo está reservada para la documentación.</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Las notas del protocolo PC61 y PC9x <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProt.pm" target="_blank" rel="noopener noreferrer">Envío de puntos DXSpider <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc9x">Secuencias e inicio de PC9x</h3>
+          <p>Los marcos de enrutamiento y mensajería comienzan con el signo de llamada de origen y un sello de tiempo de secuencia. La parte entera es segundos desde la medianoche UTC, desde <code>0</code> hasta <code>86399</code>. Si el mismo origen emite varios registros en un segundo, añade sufijos cada vez mayores como <code>.01</code> y <code>.02</code>. El DXSpider actual valida la topología <code>PC92</code> e identificaciones de mantenimiento con al máximo dos dígitos de sufijo. La documentación histórica describe una secuencia fraccionaria más general. A medianoche, la comparación de secuencias termina. Los nodos se comparan con su propio reloj UTC para rechazar registros improbables, obsoletos o reproducidos.</p>
+          <p>Un nodo pone la secuencia y el estado duplicado al origen, por lo que dos caminos a través de la malla llevan la misma identidad del evento. Las emisiones de tránsito elegibles conservan la señal de llamada original, el sello de tiempo y la carga útil y pierden un salto. La combinación permite que la malla lleve enlaces redundantes sin procesar de nuevo un anuncio en circulación. El discurso dirigido puede utilizar una ruta seleccionada. PC11 y PC61 conservan sus propios selos de tiempo de los informes DX y la manipulación duplicada.</p>
+          <figure class="wire-example">
+            <figcaption>Desarrollo ilustrativo de DXSpider basado en el rastro de pares publicado</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^DXSpider Version: 1.57 Build: 569 pc9x^5457^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320^A^^5N0XYZ-1^H99^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320.01^K^5GB7AAA-2:5457:569^1^1^H99^
+GB7AAA-2 → N0XYZ-1   PC20^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320^A^^5GB7AAA-2^H99^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320.01^K^5N0XYZ-1:5457:569^1^0^H99^
+N0XYZ-1 → GB7AAA-2   PC22^</code></pre>
+          </figure>
+          <p>El receptor anuncia la capacidad en <code>PC18</code>. En este flujo de DXSpider, un <code>PC92</code> inicial válido desde el par configurado confirma el enrutamiento moderno para esa sesión. <code>PC20</code> y <code>PC22</code> siguen delimitando la inicialización. Las configuraciones de pares pueden desactivar PC9x, y DXSpider puede seleccionar el enrutamiento de estilo antiguo cuando el tráfico de pares requerido está ausente. Verifique el intercambio completado y los cuadros posteriores al diagnosticar el modo negociado.</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Traza documentada de inicio de DXSpider <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">Secuencia actual y lógica de apretón de manos <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc92">Topología PC92 y mensajes de mantenimiento</h3>
+          <p>Cada nodo moderno tiene su propia visión de los vecinos y usuarios directos. Puede tener la membresía de un compañero clásico directamente vinculado. Otros nodos transmiten anuncios elegibles y los combinan en su vista de enrutamiento, preservando el origen de cada informe.</p>
+
+          <h4 id="pc92-actions">Subtipos de PC92 y orden de campo</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="pc92-actions">
+              <thead><tr><th scope="col">Subtipo</th><th scope="col">Formato de transmisión y significado</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>A</code> Añadir</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>A^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>Añadir o actualizar los anexos enumerados para el tema. Los objetos omitidos permanecen en la membresía existente.</td></tr>
+                <tr><th scope="row"><code>C</code> Imágenes</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>C^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>Configuración completa de la afiliación anunciada. El receptor concilia las adiciones y retiradas con la instantánea anterior. Un DXSpider C nativo actual deja la ranura de relevo vacía y comienza la lista de objetos con el nodo de origen.</td></tr>
+                <tr><th scope="row"><code>D</code> Eliminación</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>D^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>Retira los adjuntos especificados. Otras fuentes todavía pueden anunciar rutas a esos objetos. El actual DXSpider también puede interpretar un relaje solo D como retiro de ese relaje clásico del origen.</td></tr>
+                <tr><th scope="row"><code>K</code> Cuidados</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>K^<wbr>node-object^<wbr>node-count^<wbr>user-count[^<wbr>address][^<wbr>build-id]^<wbr>hop^</code>Refresca la vitalidad y proporciona recuentos y metadatos de software opcionales. El objeto del nodo puede contener una versión de compatibilidad y un número de construcción. La dirección separada y las ranuras de identificación de construcción son opcionales. Con una identificación de construcción y sin dirección, mantenga la ranura de dirección vacía.</td></tr>
+                <tr><th scope="row"><code>F</code> Encuentra</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>F^<wbr>requester^<wbr>target^<wbr>hop^</code>Una solicitud opcional de búsqueda de ruta por DXSpider. El apoyo difiere entre las implementaciones y las revisiones.</td></tr>
+                <tr><th scope="row"><code>R</code> Encuentra respuesta</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>R^<wbr>recipient^<wbr>target^<wbr>route-flag^<wbr>ping-ms^<wbr>hop^</code>Respuesta opcional que devuelve la ruta y la latencia reportadas en milisegundos. El manipulador de DXSpider® distingue un anexo directo (<code>1</code>) desde una ruta a través de otro nodo (<code>2</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>La ranura del relé y los nodos o objetos de usuario</h4>
+          <p>Para <code>A</code>, <code>C</code> y <code>D</code>, el campo inmediatamente después del subtipo se reserva para el relé. El relevo vacío aparece como dos símbolos separadores consecutivos y significa que el origen es el sujeto. Con un relevo distinto, el origen posee la identificación de secuencia y el relevo es el sujeto cuya pertenencia se describe. Las capturas más antiguas podrán repetir el origen en ese espacio reservado. En <code>K</code> el primer campo después del subtipo es el objeto de nodo explícito, y las dos ranuras de conteo lo siguen.</p>
+          <p>Un objeto comienza con un dígito que codifica tres banderas. Agregue <code>1</code> para aquí, <code>2</code> para un nodo externo tradicional y <code>4</code> para un nudo. Por lo tanto, <code>1G4ABC</code> es un usuario presente, <code>4N0XYZ-1</code> es un nodo cuyo bit aquí está claro, <code>5N0XYZ-1</code> es un nudo presente y <code>7W1XYZ-3</code> es un núcleo tradicional presente. El signo de llamada sigue el dígito sin separador. Los metadatos opcionales siguen un colon.</p>
+          <p>En los registros A/C/D de DXSpider, un objeto puede llevar una versión, una dirección o ambos. El decodificador actual también acepta combinaciones históricas de versión/construcción. Por ejemplo, <code>7W1XYZ-3:5457</code> agrega metadatos de versión y <code>1G4ABC:192.0.2.17</code> incluye una dirección IPv4. IPv6 incorporado utiliza vírgenes donde la dirección normalmente usa columnas. El código <code>2001,db8,,17</code> se descifra a <code>2001:db8::17</code>. Los campos de direcciones separados en <code>PC61</code> y <code>PC92 K</code> utilizan una notación normal de direcciones IP.</p>
+          <figure class="wire-example">
+            <figcaption>Instantánea nativa, cambios de usuario, instantánea clásica y mensaje de mantenimiento</figcaption>
+            <pre tabindex="0"><code>PC92^GB7AAA-2^52321^C^^5GB7AAA-2:5457^5N0XYZ-1^1G4ABC:2001,db8,,17^H99^
+PC92^GB7AAA-2^52322^A^^1G4DEF^H99^
+PC92^GB7AAA-2^52323^D^^1G4ABC^H99^
+PC92^GB7AAA-2^52324^C^7W1XYZ-3:5457^1K1XYZ^H99^
+PC92^GB7AAA-2^52325^K^5GB7AAA-2:5457:940^2^1^^mojo/example^H99^</code></pre>
+          </figure>
+          <p>La primera línea da <code>GB7AAA-2</code>Una instantánea propia. Los dos siguientes agregan <code>G4DEF</code> y eliminan <code>G4ABC</code> de él. El cuarto describe un tema diferente, <code>W1XYZ-3</code>, alcanzado a través de un enlace clásico. El mantenedor final informa de dos nodos y un usuario. Sus símbolos de separador adyacentes después del conteo de usuarios dejan la dirección separada en blanco.</p>
+          <p>Los registros periódicos de <code>C</code> concilian los cambios perdidos y los registros de <code>K</code> llevan presencia y recuentos entre instantáneas. El estado estancado envejece de acuerdo con el software y la configuración. Por ejemplo, la fuente de DXSpider Mojo revisada programa instantáneas nativas cada cuatro horas por defecto, con una actualización más corta después del inicio del enlace, y se mantiene viva cada hora. Los intervalos son ajustes locales. En un límite de enlace clásico, los nodos heredados y registros de usuario compatibles se pueden traducir a PC92 o proyectar de nuevo en anuncios de estilo antiguo. Una visión aprendida de los pares clásicos de los nodos distantes es una evidencia más débil que sus anexos directos.</p>
+          <p class="source-line"><a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">Generadores PC92 y diseños de campo <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">Decodificación PC92 y manejo de la topología <span aria-hidden="true">↗</span></a> · <a href="https://wiki.dxcluster.org/wiki/DXSpider_Variables_Reference" target="_blank" rel="noopener noreferrer">Variables de tiempo de DXSpider <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc93">PC93 conversación, anuncios y chat</h3>
+          <code class="wire-format">PC93^<wbr>origin^<wbr>id^<wbr>destination^<wbr>sender^<wbr>via^<wbr>text[^<wbr>original-node][^<wbr>sender-ip]^<wbr>hop^</code>
+          <p><code>origin</code> y <code>id</code> identifican la envoltura PC9x. El destino determina la entrega. Una señal de llamada en ruta recibe una conversación dirigida. <code>*</code> denota un anuncio general, <code>SYSOP</code> apunta a los administradores de nodos y <code>WX</code> denota el tiempo. Nombres de grupo como <code>#9000</code> identifican el chat. Un texto de chat puede comenzar con una serie de <code>#1</code> a <code>#999</code> y un espacio, ayudando a los receptores a distinguir el texto repetido. DXSpider acepta a <code>*</code> como un valor sin restricciones. El campo via puede llevar un nodo o una restricción de enrutamiento local en casos compatibles.</p>
+          <p>Las notas publicadas de PC93 especifican <code>%5E</code> para un símbolo de separador en el texto. Los reemplazos del generador Mojo revisados <code>~</code>, así que preserva la codificación de los pares cuando se transmite. El nodo original opcional identifica la fuente heredada detrás de un sobre generado por una puerta de enlace, y el IP opcional describe al remitente. Si la IP se suministra por sí sola, deje vacía la ranura del nodo original. IPv4 aparece en la notación normal. El manejo de IPv6 varía según la implementación. En la fuente de Mojo revisada, el generador reemplaza el primer carácter del colon con una coma, mientras que el receptor verifica el campo como una dirección IP, por lo que los metadatos de dirección pueden perderse en algunos pares.</p>
+          <p>Un compañero puede entregar el mensaje a sus propios usuarios, reenviar el marco moderno o traducir los mensajes apropiados a <code>PC10</code> talk y anuncios de <code>PC12</code> en enlaces clásicos. Estas traducciones pueden omitir metadatos más recientes.</p>
+          <figure class="wire-example">
+            <figcaption>Discurso dirigido, transmisión con dirección y chat de grupo</figcaption>
+            <pre tabindex="0"><code>PC93^GB7AAA-2^52330^K1XYZ^G4ABC^*^Are you on 20m?^H99^
+PC93^GB7AAA-2^52331^*^G4ABC^*^Club net at 1800Z^^192.0.2.17^H99^
+PC93^GB7AAA-2^52332^#9000^G4ABC^*^#27 Good evening^H99^</code></pre>
+          </figure>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Las definiciones publicadas de PC93 <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">Generador PC93 de Mojo <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="other-extensions">Otros registros y diferencias de ejecución</h3>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="other-extensions">
+              <thead><tr><th scope="col">Registro</th><th scope="col">Formato de transmisión y significado</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC73</code> WCY</th><td><code class="wire-format">PC73^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>expected-k^<wbr>sunspots^<wbr>solar-activity^<wbr>geomagnetic-field^<wbr>aurora^<wbr>reporter^<wbr>origin-node^<wbr>hop^</code>Boletín de propagación extendida. En comparación con el registro de WWV, incluye el K esperado, el número de manchas solares y la actividad solar separada, el campo geomagnético y los campos de aurora.</td></tr>
+                <tr><th scope="row"><code>PC75</code> Opacidad</th><td>El resumen del paquete no define la carga útil. el controlador de DXSpider utiliza el campo de primera carga útil como destino y puede transmitir el registro.</td></tr>
+                <tr><th scope="row"><code>PC84</code> / <code>PC85</code> Los comandos CLX</th><td><code class="wire-format">PC84^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>command^~<br>PC85^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>output^~</code>Solicitud y respuesta de control remoto CLX. La ranura de usuario identifica al operador además de las dos identidades de los nodos. Estos son registros posteriores de CLX fuera del rango original de AK1A.</td></tr>
+                <tr><th scope="row"><code>PC91</code> Variante de manchas</th><td><code class="wire-format">PC91^<wbr>origin^<wbr>id^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>address^<wbr>hop^~</code>DXSpider tiene un generador de informes DX con sello de tiempo y puede anunciar <code>91</code> en su banner. En la fuente Mojo revisada su rama normal de envío de informes DX está desactivada. Los informes de DX interoperables del tráfico todavía utilizan <code>PC11</code> o <code>PC61</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="protocol-list">
+            <li>Es un DXSpider. Negocia PC9x por igual. Las sesiones modernas utilizan PC92 para la topología y PC93 para la mensajería junto con los informes ordinarios de DX. Los pares heredados todavía pueden intercambiar marcos clásicos sujetos a la configuración de enlace.</li>
+            <li>Cluster de CC. Se originó en PC61 y también cuenta con modernos intercambios de enrutamiento en pruebas documentadas de interoperabilidad. Una sesión de CC Cluster puede diferir del apretón de manos dirigido por el receptor de DXSpider. <code>CC11</code> y <code>CC61</code> son formatos extendidos orientados al cliente descritos en el manual del usuario de CC.</li>
+            <li>AR-Cluster 6.6. Ofrece un modo PCxx/PC9x para DXSpider y CC Cluster. Dos pares de ARC6.6 configurados adecuadamente también pueden negociar PC9x sobre el marco propio de ARC6. Las configuraciones clásicas de ARC6 pueden usar ARX, y ARC4 tiene su propia ruta de compatibilidad.</li>
+            <li>GoCluster. Documentos PC92 A/C/D/K y perfiles específicos de apretón de manos de DXSpider y CC Cluster. Su alcance documentado cubre un subconjunto de puentes de topología clásica. Las características y el soporte de inicio deben compararse con la implementación y versión entre pares.</li>
+          </ul>
+          <p class="source-line"><a href="https://www.g4ifb.com/CC_User_Manual.pdf#page=8" target="_blank" rel="noopener noreferrer">CC User cable de formato de visión general <span aria-hidden="true">↗</span></a> · <a href="https://www.arcluster.org/sysop-guide/" target="_blank" rel="noopener noreferrer">Modos de par AR-Cluster <span aria-hidden="true">↗</span></a> · <a href="https://github.com/N2WQ/GoCluster/blob/main/peer/README.md" target="_blank" rel="noopener noreferrer">Referencia de comparación de GoCluster <span aria-hidden="true">↗</span></a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="es.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="Políticas del sitio">
+        <ul class="footer-links">
+          <li><a href="cookies-es.html">Cookies</a></li>
+          <li><a href="privacy-es.html">Privacidad</a></li>
+          <li><a href="terms-of-use-es.html">Condiciones de uso</a></li>
+        </ul>
+      </nav>
+      <a class="back-to-top" href="#top">Volver arriba <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

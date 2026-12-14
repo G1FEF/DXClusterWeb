@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="世界的なアマチュアラジオ DX Cluster ネットワークのガイドDXの移動報告，ノードに接続，現在のおよび歴史的なクラスターソフトウェアを調査する方法を学びましょう。">
+  <meta name="theme-color" content="#101b2d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DXクラスターネットワーク アマチュアラジオスポッティング">
+  <meta property="og:description" content="アマチュアラジオ DX受信が 旅路を報告する クラスターと接続する方法 そしてネットワークの背後にあるソフトウェア">
+  <meta property="og:url" content="https://www.dxcluster.net/ja.html">
+  <title>DXクラスターネットワーク アマチュアラジオスポッティング</title>
+  <link rel="canonical" href="https://www.dxcluster.net/ja.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/zh-hans.html">
+  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/es.html">
+  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/">
+  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/hi.html">
+  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/pt.html">
+  <link rel="alternate" hreflang="bn" href="https://www.dxcluster.net/bn.html">
+  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/pa.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/ru.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/ja.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/tr.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dxcluster.net/fr.html">
+  <link rel="alternate" hreflang="de" href="https://www.dxcluster.net/de.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.dxcluster.net/">
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li><a href="#overview">概要</a></li>
+          <li><a href="#network">仕組み</a></li>
+          <li><a href="protocol-ja.html">プロトコル</a></li>
+          <li><a href="#software">ソフトウェア</a></li>
+          <li><a class="nav-connect" href="#connect">接続 <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">言語 </span><span lang="ja">日本語</span></summary>
+        <ul>
+          <li><a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="es.html" lang="es" hreflang="es">Español</a></li>
+          <li><a href="index.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="hi.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+          <li><a href="pt.html" lang="pt" hreflang="pt">Português</a></li>
+          <li><a href="bn.html" lang="bn" hreflang="bn">বাংলা</a></li>
+          <li><a href="pa.html" lang="pa-Guru" hreflang="pa-Guru">ਪੰਜਾਬੀ</a></li>
+          <li><a href="ru.html" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="ja.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></li>
+          <li><a href="tr.html" lang="tr" hreflang="tr">Türkçe</a></li>
+          <li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero-layout">
+        <div>
+          <p class="eyebrow hero-eyebrow">世界のアマチュア無線</p>
+          <h1 id="page-title">DXクラスター <span>ネットワーク</span></h1>
+          <p class="hero-intro">どの局がオンエアしているか、どの周波数に合わせればよいか、そして一つの受信機で聞こえた信号が世界で共有されるDXスポットになる仕組みを紹介します。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#connect">ノードに接続する <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#software">ソフトウェアを見る <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <figure class="schematic">
+          <figcaption><span class="schematic-light" aria-hidden="true"></span> ネットワーク構成図</figcaption>
+          <div class="scope" role="img" aria-label="ラジオオペレータはクラスターノードにDXレポートを送信する。スキマーフィードはDXレポートも提供し，2つのピアノードがクラスターノードとDXレポートを交換します。">
+            <div class="scope-plot" aria-hidden="true">
+              <i class="scope-link link-operator"></i>
+              <i class="scope-link link-skimmer"></i>
+              <i class="scope-link link-peer-a"></i>
+              <i class="scope-link link-peer-b"></i>
+              <span class="scope-point point-operator"><span>運用者</span></span>
+              <span class="scope-point point-skimmer"><span>スキマーフィード</span></span>
+              <span class="scope-point point-peer-a"><span>接続先ノード A</span></span>
+              <span class="scope-point point-peer-b"><span>接続先ノード B</span></span>
+              <span class="scope-point point-center"><span>クラスターノード</span></span>
+            </div>
+          </div>
+          <div class="schematic-key" aria-hidden="true">
+            <span><i></i> スポットの発信元</span>
+            <span><i></i> クラスターノード</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="overview" class="section overview" aria-labelledby="overview-title">
+      <div class="container overview-layout">
+        <div>
+          <p class="eyebrow">概要</p>
+          <h2 id="overview-title">DXクラスターとは？</h2>
+          <p>アマチュア無線でDXとは遠距離通信を指します。DXスポットは、どの局がどの周波数で聞こえたかを伝える短い受信報告です。珍しいコールサインを探したり、DXペディションの動きを追ったり、ある地域に向けてバンドが開けたことを知ったりするのに役立ちます。</p>
+          <p>DXクラスターは、ノードと呼ばれる独立運用のサーバーが連携する世界規模のネットワークです。1980年代後半にDick Newell（AK1A）がパケット無線向けに最初のPacketClusterを開発しました。現在はインターネット経由の接続が主流ですが、アマチュアのパケット無線で接続できるノードもあります。</p>
+          <p class="source-line"><a href="https://www.dxcluster.info/" target="_blank" rel="noopener noreferrer">DX クラスターの歴史とリソース <span aria-hidden="true">↗</span></a></p>
+        </div>
+
+        <figure class="spot-card">
+          <figcaption><span class="terminal-icon" aria-hidden="true">&gt;_</span> DXスポットの読み方 <span class="sample-label">例</span></figcaption>
+          <div class="spot-output"><code>DX de <strong>G4ABC:</strong> <strong>14025.0</strong> <strong>3Y0J</strong> <strong>CW UP 2</strong> <strong>1427Z</strong></code></div>
+          <dl class="spot-fields">
+            <div><dt>G4ABC</dt><dd>場所を報告する駅の電話標識</dd></div>
+            <div><dt>14025.0</dt><dd>周波数は kHz で，ここは 14.025 MHz</dd></div>
+            <div><dt>3Y0J</dt><dd>駅の呼び出し信号が聞こえた</dd></div>
+            <div><dt>CW UP 2</dt><dd>モースコード，送信周波数より2kHz以上を聞く</dd></div>
+            <div><dt>1427Z</dt><dd>14時27分 UTC 時には祖族時間と呼ばれています</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
+    <section id="network" class="section section-tinted" aria-labelledby="network-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">ネットワーク</p>
+          <h2 id="network-title">DXスポットが届くまで</h2>
+          <p>報告は数秒以内に多くのノードでの操作者に届くことができます各ノードはどのレポートを受け入れ，転送し，表示するかを決定します。</p>
+        </div>
+
+        <ol class="flow-grid" role="list">
+          <li>
+            <h3>駅が聞こえる</h3>
+            <p>運行者は空中での呼び出し信号をコピーし，その周波数とオプションのコメントを提出する。自動受信機は送信を解読し，DXレポートを作成することもできます。</p>
+          </li>
+          <li>
+            <h3>節点が点を共有する</h3>
+            <p>受信ノードは，本地規則を適用し，適格なレポートを構成された同級者に送信する。ピアノードでは，フィルターや重複チェックで 各リンクが持つ内容を形作ることができます。</p>
+          </li>
+          <li>
+            <h3>オペレーターは報告を見る</h3>
+            <p>Telnet クライアント，ログインプログラム，ウェブダッシュボードが受け取るレポートを表示します。フィルターは，ソフトウェアによって，バンド，コールシグナルまたは報告ステーションの位置によってストリームを絞ることができます。</p>
+          </li>
+        </ol>
+
+        <div class="network-notes">
+          <article>
+            <h3>結び目同士の会話</h3>
+            <p>オペレーターは通常，読み取れる Telnet セッションを使用します。ピアリンクは，TCP/IPまたは一部のシステムでは，AX.25パケットラジオで構造化されたパケットクラスタープロトコルメッセージを交換します。<code>PC11</code>は，クラシックなDXレポートメッセージであり，<code>PC61</code>は拡張します。DXSpiderは <code>PC92</code> を使用してルーティング情報を共有します。Sysopsはピアリンクを調整し，ソフトウェアがサポートするプロトコルを設定します。</p>
+            <p class="source-line"><a href="protocol-ja.html">ノード間プロトコルの解説を読む <span aria-hidden="true">→</span></a></p>
+          </article>
+          <article>
+            <h3>自動スキマー受信機からの報告がどこから来るのか</h3>
+            <p>ソフトウェア受信機は，電話信号を自動的に解読し，周波数，時間，信号-ノイズ比などの観測を報告します。リバースビーコンネットワーク (RBN) はボランティア受信者から報告を集めていますRBNフィードを搭載するクラスターノードは，ヒトDXレポートとともに提供することができる。</p>
+            <p class="source-line"><a href="https://www.reversebeacon.net/pages/Telnet%2Bservers%2B30" target="_blank" rel="noopener noreferrer">リバースビーコンネットワークフィード <span aria-hidden="true">↗</span></a></p>
+          </article>
+        </div>
+        <p class="network-extra">ノードによって，最近のスポット履歴を検索し，太陽光と地磁気レポートを読み，他のオペレーターとの発表や直接メッセージ交換することもできます。</p>
+      </div>
+    </section>
+
+    <section id="software" class="section" aria-labelledby="software-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">ソフトウェア一覧</p>
+          <h2 id="software-title">ネットワークを支えるソフトウェア</h2>
+          <p>DXレポートを交換するサーバーを Node ソフトウェアが実行します受信機とフィードツールが自動レポートを提供し，クライアントやログインプログラムではオペレーターが利用できるようにします。</p>
+        </div>
+
+        <h3 id="node-software-title" class="subheading">クラスターノード用ソフトウェア</h3>
+        <p class="subheading-note">歴史的なプロジェクトを含む公に文書化されたノード実装。プロジェクトリンクは，利用可能な場合，ダウンロード，ソースコードまたはアーカイブされたドキュメントにつながります。</p>
+        <div class="table-frame">
+          <table class="software-table" aria-labelledby="node-software-title">
+            <thead>
+              <tr><th scope="col">ソフトウェア</th><th scope="col">プラットフォーム</th><th scope="col">について</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://dxspider.net/" target="_blank" rel="noopener noreferrer">DXSpider <span aria-hidden="true">↗</span></a><span class="table-credit">G1TLH</span></th>
+                <td>Linux, Windows</td>
+                <td>ディーク・コップマンによるオープンソースのPerl実装。インターネットとパケットラジオアクセス，ピアリンク，広範なDXレポートフィルタをサポートします。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://cccluster.info/" target="_blank" rel="noopener noreferrer">CC Cluster <span aria-hidden="true">↗</span></a><span class="table-credit">VE7CC</span></th>
+                <td>Windows</td>
+                <td>フィルタリング，ピアリンク，ユーザーアクセスなど同じプロジェクトで CC User デスクトップクライアントが配布されます。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.arcluster.org/" target="_blank" rel="noopener noreferrer">AR-Cluster <span aria-hidden="true">↗</span></a><span class="table-credit">AB5K</span></th>
+                <td>Windows</td>
+                <td>最初，テリー・ゲルデスによって開発され，マックス・ジョージが継続的に開発したNG7M.6.6 プロジェクトでは，相互運用性と管理ツールが更新されます。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.n2wq.com/node-operators/" target="_blank" rel="noopener noreferrer">GoCluster <span aria-hidden="true">↗</span></a><span class="table-credit">N2WQ</span></th>
+                <td>Linux, Windows</td>
+                <td>ピアと自動フィードを組み合わせるオープンソースのGoサーバーTelnetとウェブアクセスを提供し，DXSpiderとCC Clusterのピアリングをサポートします。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://github.com/AI3I/pyCluster" target="_blank" rel="noopener noreferrer">pyCluster <span aria-hidden="true">↗</span></a><span class="table-credit">AI3I</span></th>
+                <td>Linux</td>
+                <td>Telnet,公共のウェブインターフェイス，システムコンソール，SQLiteストレージ，DXSpider対応ノードリンクを備えたPythonサーバー</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.febo.com/packet/clx/clx.html" target="_blank" rel="noopener noreferrer">CLX <span aria-hidden="true">↗</span></a><span class="table-credit">DJ0ZY, DL6RAI</span></th>
+                <td>Linux</td>
+                <td>Franta BendlとBen Buettnerによって歴史的なパケットクラスター対応の実装</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.qsl.net/oh4ab/vanha/paketti/clusseman.html" target="_blank" rel="noopener noreferrer">Clusse <span aria-hidden="true">↗</span></a><span class="table-credit">OH7LZB</span></th>
+                <td>DOS</td>
+                <td>歴史的なフィンランドのパケット・ラジオクラスターサーバー ハイキ・ハニカインンによる 独自のコマンドセット。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://n1mmwp.hamdocs.com/appendices/dx-clusters/" target="_blank" rel="noopener noreferrer">DxNet <span aria-hidden="true">↗</span></a><span class="table-credit">F5MZN</span></th>
+                <td>DOS, Linux, Windows</td>
+                <td>オリヴィエ・ル・キャムによる歴史的なパケットクラスター対応サーバー，複数のオペレーティングシステムに公開された。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.dxcluster.info/" target="_blank" rel="noopener noreferrer">PacketCluster <span aria-hidden="true">↗</span></a><span class="table-credit">AK1A</span></th>
+                <td>DOS</td>
+                <td>ディック・ニューエルのオリジナルのパケット・ラジオクラスターソフトウェアそのDXレポートのフォーマットとコマンドは，その後の実装に影響を与えた。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://www.qsl.net/n2nl/K4FCG.HTM" target="_blank" rel="noopener noreferrer">WinCluster Lite <span aria-hidden="true">↗</span></a><span class="table-credit">KH2D</span></th>
+                <td>Windows</td>
+                <td>JIM Kehlerによる Windows クラスターパッケージ。 K4FCG のようなノードを実行するために使用された。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line directory-source"><a href="https://www.dxcluster.info/dxcsoft.htm" target="_blank" rel="noopener noreferrer">DXCluster.infoソフトウェアアーカイブ <span aria-hidden="true">↗</span></a></p>
+
+        <div class="software-grid">
+          <article class="software-card">
+            <h3>スキマーとデータツール</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://www.dxatlas.com/CwSkimmer/" target="_blank" rel="noopener noreferrer">CW Skimmer</a><span>複数のモース信号を同時に解読する</span></li>
+              <li><a href="https://www.dxatlas.com/SkimServer/" target="_blank" rel="noopener noreferrer">CW Skimmer Server</a><span>互換性のある受信機から多帯 CWスポットを供給する。</span></li>
+              <li><a href="https://www.dxatlas.com/RttySkimServ/" target="_blank" rel="noopener noreferrer">RTTY Skimmer Server</a><span>自動化されたラジオテレタイプスポットを生成する。</span></li>
+              <li><a href="https://github.com/HagaleTechnologies/manta" target="_blank" rel="noopener noreferrer">manta</a><span>RBN対応の出力を持つオープンソースのブロードバンドモルセスキーマー。</span></li>
+              <li><a href="https://github.com/alexranaldi/CWSL_DIGI" target="_blank" rel="noopener noreferrer">CWSL_DIGI</a><span>デジタル信号を解読し，RBN Aggregator に FT4 と FT8 のレポートを供給することができる。</span></li>
+              <li><a href="https://beta.reversebeacon.net/pages/Aggregator%2B34" target="_blank" rel="noopener noreferrer">RBN Aggregator</a><span>RBNにデコッダーレポートを収集し，フィルターし，アップロードします。</span></li>
+              <li><a href="https://www.dxcluster.info/dxcsoft.htm" target="_blank" rel="noopener noreferrer">WPXLOC.RAW</a><span>クラシッククラスターソフトウェアのコールシグナルプレフィックスと国参照データ</span></li>
+            </ul>
+          </article>
+          <article class="software-card">
+            <h3>デスクトップクライアントとログガー</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://cccluster.info/" target="_blank" rel="noopener noreferrer">CC User</a><span>グラフィックフィルターとログガー統合を持つWindowsクライアント</span></li>
+              <li><a href="https://www.w1hkj.org/flcluster-help/" target="_blank" rel="noopener noreferrer">flcluster</a><span>W1HKJからの専用テールネットクライアント</span></li>
+              <li><a href="https://www.dxlabsuite.com/spotcollector/" target="_blank" rel="noopener noreferrer">DXLab SpotCollector</a><span>複数のフィードから報告を収集しフィルターします</span></li>
+              <li><a href="https://n1mmwp.hamdocs.com/appendices/dx-clusters/" target="_blank" rel="noopener noreferrer">N1MM Logger+</a><span>クラスターフードバンドマップのコンテストログガー</span></li>
+              <li><a href="https://www.hamradiodeluxe.com/features/logbook/" target="_blank" rel="noopener noreferrer">Ham Radio Deluxe Logbook</a><span>クラスターディスプレイとコールシグナル検索とラジオチューニング</span></li>
+              <li><a href="https://www.log4om.com/" target="_blank" rel="noopener noreferrer">Log4OM</a> そして <a href="https://www.dogparksoftware.com/MacLoggerDX.html" target="_blank" rel="noopener noreferrer">MacLoggerDX</a><span>スポットディスプレイとリグ統合を持つ駅伐採器</span></li>
+            </ul>
+          </article>
+          <article class="software-card">
+            <h3>ウェブスポッティングとアラート</h3>
+            <ul class="software-list" role="list">
+              <li><a href="https://www.dxsummit.fi/" target="_blank" rel="noopener noreferrer">DX Summit</a><span>ブラウザベースのスポットフィードとスポット検索</span></li>
+              <li><a href="https://ws.dxwatch.com/" target="_blank" rel="noopener noreferrer">DXWatch</a><span>リアルスポット，スポット検索，統計</span></li>
+              <li><a href="https://holycluster.iarc.org/" target="_blank" rel="noopener noreferrer">The Holy Cluster</a><span>フィルター付きのブラウザベースのスポットディスプレイ</span></li>
+              <li><a href="https://hamalert.org/about" target="_blank" rel="noopener noreferrer">HamAlert</a><span>DX Cluster,RBNおよびその他のサービスからの一致点に関する通知</span></li>
+              <li><a href="https://dxdata.io/about/" target="_blank" rel="noopener noreferrer">DX Data</a><span>ウェブベースのスポットディスプレイと複数のフィードを持つログブック</span></li>
+              <li><a href="https://spothole.app/" target="_blank" rel="noopener noreferrer">Spothole</a><span>ウェブ表示とAPIのためのDXクラスターおよびアウトドアプログラムスポットを統合する。</span></li>
+            </ul>
+            <p class="source-line"><a href="https://www.dxcluster.info/WebDXCluster/webcluster.htm" target="_blank" rel="noopener noreferrer">より多くのウェブクラスター <span aria-hidden="true">↗</span></a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="connect" class="section connect" aria-labelledby="connect-title">
+      <div class="container connect-layout">
+        <div>
+          <p class="eyebrow">使い方</p>
+          <h2 id="connect-title">ノードに接続する</h2>
+          <ol class="connect-steps">
+            <li>ノードを選んでくださいTelnet ディレクトリでホスト名とポートを検索するブラウザを閲覧するには，DX Summitのような Web スポッティングサービスを開きます。</li>
+            <li>クライアントを用意するロガーや Telnet クライアントにホスト名とポートを入力します。ログインプロンプトで，自分の呼び出しサインを入力し，ノードの指示に従ってください。</li>
+            <li>スポットの確認と絞り込み。<code>show/dx</code> または <code>sh/dx</code> で最近のスポットを表示します。<code>help</code> でノードのコマンドを確認できます。スポットを投稿する前に登録が必要なノードもあります。</li>
+          </ol>
+          <div class="connect-actions">
+            <a class="button button-primary" href="https://www.dxcluster.info/telnet/" target="_blank" rel="noopener noreferrer">Telnetノードを探す <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://wiki.dxcluster.org/wiki/How_to_connect" target="_blank" rel="noopener noreferrer">DXSpider接続ガイド <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <aside class="quick-reference" aria-labelledby="reference-title">
+          <h3 id="reference-title">DXSpider 簡単な参照</h3>
+          <div class="command-example"><code>telnet dxc.hamserve.uk 7300</code></div>
+          <dl class="command-list">
+            <div><dt><code>show/dx</code></dt><dd>最近の場所をリストする</dd></div>
+            <div><dt><code>dx &lt;kHz&gt; &lt;call&gt; [comment]</code></dt><dd>空気観測をします</dd></div>
+            <div><dt><code>set/skimmer</code></dt><dd>ノードが運ぶ自動スキマー受信機からの報告を有効にする。</dd></div>
+            <div><dt><code>bye</code></dt><dd>接続を閉じる</dd></div>
+          </dl>
+          <p class="source-line"><a href="https://www.dxcluster.org/usermanual_en-12.html" target="_blank" rel="noopener noreferrer">DXSpider コマンド参照 <span aria-hidden="true">↗</span></a></p>
+        </aside>
+
+        <div class="operating-note">
+          <h3>放送とコンテストのエピケート</h3>
+          <p>呼び出し信号，周波数，およびすべての分割指示を電話または送信前に聴いて確認する。あなたが聞いたラジオ局に 関連したコメントを残してください。競う場合，あなたの入場カテゴリがクラスターやスキーマーの支援を許可しているかどうかを確認してください。 <a href="https://cqww.com/rules/" target="_blank" rel="noopener noreferrer">CQ WW規則 <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="サイトのポリシー">
+        <ul class="footer-links">
+          <li><a href="cookies-ja.html">Cookie</a></li>
+          <li><a href="privacy-ja.html">プライバシー</a></li>
+          <li><a href="terms-of-use-ja.html">利用規約</a></li>
+        </ul>
+      </nav>
+      <a class="back-to-top" href="#top">ページの先頭へ <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

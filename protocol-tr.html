@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Orijinal AK1A PC10PC51 kayıtlarını ve daha yeni PC61, PC92 ve PC93 uzantılarını kapsayan bir DX Cluster düğüm protokolü referansı.">
+  <meta name="theme-color" content="#101b2d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Protokol DX Cluster Ağı">
+  <meta property="og:description" content="DXSpider, CC Cluster, AR-Cluster ve diğer düğümler tarafından kullanılan orijinal PacketCluster eş protokolü ve uzantılar.">
+  <meta property="og:url" content="https://www.dxcluster.net/protocol-tr.html">
+  <title>Protokol DX Cluster Ağı</title>
+  <link rel="canonical" href="https://www.dxcluster.net/protocol-tr.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/protocol-zh-hans.html">
+  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/protocol-es.html">
+  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/protocol.html">
+  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/protocol-hi.html">
+  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/protocol-pt.html">
+  <link rel="alternate" hreflang="bn" href="https://www.dxcluster.net/protocol-bn.html">
+  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/protocol-pa.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/protocol-ru.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/protocol-ja.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/protocol-tr.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dxcluster.net/protocol-fr.html">
+  <link rel="alternate" hreflang="de" href="https://www.dxcluster.net/protocol-de.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.dxcluster.net/protocol.html">
+  <link rel="stylesheet" href="style.css">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="tr.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="Ana gezinme">
+        <ul class="nav-list">
+          <li><a href="tr.html#overview">Genel bakış</a></li>
+          <li><a href="tr.html#network">Nasıl çalışır</a></li>
+          <li><a href="protocol-tr.html" aria-current="page">Protokol</a></li>
+          <li><a href="tr.html#software">Yazılım</a></li>
+          <li><a class="nav-connect" href="tr.html#connect">Bağlan <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Dil </span><span lang="tr">Türkçe</span></summary>
+        <ul>
+          <li><a href="protocol-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+          <li><a href="protocol-es.html" lang="es" hreflang="es">Español</a></li>
+          <li><a href="protocol.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="protocol-hi.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+          <li><a href="protocol-pt.html" lang="pt" hreflang="pt">Português</a></li>
+          <li><a href="protocol-bn.html" lang="bn" hreflang="bn">বাংলা</a></li>
+          <li><a href="protocol-pa.html" lang="pa-Guru" hreflang="pa-Guru">ਪੰਜਾਬੀ</a></li>
+          <li><a href="protocol-ru.html" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="protocol-ja.html" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="protocol-tr.html" lang="tr" hreflang="tr" aria-current="page">Türkçe</a></li>
+          <li><a href="protocol-fr.html" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="protocol-de.html" lang="de" hreflang="de">Deutsch</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="hero protocol-hero">
+      <div class="container">
+        <p class="eyebrow hero-eyebrow">DX Kluster Teknik İpucu</p>
+        <h1>Protokol</h1>
+        <p class="hero-intro">Eş düğümlerin nasıl bağlantı kurduğunu, DX bildirimlerini nasıl paylaştığını ve rotaları nasıl tuttuğunu öğrenin. Kılavuz, AK1A’nın özgün PacketCluster kayıtlarından DXSpider’ın PC9x uzantılarına kadar uzanır.</p>
+      </div>
+    </header>
+
+    <div class="container protocol-layout">
+      <nav class="protocol-contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">Bu sayfada</h2>
+        <ul>
+          <li><a href="#packetcluster">Özgün PacketCluster</a>
+            <ul>
+              <li><a href="#framing">Çerçeveleme ve alan gösterimi</a></li>
+              <li><a href="#classic-link">Bağlantı kurulumu ve yönlendirme</a></li>
+              <li><a href="#classic-records">PC10–PC51 kayıt başvurusu</a></li>
+            </ul>
+          </li>
+          <li><a href="#extensions">Protokol uzantıları</a>
+            <ul>
+              <li><a href="#pc61">PC61 DX bildirimleri</a></li>
+              <li><a href="#pc9x">PC9x sıralaması ve başlatma</a></li>
+              <li><a href="#pc92">PC92 topolojisi</a></li>
+              <li><a href="#pc93">PC93 mesajlaşması</a></li>
+              <li><a href="#other-extensions">Diğer kayıtlar ve uyumluluk</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="protocol-article">
+        <section class="protocol-section" aria-labelledby="packetcluster">
+          <p class="eyebrow">Özgün protokol</p>
+          <h2 id="packetcluster">AK1A’nın PacketCluster yazılımı</h2>
+          <p class="protocol-lead">Dick Newell, AK1A, PC protokolünü paket radyo üzerinden bağlanan düğümler için tasarladı. Metin kayıtları, farklı küme uygulamaları arasında DX bildirimlerinin paylaşılmasında ortak temel olmaya devam eder. Özgün konferans, posta, veri tabanı ve yönetim işlevlerinin hangilerinin desteklendiği uygulamaya göre değişir.</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">CLX kılavuzunda saklanan orijinal PaketKluster eklentisi <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="framing">Çerçeveleme ve alan gösterimi</h3>
+          <ul class="protocol-list">
+            <li>Kayıt sınırı. Klasik kayıt ASCII <code>PC</code> ve iki rakamla başlar. Özgün paket bağlantısında her paket, satır başı karakteriyle (<code>CR</code>, bayt <code>0x0D</code>) sonlandırılan bir kayıt taşır. TCP’de tek bir okuma kısmi bir kayıt veya birden çok kayıt içerebilir. Bağlantının satır sonlarını, kullanılıyorsa <code>CRLF</code> dâhil, tanıyın. Telnet anlaşmasını kayıt içeriğinden ayrı işleyin.</li>
+            <li>Alan sınırı. Bir ayırıcı sembolü (<code>^</code>, bayt <code>0x5E</code>) alanları ayırır. Kayıtlar genellikle hat içinde <code>^</code> veya <code>^~</code> ile sona erer. <code>^^</code>, ayırıcı semboller arasında boş bir alan vardır. <code>^ ^</code>&#x27;nin tek bir alanı var. Çıplak bir tilde, mevcut uygulamalardaki DX raporları yorumunun bir parçası olabilir, bu nedenle konum önemli.</li>
+            <li>Zaman ve frekans. Spot frekansı kHz&#x27;de, genellikle eski bağlantılardaki bir onluk ile. Ortalık zaman damgaları genellikle UTC&#x27;de <code>DD-Mon-YYYY</code> ve <code>HHMMZ</code> kullanır. DXSpider, <code>␠7-Dec-2026</code>&#x27;de olduğu gibi bir rakamlı günlere bir lider alanı ekler. <code>␠</code> bir ASCII alanını temsil eder. Güneş kayıtları, <code>00</code>&#x27;den <code>23</code> UTC&#x27;ye bir tarih ve bir saat taşıyor. Bir düğüm çağrı işareti, <code>GB7AAA-2</code> gibi bir SSID içerebilir.</li>
+            <li>Aşağıdaki formatları okuyun. Kablo düzenlemelerindeki isimler değerleri temsil eder. Braces grup tekrarlanan yuvalar, kare brackets seçmeli parçaları işaret eder ve bir ellipsis önceki grubu tekrar etmek anlamına gelir. Bu işaretler, gönderilen kayıtlarda hiç bulunmaz. <code>hop</code>, <code>H</code> olarak yazılır ve ardından onluk bir sayı vardır.</li>
+          </ul>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Miras çerçeveleri ve gözlemlenen tel biçimleri <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-link">Bağlantı kurulumu ve yönlendirme</h3>
+          <p>Uzay yöneticileri, ortağın çağrı işaretini, protokolünü ve bağlantı yolunu yapılandırır. TCP/Telnet bağlantısında arama düğümünün bir çağrı işaretini ve şifreyi tamamlaması gerekebilir. Alıcı sunucu, seansı bir eş olarak tanımalıdır. Normal bir kullanıcı girişinde kluster istekleri ve renderli DX raporları verilir.</p>
+          <p>Bu alıcı yönetilen değişimde, <code>GB7AAA-2</code> bağlantıyı açar ve <code>N0XYZ-1</code> onu alır. Oklar ve <code>CR</code> işaretçileri örneği not eder.</p>
+          <figure class="wire-example">
+            <figcaption>Klasik başlatma ve başlangıçtan sonra bir ping</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^PacketCluster^5457^~        [CR]
+GB7AAA-2 → N0XYZ-1   PC19^1^GB7AAA-2^0^5457^H5^      [CR]
+GB7AAA-2 → N0XYZ-1   PC16^GB7AAA-2^G4ABC - 1^H5^     [CR]
+GB7AAA-2 → N0XYZ-1   PC20^                            [CR]
+N0XYZ-1 → GB7AAA-2   PC19^1^N0XYZ-1^0^5457^H5^       [CR]
+N0XYZ-1 → GB7AAA-2   PC22^                            [CR]
+GB7AAA-2 → N0XYZ-1   PC51^N0XYZ-1^GB7AAA-2^1^        [CR]
+N0XYZ-1 → GB7AAA-2   PC51^GB7AAA-2^N0XYZ-1^0^        [CR]</code></pre>
+          </figure>
+          <p><code>PC18</code> başlatmayı talep eder ve alıcının yazılımını veya uyumluluk sürümünü belirler. Arayan, paylaşılabileceği yapılandırmayı gönderir ve <code>PC20</code> ile fazını kapatır. Alıcı konfigürasyonunu ve <code>PC22</code>&#x27;i gönderir. Bannerler, ek kayıtlar ve değişen topoloji miktarı yazılım ve bağlantı politikası ile değişir. <code>PC51</code>, daha sonra kullanıcı sayısından bağımsız olarak erişilebilirliği test edebilir.</p>
+          <p><code>PC11</code> gibi yayın kayıtları uygun bağlantılara yayılır. Bir relay normalde raporun orijinal raporlama istasyonunu ve düğmesini bırakır, giriş bağlantısını dışlar ve kalan ağ hop sayısını azaltır. Geriye kalan bir dizi sıfır ağ atlaması daha fazla yayın erişimi vermez. Dizler aynı zamanda kopyaları veya mesaj türüne göre filtreleyebilir. Konuşma, posta veya ping gibi yönlendirilmiş trafik, belirtilen hedefe giden mevcut bir yoldan izler. Erken protokol, her düğümün ulaşılabilir istasyonların görünümünü ilan etti ve en iyi şekilde bir bağlantı ağacı ile çalıştı. Çoklu yollar eski veya çelişkili duyuruları yaydığında, iki düğüm üçüncü bir düğümün zaten erişilebilir olup olmadığı konusunda anlaşmazlık oluşturabilir.</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-3.html" target="_blank" rel="noopener noreferrer">CLX yayın, hop ve bağlantı kuralları <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-records">PC10–PC51 kayıt başvurusu</h3>
+          <p>Bu tablolar, orijinal olarak yayımlanan eklemdeki 42 kayıt numarasının hepsini kapsar. Bu eklem ve daha sonraki uygulamalar birbirinden farklı olduğunda, düzenler etiketlenir. <code>to-node</code> ve <code>from-node</code> adresli kayıtlarda bu kayıtların hedefi ve kaynağını belirler. Cevaplar genellikle onları tersine çevirir.</p>
+
+          <h4 id="classic-spots">Yerler, güneş raporları ve tarih</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-spots">
+              <thead><tr><th scope="col">Kayıt</th><th scope="col">İletim biçimi ve anlamı</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC11</code> Canlı DX</th><td><code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>DXSpider tarafından belgelenmiş ve kullanılan sipariş. AK1A ekleminin izleri <code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>comment^<wbr>date^<wbr>utc^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>Rapor istasyonu DX&#x27;yi işitti. Başlangıç düğümü raporunu kabul etti ve DX raporları diğer düğümleri geçtikçe aynı kalır.</td></tr>
+                <tr><th scope="row"><code>PC23</code> WWV</th><td><code class="wire-format">PC23^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>origin-node^<wbr>hop^~</code>Güneş akışı ve jeomanyetik göstergeleri, ardından bir metin tahmin ve onu bildiren istasyon ve düğüm.</td></tr>
+                <tr><th scope="row"><code>PC25</code> Birleştirme talebi</th><td><code class="wire-format">PC25^<wbr>to-node^<wbr>from-node^<wbr>dx-count^<wbr>wwv-count^</code>Bir ortağından son DX ve WWV kayıtlarının belirtilen sayısını iste. Bir sıfır sayım sınıfı atlıyor. Bir düğüm, bu değişimi kayıp bir bağlantıdan sonra boşlukları doldurmak için kullanabilir.</td></tr>
+                <tr><th scope="row"><code>PC26</code> DX tarihi</th><td><code class="wire-format">PC26^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>node^~</code>Tarihi bir DX kaydı. Orijinal eklem, son bölgeyi destinasyon istasyonu olarak adlandırıyor. DXSpider, <code>^node^ ^~</code>&#x27;yi bu boşluktan sonra rezerve edilmiş bir alanla bitiren bir formu kabul eder ve birleşme işleyicisi talepciyi oraya koyar. Birleştirme ve eşcinsel konuşma bağlamında yorumlayın.</td></tr>
+                <tr><th scope="row"><code>PC27</code> WWV tarihi</th><td><code class="wire-format">PC27^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>node^~</code>Bir tarihi WWV kaydı. Orijinal eklem, son yuvası hedef olarak adlandırır. DXSpider&#x27;in oluşturduğu cevap, orada talepciyi kullanır ve <code>PC26</code> ile aynı uzay alanını ekler.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="wire-example">
+            <figcaption>Aynı DX karşılama raporu geldi ve gönderildi</figcaption>
+            <pre tabindex="0"><code>PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H5^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H4^~</code></pre>
+          </figure>
+
+          <h4 id="classic-routing">Topoloji, varlık ve bağlantı durumu</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-routing">
+              <thead><tr><th scope="col">Kayıt</th><th scope="col">İletim biçimi ve anlamı</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC16</code> Kullanıcı Ekle</th><td><code class="wire-format">PC16^<wbr>host-node^<wbr>{user conference here}^<wbr>…^<wbr>hop^</code>Ev sahibi üzerinde bir veya daha fazla kullanıcının reklamını yapar. Her tuple, üç boşluk ayrılığı değerleri olan tek bir ayırıcı sembol alanıdır. Konferans <code>*</code> için konferans veya <code>-</code> için başka. Varlık burada <code>1</code> veya uzakta <code>0</code>.</td></tr>
+                <tr><th scope="row"><code>PC17</code> Kullanıcı sil</th><td><code class="wire-format">PC17^<wbr>user^<wbr>host-node^<wbr>hop^</code>Kullanıcının bu düğümle bağlılığını geri alır. Bazı özetler ilk iki etiketi değiştirir. AK1A eklentisi ve DXSpider jeneratörü her ikisi de kullanıcıyı öncelikle belirler.</td></tr>
+                <tr><th scope="row"><code>PC18</code> Başvuru başlangıcı</th><td><code class="wire-format">PC18^<wbr>software-description^<wbr>compat-version^~</code>Başlatma başlıyor. Açıklama ücretsiz metindir. Sayısal versiyon uyumluluğu gösterir. Daha sonraki pankartlar yetenek belirtilerini taşıyabilir ve çıplak bir ayırıcı sembolüyle sona erebilir.</td></tr>
+                <tr><th scope="row"><code>PC19</code> düğüm ekle</th><td><code class="wire-format">PC19^<wbr>{here^<wbr>node^<wbr>talk-flag^<wbr>compat-version}^<wbr>…^<wbr>hop^</code>Ulaşılabilir düğümleri ilan ediyor. Her düğüm dört ayırıcı simgesi ile ayrılmış alan tüketir. Her düğüm için dört alanı tekrarlayın ve sonunda tek bir hop alanı koyun.</td></tr>
+                <tr><th scope="row"><code>PC20</code> Başlangıç bitti.</th><td><code class="wire-format">PC20^</code>Yukarıda gösterilen değişimde aramacının başlangıç yapılandırmasının sonunu işaretler.</td></tr>
+                <tr><th scope="row"><code>PC21</code> düğüm sil</th><td><code class="wire-format">PC21^<wbr>node^<wbr>reason^<wbr>hop^</code>İsimlendirilmiş düğmeye giden bir rota çekilir. Sebep alanı mesaj.</td></tr>
+                <tr><th scope="row"><code>PC22</code> Yapıldı</th><td><code class="wire-format">PC22^</code>Alıcının başlangıç yapılandırmasının sonunu işaretler ve yukarıda gösterilen değişimi tamamlar.</td></tr>
+                <tr><th scope="row"><code>PC24</code> Varlık</th><td><code class="wire-format">PC24^<wbr>user^<wbr>here^<wbr>hop^</code><code>1</code> veya <code>0</code>&#x27;e bir kullanıcı s burada bayrağı düğümden çıkarmadan değiştirir.</td></tr>
+                <tr><th scope="row"><code>PC38</code> Diz listesi</th><td><code class="wire-format">PC38^<wbr>node1,node2,…^~</code>Bazı başlatma işlemlerinde kullanılan bağlantılı düğümler listesi. Orijinal eklem, virüslerle ayrılmış bir alan gösterir. DXSpider ayrıca aramaları ayırıcı sembollerle birleştiren bir jeneratöre sahiptir.</td></tr>
+                <tr><th scope="row"><code>PC39</code> Bağlantıyı kes</th><td><code class="wire-format">PC39^<wbr>node^<wbr>reason^</code>DXSpider &#x27;ın jeneratörü bir hop alanı ekleyebilir.</td></tr>
+                <tr><th scope="row"><code>PC50</code> Kullanıcı sayısı</th><td><code class="wire-format">PC50^<wbr>node^<wbr>users^<wbr>hop^</code>Uzayın yerel kullanıcı sayısını ilan eder ve bazı uygulamalarda periyodik canlılık sinyali olarak hizmet eder. Hesaplarda arama işaretleri yoktur.</td></tr>
+                <tr><th scope="row"><code>PC51</code> Ping</th><td><code class="wire-format">PC51^<wbr>to-node^<wbr>from-node^<wbr>flag^</code><code>1</code> bir cevap istiyor. <code>0</code>, düğüm çağrıları ile cevap. Bir düğüm doğrudan bağlantılı veya yönlendirilmiş bir hedefe bir ping gönderebilir.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-messaging">Konuşma, duyuru ve konferans</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-messaging">
+              <thead><tr><th scope="col">Kayıt</th><th scope="col">İletim biçimi ve anlamı</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC10</code> Konuş .</th><td><code class="wire-format">PC10^<wbr>sender^<wbr>target-or-via^<wbr>text^<wbr>bell^<wbr>recipient-slot^<wbr>origin-node^~</code>Doğrudan konuşma için, ilk hedef alıcıdır ve daha sonraki alıcı boşluğu boştur, tipik olarak bir boşluk. Bir via düğüm ile, ilk hedef o düğümdür ve sonraki yuva son alıcıdır. Eklem, <code>1</code> veya <code>0</code>&#x27;i belgeliyor. DXSpider <code>*</code>&#x27;i bu yuvada yayıyor.</td></tr>
+                <tr><th scope="row"><code>PC12</code> Haber ver .</th><td><code class="wire-format">PC12^<wbr>sender^<wbr>destination^<wbr>text^<wbr>sysop-flag^<wbr>origin-node^<wbr>wx-flag^<wbr>hop^~</code><code>*</code>, duyuruyu yer olarak yayınlar. Bir düğüm çağrı işareti yönlendiriyor. DXSpider, Sysop ilanları için Sysop bayrağında <code>*</code>, sıradan ilanlar için bir alan ve Hava trafiği için Hava Bayrağında <code>1</code> kullanır.</td></tr>
+                <tr><th scope="row"><code>PC13</code> Konferansa katılın</th><td><code class="wire-format">PC13^<wbr>user^<wbr>hop^</code>Ad kullanıcısının orijinal konferans sohbet moduna girdiğini ilan eder.</td></tr>
+                <tr><th scope="row"><code>PC14</code> Konferansı terk et</th><td><code class="wire-format">PC14^<wbr>user^<wbr>hop^</code>Aynı kullanıcının konferans sohbet modundan çıktığını ilan ediyor.</td></tr>
+                <tr><th scope="row"><code>PC15</code> Konferans metni</th><td><code class="wire-format">PC15^<wbr>sender^<wbr>text^<wbr>hop^</code>Konferans katılımcıları için bir mesaj taşıyor. Modern grup sohbetleri genellikle farklı bir mesaj türünü kullanır.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-mail">Posta, haberler ve dosya transferleri</h4>
+          <p>Kaynak, <code>PC28</code> ile transfer açar. Destinasyon, <code>PC30</code>&#x27;de bir akış numarası belirler. Kaynak bu akışta <code>PC29</code> çizgileri gönderir ve uygulanmanın blok boyutuna göre <code>PC31</code> onaylarını verir. <code>PC32</code> vücudu sona erdirir, <code>PC33</code> tamamlanmayı onaylar ve <code>PC42</code> nakliyeyi iptal edebilir. Akış numarası bu değişime aittir, yani düğüm çift ve yön önemli.</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-mail">
+              <thead><tr><th scope="col">Kayıt</th><th scope="col">İletim biçimi ve anlamı</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC28</code> Konu</th><td><code class="wire-format">PC28^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>sender^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^~</code>Mesaj aktarımını öneriyor. <code>1</code> özel posta işaretler ve <code>0</code> DXSpider&#x27;de bir bulletin işaretler. DXSpider başlığı konu sonrasında BBS, blok satırı sayımı, geri dönüş reçeti bayrağı ile düğüm ve köken düğüm boşlukları yoluyla, bu sırada uzatır.</td></tr>
+                <tr><th scope="row"><code>PC29</code> Metin satırı</th><td><code class="wire-format">PC29^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>text^~</code>Bir ceset çizgisini hedefe taşıyor. Boş bir çizgi tek bir boşlukla temsil edilebilir.</td></tr>
+                <tr><th scope="row"><code>PC30</code> Konu ACK</th><td><code class="wire-format">PC30^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Başlığı kabul eder ve gönderen kişiye cevap olarak akış numarasını verir.</td></tr>
+                <tr><th scope="row"><code>PC31</code> Metin ACK</th><td><code class="wire-format">PC31^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Blok çizgilerini tanır ve gönderenin devam etmesine izin verir.</td></tr>
+                <tr><th scope="row"><code>PC32</code> Son metin</th><td><code class="wire-format">PC32^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Gönderenin cesedi göndermeyi bitirdiğini belirtir.</td></tr>
+                <tr><th scope="row"><code>PC33</code> Son ACK</th><td><code class="wire-format">PC33^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Son onayı gönderen kişiye iade eder.</td></tr>
+                <tr><th scope="row"><code>PC40</code> Dosya öne</th><td><code class="wire-format">PC40^<wbr>to-node^<wbr>from-node^<wbr>filename^<wbr>bulletin-flag^<wbr>lines^</code>Adıyla bir dosya aktarımı açar. Bayrak, bülten kullanımını gösterir. DXSpider jeneratörü son yuvada bir çizgi blok boyutunu kullanır.</td></tr>
+                <tr><th scope="row"><code>PC42</code> Abort</th><td><code class="wire-format">PC42^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Bulunduğu ilerleyen transfer sona erer.</td></tr>
+                <tr><th scope="row"><code>PC43</code> Dış posta</th><td><code class="wire-format">PC43^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^<wbr>line-count^~</code>Asıl dış posta konusu kaydı. Belgelemiş düzeninde bireysel göndericiler eklenir. CLX ve DXSpider bu tarihsel posta biçimi için destek bırakıyor.</td></tr>
+                <tr><th scope="row"><code>PC49</code> Bilgisi sil</th><td><code class="wire-format">PC49^<wbr>sender^<wbr>subject^<wbr>hop^~</code>Bulletin için silinme talebini dağıtır. İzin verme ve gönderme kuralları düğümlere göre değişir.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-services">Uzaktan hizmetler ve kullanıcı verileri</h4>
+          <p>Bu kayıtlar bir düğüm adresini veya kullanıcı bilgilerini dağıtır. Destek seçeneğidir. Uzak komut erişim ve veritabanı güncelleştirmeleri alıcı sysop s yapılandırmasına bağlıdır.</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-services">
+              <thead><tr><th scope="col">Kayıt</th><th scope="col">İletim biçimi ve anlamı</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC34</code> Komutanlık</th><td><code class="wire-format">PC34^<wbr>to-node^<wbr>from-node^<wbr>command^~</code>Yetkili bir uzaktan komut çalıştırmak için mirasçı talebi.</td></tr>
+                <tr><th scope="row"><code>PC35</code> Komut Cevapı</th><td><code class="wire-format">PC35^<wbr>to-node^<wbr>from-node^<wbr>output^~</code>İsteyen düğmeye komut çıkışını gönderir.</td></tr>
+                <tr><th scope="row"><code>PC36</code> Göster komut</th><td><code class="wire-format">PC36^<wbr>to-node^<wbr>from-node^<wbr>show-command^~</code>Uzak görüntüleme veya sorgu isteniyor. DXSpider, <code>PC34</code> ile aynı işlemci aracılığıyla gönderir.</td></tr>
+                <tr><th scope="row"><code>PC37</code> Veri tabanı eylemleri</th><td><code class="wire-format">PC37^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>command^~</code>Orijinal ekleme, bir veritabanı güncelleme ile ilişkili bir komut olarak etiketlenir. Daha sonraki bir özet, akıştan önce ek bir kullanıcı gösterir. Bu düzeni bir versiyon özel olarak gör.</td></tr>
+                <tr><th scope="row"><code>PC41</code> Kullanıcı bilgileri</th><td><code class="wire-format">PC41^<wbr>user^<wbr>type^<wbr>value^<wbr>hop^~</code>Bir çağrı işaretinin bir özelliğini yayınlar. DXSpider, <code>1</code> türlerini isim olarak, <code>2</code>&#x27;yi QTH olarak, <code>3</code>&#x27;yi genişlik ve uzunluk olarak, <code>4</code>&#x27;yi ev düğümü olarak ve <code>5</code>&#x27;yi ağ konumlandırıcısı olarak yorumlar.</td></tr>
+                <tr><th scope="row"><code>PC44</code> Veritaban sorgulaması</th><td><code class="wire-format">PC44^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>database^<wbr>key^<wbr>user^</code>İsimlendirilmiş kullanıcının adına, yeterlilik belgesi tarafından belirlenen veritabanında bir anahtar talep eder.</td></tr>
+                <tr><th scope="row"><code>PC45</code> Arama sonucu</th><td><code class="wire-format">PC45^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>result^~</code>Arama akışı için verileri gönderir. Şu anki DXSpider jeneratörü çizgiyi çıplak bir ayırıcı sembolüyle bitirir.</td></tr>
+                <tr><th scope="row"><code>PC46</code> Sorgu tamamlandı</th><td><code class="wire-format">PC46^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Akım için sonuçların sonunu işaretler.</td></tr>
+                <tr><th scope="row"><code>PC47</code> Veritabanı güncelleme</th><td><code class="wire-format">PC47^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>database^<wbr>key^<wbr>stream^<wbr>type^</code>Orijinal veritabanı güncelleme kaydı. Son tür yuvası AK1A ekleminde bulunur ve DXSpider&#x27;in tarihsel özetinden çıkarılır.</td></tr>
+                <tr><th scope="row"><code>PC48</code> Kullanıcı veritabanı</th><td><code class="wire-format">PC48^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>qualifier^<wbr>key^<wbr>user^</code>Kullanıcı veritabanı işlevi için <code>PC44</code> ile aynı alan sırasını kullanır. Orijinal eklemde bir güncelleme yazıyor. Daha sonra yapılan belgelere göre bu bir talep.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">AK1A kayıt listesi ve CLX destek matrisi <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">DXSpider kayıt jeneratörleri <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXMsg.pm" target="_blank" rel="noopener noreferrer">DXSpider posta durum makinesi <span aria-hidden="true">↗</span></a></p>
+        </section>
+
+        <section class="protocol-section" aria-labelledby="extensions">
+          <p class="eyebrow">Sonraki protokol uzantıları</p>
+          <h2 id="extensions">Genişletilmiş DX bildirimleri ve PC9x yönlendirmesi</h2>
+          <p class="protocol-lead">CC Cluster, DX bildirimlerine adres bilgisi ekledi. DXSpider, kaynağa dayalı yönlendirme ile doğrudan mesajlar, duyurular ve sohbet için ortak bir biçim getirdi. Modern düğümler bu özellikleri bağlantı başına müzakere edebilir ve eski düğümlerle klasik kayıt alışverişini sürdürebilir.</p>
+
+          <h3 id="pc61">PC61 DX bildirimleri</h3>
+          <p>Lee Sawkins, VE7CC, <code>PC61</code>&#x27;yi tanıttı. Geniş çapta kullanılmakta olan <code>PC11</code> alan sıralamasını takip eder ve kaynak noktası çağrı işareti ile kalan ağ hop sayısı arasında kaynaklanan raporlama istasyonunun IP adresini ekler. Adres IPv4 veya IPv6 olabilir. Bazı revizyonlar ve relaylar boş bir adres yuvasını kabul ederken, onaylama ve gönderme kuralları farklıdır. Raporlama istasyonunun adresi, kaynak sisteminin bir iddiasıdır. TCP paydaş adresi sadece doğrudan bağlantıyı tanımlar. PC61, daha fazla kırıklıklı rakamlı bir frekansı taşıyabilir. DXSpider Mojo&#x27;nun yerel biçimlendirici hala bir onluk yeri yayar, bu nedenle alım hassasiyeti bir düğümün ürettiği hassasiyetten farklı olabilir.</p>
+          <figure class="wire-example">
+            <figcaption>Güçlü bir bağlantıda PC61 ve eski bir bağlantıda PC11</figcaption>
+            <pre tabindex="0"><code>PC61^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^192.0.2.17^H4^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H3^</code></pre>
+          </figure>
+          <p>Bu DXSpider tarzı düşüşte, relay adresi çıkarır ve kalan ağ hoplarının azaldığı <code>PC11</code> kullanır. Yaratılan satır sonu uygulamaya göre değişebilir. Bir gözlem için her iki biçimi de alan bir düğüm, mümkünse adres taşıyan versiyonu saklarken bir kopyasını bastırabilir. Örnekte yer alan adres belgeler için tasarruf edilmiştir.</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">PC61 ve PC9x protokol notları <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProt.pm" target="_blank" rel="noopener noreferrer">DXSpider nokta gönderimi <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc9x">PC9x sıralaması ve başlatma</h3>
+          <p>Routing ve mesajlaşma çerçeveleri, kaynak çağrı işaretinden ve bir dizi zaman damgasından başlar. Tam sayı bölümü, <code>0</code>&#x27;den <code>86399</code>&#x27;ye kadar gece yarısı UTC&#x27;den sonraki saniyelerdir. Aynı kaynak bir saniye içinde birkaç kayıt çıkarırsa, <code>.01</code> ve <code>.02</code> gibi artışlı süfiksler eklenir. Mevcut DXSpider, <code>PC92</code> topolojisini ve en fazla iki eksi rakamlı koruyucu kimlikleri doğruluyor. Tarihsel belgelere göre daha genel bir kısımlı sekans vardır. Gece yarısında, sıra karşılaştırması kapanır. Uzumlar kendi UTC saatleriyle karşılaştırarak inanılmaz, eski veya tekrarlanan kayıtları reddetmektedir.</p>
+          <p>Bir düğüm sırayı ve köken durumunu çoğaltır, bu nedenle ağın içindeki iki yol aynı olay kimliğini taşır. Uygulanabilir transit yayınları, orijinal çağrı işaretini, zaman damgasını ve yararlı yükünü korur ve bir hop kaybeder. Bu kombinasyon, ağın sürekli olarak bir reklamı yeniden işlemeyi gerektirmeden gereksiz bağlantıları taşımasına olanak tanır. Yönlendirilmiş konuşmalar seçilen bir rota kullanabilir. PC11 ve PC61, kendi DX raporları zaman damgasını ve ikili kullanımını koruyorlar.</p>
+          <figure class="wire-example">
+            <figcaption>Yayınlanan eş izlerine dayalı Illustrative DXSpider başlatma</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^DXSpider Version: 1.57 Build: 569 pc9x^5457^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320^A^^5N0XYZ-1^H99^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320.01^K^5GB7AAA-2:5457:569^1^1^H99^
+GB7AAA-2 → N0XYZ-1   PC20^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320^A^^5GB7AAA-2^H99^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320.01^K^5N0XYZ-1:5457:569^1^0^H99^
+N0XYZ-1 → GB7AAA-2   PC22^</code></pre>
+          </figure>
+          <p>Alıcı <code>PC18</code>&#x27;de yetenek ilan ediyor. Bu DXSpider akışında, yapılandırılmış eşlerden geçerli bir başlangıç <code>PC92</code>, o oturum için modern yönlendirmeyi onaylar. <code>PC20</code> ve <code>PC22</code> yine de başlangıç sınırlamalarıdır. Eşcinsel ayarlar PC9x&#x27;i devre dışı bırakabilir ve DXSpider gerekli eşcinsel trafiğin yok olduğu zaman eski tarzı yönlendirmeyi seçebilir. İşleşme modunu teşhis ederken tamamlanan değişimi ve sonraki çerçeveleri kontrol edin.</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">DXSpider başlatma izini belgeledi <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">Geçerli sıralama ve el sıkışması mantığı <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc92">PC92 topolojisi ve koruyucu mesajlar</h3>
+          <p>Her modern düğüm, doğrudan komşu ve kullanıcıların kendi görüşünü oluşturur. Doğrudan bağlı bir klassik eş için üyelik taşıyabilir. Diğer düğümler uygun reklamları iletebilir ve her raporun kökenini koruyarak yönlendirme görüntülerine birleştirirler.</p>
+
+          <h4 id="pc92-actions">PC92 alt türleri ve alan sırası</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="pc92-actions">
+              <thead><tr><th scope="col">Alt tip</th><th scope="col">İletim biçimi ve anlamı</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>A</code> Ekle</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>A^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>Konu için listelenen eklemleri ekleyin veya yenileyin. Atılan nesneler mevcut üyelik içinde kalır.</td></tr>
+                <tr><th scope="row"><code>C</code> Anlık fotoğraf</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>C^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>İlan edilen üyelik için tam yapılandırma. Alıcı eklemeleri ve çekilmeleri önceki anlık görüntüyü karşılaştırır. Bir mevcut yerel DXSpider C, relay yuvasını boş bırakır ve nesneler listesini köken düğümü ile başlar.</td></tr>
+                <tr><th scope="row"><code>D</code> Sil</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>D^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>Belirtilen eklemleri geri alır. Diğer kaynaklar hala bu nesnelere giden yolları ilan edebilir. Mevcut DXSpider aynı zamanda sadece relay D&#x27;yi bu klasik relayın kökeninden çekilmesi olarak yorumlayabilir.</td></tr>
+                <tr><th scope="row"><code>K</code> Koruyucu</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>K^<wbr>node-object^<wbr>node-count^<wbr>user-count[^<wbr>address][^<wbr>build-id]^<wbr>hop^</code>Canlılığı yeniliyor ve sayıları ve seçmeli yazılım metadatalarını sağlıyor. Kodu nesnesi uyumluluk sürümü ve yapı numarası içerebilir. Ayrı adres ve yapılandırma kimliği boşlukları seçmeli. Build kimliği ve adresi yokken, adres boşluğu boş tutun.</td></tr>
+                <tr><th scope="row"><code>F</code> Bul</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>F^<wbr>requester^<wbr>target^<wbr>hop^</code>DXSpider&#x27;in yol bulma isteği. Uygulamalar ve revizyonlar arasında destek farklıdır.</td></tr>
+                <tr><th scope="row"><code>R</code> Cevap bul</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>R^<wbr>recipient^<wbr>target^<wbr>route-flag^<wbr>ping-ms^<wbr>hop^</code>DXSpider &#x27;ın yöneticisi, bir doğrudan eklemeyi (<code>1</code>) başka bir düğümden (<code>2</code>) bir rota ile ayırt eder.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Relay yuvası ve düğüm veya kullanıcı nesneleri</h4>
+          <p><code>A</code>, <code>C</code> ve <code>D</code> için, alt tipten hemen sonra alan relay için ayrılmıştır. Boş relay, iki ardılı ayırıcı sembol olarak görünür ve kökenin konu olduğu anlamına gelir. Farklı bir relay ile, köken dizisi kimliğine sahiptir ve relay, üyeliğinin tanımlandığı subjektur. Daha eski yakalamalar, bu rezervasyon alanında kökenini tekrarlayabilir. <code>K</code>&#x27;de alt tipten sonra ilk alan açık düğüm nesnesi ve iki sayım boşluğu onu takip eder.</p>
+          <p>Bir nesne üç bayrak kodlayan bir rakam ile başlar. Ekle <code>1</code> Burada, <code>2</code> geleneksel bir dış düğüm için ve <code>4</code> Bir düğüm için. Böylece <code>1G4ABC</code> mevcut bir kullanıcıdır, <code>4N0XYZ-1</code> burada bit açık olan bir düğümdür, <code>5N0XYZ-1</code> mevcut bir düğümdür ve <code>7W1XYZ-3</code> mevcut geleneksel bir düğümdür. Çağırma işaretinin, ayırıcı olmadan parçanın arkasında olması gerekir. Seçenekli metadata bir kolon izliyor.</p>
+          <p>DXSpider A/C/D kayıtlarında, bir nesne bir versiyon, bir adres veya her ikisini taşıyabilir. Mevcut dekodör ayrıca tarihsel sürüm / yapı kombinasyonlarını da kabul eder. Örneğin, <code>7W1XYZ-3:5457</code> versiyon metadata ekler ve <code>1G4ABC:192.0.2.17</code> bir IPv4 adresi içerir. Embedded IPv6, adresin normalde sütunları kullandığı virüsleri kullanır. <code>2001,db8,,17</code>&#x27;yi <code>2001:db8::17</code>&#x27;ye dekode eder. <code>PC61</code> ve <code>PC92 K</code>&#x27;deki ayrı adres alanları normal IP adresi notasyonu kullanır.</p>
+          <figure class="wire-example">
+            <figcaption>Doğal anlık görüntüleri, kullanıcı değişiklikleri, klasik eşcinsel anlık görüntülere ve koruyucu mesajlara</figcaption>
+            <pre tabindex="0"><code>PC92^GB7AAA-2^52321^C^^5GB7AAA-2:5457^5N0XYZ-1^1G4ABC:2001,db8,,17^H99^
+PC92^GB7AAA-2^52322^A^^1G4DEF^H99^
+PC92^GB7AAA-2^52323^D^^1G4ABC^H99^
+PC92^GB7AAA-2^52324^C^7W1XYZ-3:5457^1K1XYZ^H99^
+PC92^GB7AAA-2^52325^K^5GB7AAA-2:5457:940^2^1^^mojo/example^H99^</code></pre>
+          </figure>
+          <p>İlk satır verir. <code>GB7AAA-2</code>Kendi fotoğrafı. Sonraki ikisi <code>G4DEF</code> ekler ve <code>G4ABC</code>&#x27;i çıkarır. Dördüncüsü, klasik bir bağlantı yoluyla ulaşan <code>W1XYZ-3</code> adlı farklı bir konuyu anlatıyor. Son tutıcı iki düğüm ve bir kullanıcı raporlar. Kullanıcı sayımından sonra bitişik ayırıcı sembolleri ayrı adresi boş bırakır.</p>
+          <p><code>C</code> kayıtları kayıp değişiklikleri uyumlandırır ve <code>K</code> kayıtları anlık görüntüleri arasında varlık ve sayıları taşır. Stajel durum, yazılım ve yapılandırmaya göre yaşlanır. Örneğin, gözden geçirilmiş DXSpider Mojo kaynağı, her dört saatte bir defa özgün anlık fotoğrafları, bağlantı başlatıldıktan sonra daha kısa bir güncelleme ile ve her saatte canlı tutarak programlar. Aralıklar yerel ayarlardır. Klasik bir bağlantı sınırında, desteklenen miras düğümleri ve kullanıcı kayıtları PC92&#x27;ye çevrilebilir veya eski tarz duyurularına yeniden projekte edilebilir. Klasik bir akranın uzak düğümler hakkında öğrendiği görüş, doğrudan bağlarından daha zayıf bir kanıttır.</p>
+          <p class="source-line"><a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">PC92 jeneratörleri ve alan düzenleri <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">PC92 çözümü ve topoloji işlemi <span aria-hidden="true">↗</span></a> · <a href="https://wiki.dxcluster.org/wiki/DXSpider_Variables_Reference" target="_blank" rel="noopener noreferrer">DXSpider zamanlama değişkenleri <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc93">PC93 konuşma, duyuru ve sohbet</h3>
+          <code class="wire-format">PC93^<wbr>origin^<wbr>id^<wbr>destination^<wbr>sender^<wbr>via^<wbr>text[^<wbr>original-node][^<wbr>sender-ip]^<wbr>hop^</code>
+          <p><code>origin</code> ve <code>id</code>, PC9x zarfını tanımlar. Destinasyon teslimatı belirler. Bir yönlendirilebilir çağrı işaretinin yönlendirilmiş konuşması olur. <code>*</code> genel bir duyuru, <code>SYSOP</code> düğüm yöneticilerini hedef alır ve <code>WX</code> hava durumu gösterir. <code>#9000</code> gibi grup isimleri sohbet tanımlama. Bir sohbet metni, <code>#1</code>&#x27;den <code>#999</code>&#x27;ye kadar bir seri ve bir boşluk ile başlayabilir ve alıcıların tekrarlanan metni ayırt etmelerine yardımcı olur. DXSpider, <code>*</code>&#x27;i sınırsız bir değer olarak kabul eder. Via alanı desteklenen durumlarda bir düğüm veya yerel yönlendirme kısıtlaması taşıyabilir.</p>
+          <p>Yayınlanan PC93 notlarında <code>%5E</code>, metinde bir ayırıcı sembolü için belirtilmiştir. Değerlendirilen Mojo jeneratörleri <code>~</code>, bu yüzden iletişimi yaparken eşlerin kodlamasını koruyun. Seçimsel orijinal düğüm, geçit tarafından üretilen zarfın arkasındaki miras kaynakını tanımlar ve seçimsel IP göndericini tanımlar. IP kendi başına sağlanırsa, orijinal düğüm boşluğu boş bırakın. IPv4 normal notasyonda görünür. IPv6 yönetimi uygulamaya göre değişir. Gözden geçirilmiş Mojo kaynağında jeneratör ilk kolon karakterini bir virgül ile değiştirirken, alıcı alanı IP adresi olarak kontrol eder, bu nedenle bazı eşler arasında adres metadataları kaybolabilir.</p>
+          <p>Bir eş arkadaş, mesajı kendi kullanıcılarına iletir, modern çerçeveyi öne sürer veya <code>PC10</code> sohbetine ve <code>PC12</code> duyurularına klasik bağlantılardaki uygun mesajları çevirebilir. Bu çeviriler daha yeni metadataları atlatabilir.</p>
+          <figure class="wire-example">
+            <figcaption>Yönlendirilmiş konuşma, ünvanla yayın ve grup sohbet</figcaption>
+            <pre tabindex="0"><code>PC93^GB7AAA-2^52330^K1XYZ^G4ABC^*^Are you on 20m?^H99^
+PC93^GB7AAA-2^52331^*^G4ABC^*^Club net at 1800Z^^192.0.2.17^H99^
+PC93^GB7AAA-2^52332^#9000^G4ABC^*^#27 Good evening^H99^</code></pre>
+          </figure>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Yayınlanan PC93 tanımları <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">Mojo PC93 jeneratörü <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="other-extensions">Diğer kayıtlar ve uygulama farklılıkları</h3>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="other-extensions">
+              <thead><tr><th scope="col">Kayıt</th><th scope="col">İletim biçimi ve anlamı</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC73</code> WCY</th><td><code class="wire-format">PC73^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>expected-k^<wbr>sunspots^<wbr>solar-activity^<wbr>geomagnetic-field^<wbr>aurora^<wbr>reporter^<wbr>origin-node^<wbr>hop^</code>Genişletilmiş yayılma ilanı. WWV kaydı ile karşılaştırıldığında beklenen K, güneş lekelerinin sayısı ve ayrı güneş aktivitesi, jeomanyetik alan ve ışın alanları içerir.</td></tr>
+                <tr><th scope="row"><code>PC75</code> Açıklama</th><td>DXSpider &#x27;ın yöneticisi ilk payload alanını hedef olarak kullanır ve kaydı aktarır. Bu davranış tek başına taşınabilir bir payload düzenlemesini oluşturmaz.</td></tr>
+                <tr><th scope="row"><code>PC84</code> / <code>PC85</code> CLX komutları</th><td><code class="wire-format">PC84^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>command^~<br>PC85^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>output^~</code>CLX uzaktan komuta sorusu ve yanıt. Kullanıcı yuvası, iki düğüm kimliği dışında operatörü tanımlar. Bunlar orijinal AK1A aralığı dışında daha sonraki CLX kayıtları.</td></tr>
+                <tr><th scope="row"><code>PC91</code> Ortalık varianti</th><td><code class="wire-format">PC91^<wbr>origin^<wbr>id^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>address^<wbr>hop^~</code>DXSpider&#x27;in zaman damgası DX raporları jeneratörü vardır ve <code>91</code>&#x27;i bannerinde reklamlayabilir. Değerlendirilen Mojo kaynağında normal DX rapor gönderme dalı devre dışı bırakıldı. İşbirliği DX raporları trafik hala <code>PC11</code> veya <code>PC61</code> kullanıyor.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="protocol-list">
+            <li>DXSpider. Bir rekabetçi için PC9x pazarlık ediyor. Modern seanslar topoloji için PC92 ve sıradan DX raporları raporlarıyla birlikte mesajlaşma için PC93 kullanır. Miras yaşıtları hala bağlantı yapılandırmasına tabi klasik çerçeveleri değiştirebilir.</li>
+            <li>CC Kluster. PC61&#x27;den kaynaklanan ve ayrıca belgelenmiş birlikte çalışabilme testlerinde modern yönlendirme alışverişlerine sahiptir. Bir CC Cluster seansı, DXSpider&#x27;ın alıcı tarafından yönetilen el sıkışmasından farklı olabilir. <code>CC11</code> ve <code>CC61</code>, CC Kullanıcı Kılavuzu&#x27;nda tanımlanan genişletilmiş müşteriye yönelik biçimlerdir.</li>
+            <li>AR-Cluster 6.6. DXSpider ve CC Cluster için PCxx/PC9x eşdeğer modunu sunar. İki uygun şekilde yapılandırılmış ARC6.6 eşdeşi aynı zamanda PC9x&#x27;i ARC6&#x27;nin kendi çerçevesinden müzakere edebilir. Klasik ARC6 yapılandırmaları ARX&#x27;i kullanabilir ve ARC4&#x27;in kendi uyumluluk yolu vardır.</li>
+            <li>GoCluster. Belgeler PC92 A/C/D/K ve özel DXSpider ve CC Cluster el sıkışması profilleri. Belgeleme alanı klasik topoloji köprülerinin bir alt kümesini kapsar. Özellik ve başlangıç desteği, benzer uygulama ve sürümle karşılaştırılmalıdır.</li>
+          </ul>
+          <p class="source-line"><a href="https://www.g4ifb.com/CC_User_Manual.pdf#page=8" target="_blank" rel="noopener noreferrer">CC Kullanıcı tel biçimi genel bakış <span aria-hidden="true">↗</span></a> · <a href="https://www.arcluster.org/sysop-guide/" target="_blank" rel="noopener noreferrer">AR-Cluster eşdeğer modları <span aria-hidden="true">↗</span></a> · <a href="https://github.com/N2WQ/GoCluster/blob/main/peer/README.md" target="_blank" rel="noopener noreferrer">GoCluster eşdeğerleme referansı <span aria-hidden="true">↗</span></a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="tr.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="Site politikaları">
+        <ul class="footer-links">
+          <li><a href="cookies-tr.html">Çerezler</a></li>
+          <li><a href="privacy-tr.html">Gizlilik</a></li>
+          <li><a href="terms-of-use-tr.html">Kullanım koşulları</a></li>
+        </ul>
+      </nav>
+      <a class="back-to-top" href="#top">Yukarı dön <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
