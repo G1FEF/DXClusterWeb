@@ -18,18 +18,22 @@ $fields = $contact['fields'];
   <link rel="canonical" href="https://www.dxcluster.net/about.php">
   <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/about-zh-hans.php">
-  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/about-es.php">
-  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/about.php">
-  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/about-hi.php">
-  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/about-pt.php">
   <link rel="alternate" hreflang="bn" href="https://www.dxcluster.net/about-bn.php">
-  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/about-pa.php">
-  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/about-ru.php">
-  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/about-ja.php">
-  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/about-tr.php">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/about-zh-hans.php">
+  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/about.php">
+  <link rel="alternate" hreflang="fi" href="https://www.dxcluster.net/about-fi.php">
   <link rel="alternate" hreflang="fr" href="https://www.dxcluster.net/about-fr.php">
   <link rel="alternate" hreflang="de" href="https://www.dxcluster.net/about-de.php">
+  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/about-hi.php">
+  <link rel="alternate" hreflang="it" href="https://www.dxcluster.net/about-it.php">
+  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/about-ja.php">
+  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/about-pt.php">
+  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/about-pa.php">
+  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/about-ru.php">
+  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/about-es.php">
+  <link rel="alternate" hreflang="sv" href="https://www.dxcluster.net/about-sv.php">
+  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/about-tr.php">
+  <link rel="alternate" hreflang="uk" href="https://www.dxcluster.net/about-uk.php">
   <link rel="alternate" hreflang="x-default" href="https://www.dxcluster.net/about.php">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DXCluster.net">
@@ -66,18 +70,22 @@ $fields = $contact['fields'];
       <details class="language-picker">
         <summary><span class="visually-hidden">Language </span><img src="flags/gb.png" alt="" width="20" height="14"> <span lang="en">English</span></summary>
         <ul>
-          <li><a href="about-zh-hans.php" lang="zh-Hans" hreflang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <span>简体中文</span></a></li>
-          <li><a href="about-es.php" lang="es" hreflang="es"><img src="flags/es.png" alt="" width="20" height="14"> <span>Español</span></a></li>
-          <li><a href="about.php" lang="en" hreflang="en" aria-current="page"><img src="flags/gb.png" alt="" width="20" height="14"> <span>English</span></a></li>
-          <li><a href="about-hi.php" lang="hi" hreflang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <span>हिन्दी</span></a></li>
-          <li><a href="about-pt.php" lang="pt" hreflang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <span>Português</span></a></li>
           <li><a href="about-bn.php" lang="bn" hreflang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <span>বাংলা</span></a></li>
-          <li><a href="about-pa.php" lang="pa-Guru" hreflang="pa-Guru"><img src="flags/in.png" alt="" width="20" height="14"> <span>ਪੰਜਾਬੀ</span></a></li>
-          <li><a href="about-ru.php" lang="ru" hreflang="ru"><img src="flags/ru.png" alt="" width="20" height="14"> <span>Русский</span></a></li>
-          <li><a href="about-ja.php" lang="ja" hreflang="ja"><img src="flags/jp.png" alt="" width="20" height="14"> <span>日本語</span></a></li>
-          <li><a href="about-tr.php" lang="tr" hreflang="tr"><img src="flags/tr.png" alt="" width="20" height="14"> <span>Türkçe</span></a></li>
+          <li><a href="about-zh-hans.php" lang="zh-Hans" hreflang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <span>简体中文</span></a></li>
+          <li><a href="about.php" lang="en" hreflang="en" aria-current="page"><img src="flags/gb.png" alt="" width="20" height="14"> <span>English</span></a></li>
+          <li><a href="about-fi.php" lang="fi" hreflang="fi"><img src="flags/fi.png" alt="" width="20" height="14"> <span>Suomi</span></a></li>
           <li><a href="about-fr.php" lang="fr" hreflang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <span>Français</span></a></li>
           <li><a href="about-de.php" lang="de" hreflang="de"><img src="flags/de.png" alt="" width="20" height="14"> <span>Deutsch</span></a></li>
+          <li><a href="about-hi.php" lang="hi" hreflang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <span>हिन्दी</span></a></li>
+          <li><a href="about-it.php" lang="it" hreflang="it"><img src="flags/it.png" alt="" width="20" height="14"> <span>Italiano</span></a></li>
+          <li><a href="about-ja.php" lang="ja" hreflang="ja"><img src="flags/jp.png" alt="" width="20" height="14"> <span>日本語</span></a></li>
+          <li><a href="about-pt.php" lang="pt" hreflang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <span>Português</span></a></li>
+          <li><a href="about-pa.php" lang="pa-Guru" hreflang="pa-Guru"><img src="flags/in.png" alt="" width="20" height="14"> <span>ਪੰਜਾਬੀ</span></a></li>
+          <li><a href="about-ru.php" lang="ru" hreflang="ru"><img src="flags/ru.png" alt="" width="20" height="14"> <span>Русский</span></a></li>
+          <li><a href="about-es.php" lang="es" hreflang="es"><img src="flags/es.png" alt="" width="20" height="14"> <span>Español</span></a></li>
+          <li><a href="about-sv.php" lang="sv" hreflang="sv"><img src="flags/se.png" alt="" width="20" height="14"> <span>Svenska</span></a></li>
+          <li><a href="about-tr.php" lang="tr" hreflang="tr"><img src="flags/tr.png" alt="" width="20" height="14"> <span>Türkçe</span></a></li>
+          <li><a href="about-uk.php" lang="uk" hreflang="uk"><img src="flags/ua.png" alt="" width="20" height="14"> <span>Українська</span></a></li>
         </ul>
       </details>
     </div>

@@ -11,7 +11,7 @@ python3 translations/build.py
 php -S 127.0.0.1:8000
 ```
 
-Open the [local home page](http://127.0.0.1:8000/) or the [local About page](http://127.0.0.1:8000/about.php). The build uses Python’s standard library and generates 72 pages in 12 languages plus `sitemap.xml`. The generated files are committed so the web host can serve them directly.
+Open the [local home page](http://127.0.0.1:8000/) or the [local About page](http://127.0.0.1:8000/about.php). The build uses Python’s standard library and generates 96 pages in 16 languages plus `sitemap.xml`. The generated files are committed so the web host can serve them directly.
 
 Edit the [page templates](translations/templates/), [English text](translations/messages.json), or [translation catalogs](translations/locales/), then regenerate the site and commit the resulting changes. Shared styles are in [style.css](style.css). See the [translation guide](translations/README.md) for filename conventions and how to preserve placeholders.
 

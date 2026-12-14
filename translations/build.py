@@ -6,6 +6,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+from typing import NamedTuple
 
 
 SOURCE = Path(__file__).resolve().parent
@@ -13,19 +14,33 @@ SITE = SOURCE.parent
 ORIGIN = "https://www.dxcluster.net/"
 SITE_NAME = "DXCluster.net"
 SOCIAL_IMAGE = ORIGIN + "social-preview.png"
+
+
+class Language(NamedTuple):
+    english_name: str
+    slug: str
+    native_name: str
+    menu_label: str
+    flag_country: str
+
+
 LANGUAGES = {
-    "zh-Hans": ("zh-hans", "简体中文", "语言", "cn"),
-    "es": ("es", "Español", "Idioma", "es"),
-    "en": ("en", "English", "Language", "gb"),
-    "hi": ("hi", "हिन्दी", "भाषा", "in"),
-    "pt": ("pt", "Português", "Idioma", "br"),
-    "bn": ("bn", "বাংলা", "ভাষা", "bd"),
-    "pa-Guru": ("pa", "ਪੰਜਾਬੀ", "ਭਾਸ਼ਾ", "in"),
-    "ru": ("ru", "Русский", "Язык", "ru"),
-    "ja": ("ja", "日本語", "言語", "jp"),
-    "tr": ("tr", "Türkçe", "Dil", "tr"),
-    "fr": ("fr", "Français", "Langue", "fr"),
-    "de": ("de", "Deutsch", "Sprache", "de"),
+    "bn": Language("Bengali", "bn", "বাংলা", "ভাষা", "bd"),
+    "zh-Hans": Language("Chinese (Simplified)", "zh-hans", "简体中文", "语言", "cn"),
+    "en": Language("English", "en", "English", "Language", "gb"),
+    "fi": Language("Finnish", "fi", "Suomi", "Kieli", "fi"),
+    "fr": Language("French", "fr", "Français", "Langue", "fr"),
+    "de": Language("German", "de", "Deutsch", "Sprache", "de"),
+    "hi": Language("Hindi", "hi", "हिन्दी", "भाषा", "in"),
+    "it": Language("Italian", "it", "Italiano", "Lingua", "it"),
+    "ja": Language("Japanese", "ja", "日本語", "言語", "jp"),
+    "pt": Language("Portuguese", "pt", "Português", "Idioma", "br"),
+    "pa-Guru": Language("Punjabi", "pa", "ਪੰਜਾਬੀ", "ਭਾਸ਼ਾ", "in"),
+    "ru": Language("Russian", "ru", "Русский", "Язык", "ru"),
+    "es": Language("Spanish", "es", "Español", "Idioma", "es"),
+    "sv": Language("Swedish", "sv", "Svenska", "Språk", "se"),
+    "tr": Language("Turkish", "tr", "Türkçe", "Dil", "tr"),
+    "uk": Language("Ukrainian", "uk", "Українська", "Мова", "ua"),
 }
 POLICY_SECTIONS = {
     "cookies": ("language", "contact", "choices"),
@@ -44,7 +59,7 @@ def page_path(page, language, *, canonical=False):
     extension = "php" if page == "about" else "html"
     if language == "en":
         return "" if canonical and page == "index" else f"{page}.{extension}"
-    slug = LANGUAGES[language][0]
+    slug = LANGUAGES[language].slug
     return f"{slug}.html" if page == "index" else f"{page}-{slug}.{extension}"
 
 
@@ -78,7 +93,7 @@ def search_metadata(page, language, catalog):
         "title": title,
         "description": social_description,
         "url": canonical,
-        "locale": f"{language.split('-')[0]}_{LANGUAGES[language][3].upper()}",
+        "locale": f"{language.split('-')[0]}_{LANGUAGES[language].flag_country.upper()}",
         "image": SOCIAL_IMAGE,
         "image:type": "image/png",
         "image:width": "1200",
@@ -156,18 +171,19 @@ def flag_image(country):
 
 
 def language_picker(page, language):
-    _, current, label, country = LANGUAGES[language]
+    current = LANGUAGES[language]
     lines = [
         '<details class="language-picker">',
-        f'  <summary><span class="visually-hidden">{escape(label)} </span>'
-        f'{flag_image(country)} <span lang="{language}">{escape(current)}</span></summary>',
+        f'  <summary><span class="visually-hidden">{escape(current.menu_label)} </span>'
+        f'{flag_image(current.flag_country)} <span lang="{language}">{escape(current.native_name)}</span></summary>',
         "  <ul>",
     ]
-    for choice, (_, label, _, country) in LANGUAGES.items():
+    for choice in sorted(LANGUAGES, key=lambda code: LANGUAGES[code].english_name):
+        option = LANGUAGES[choice]
         active = ' aria-current="page"' if choice == language else ""
         lines.append(
             f'    <li><a href="{page_path(page, choice)}" lang="{choice}" hreflang="{choice}"{active}>'
-            f'{flag_image(country)} <span>{escape(label)}</span></a></li>'
+            f'{flag_image(option.flag_country)} <span>{escape(option.native_name)}</span></a></li>'
         )
     lines.extend(["  </ul>", "</details>"])
     return "\n      ".join(lines)

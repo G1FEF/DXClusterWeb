@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>Protokolla · DX Cluster -verkko</title>
+  <meta name="description" content="DX Cluster -solmuprotokollan kenttäkohtainen ohje, joka kattaa alkuperäiset AK1A:n PC10–PC51-tietueet sekä uudemmat PC61-, PC92- ja PC93-laajennukset.">
+  <link rel="canonical" href="https://www.dxcluster.net/protocol-fi.html">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="bn" href="https://www.dxcluster.net/protocol-bn.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/protocol-zh-hans.html">
+  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/protocol.html">
+  <link rel="alternate" hreflang="fi" href="https://www.dxcluster.net/protocol-fi.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dxcluster.net/protocol-fr.html">
+  <link rel="alternate" hreflang="de" href="https://www.dxcluster.net/protocol-de.html">
+  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/protocol-hi.html">
+  <link rel="alternate" hreflang="it" href="https://www.dxcluster.net/protocol-it.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/protocol-ja.html">
+  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/protocol-pt.html">
+  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/protocol-pa.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/protocol-ru.html">
+  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/protocol-es.html">
+  <link rel="alternate" hreflang="sv" href="https://www.dxcluster.net/protocol-sv.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/protocol-tr.html">
+  <link rel="alternate" hreflang="uk" href="https://www.dxcluster.net/protocol-uk.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.dxcluster.net/protocol.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DXCluster.net">
+  <meta property="og:title" content="Protokolla · DX Cluster -verkko">
+  <meta property="og:description" content="Alkuperäinen PacketCluster-vertaisprotokolla ja DXSpiderin, CC Clusterin, AR-Clusterin ja muiden solmujen laajennukset.">
+  <meta property="og:url" content="https://www.dxcluster.net/protocol-fi.html">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:image" content="https://www.dxcluster.net/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DXCluster.net">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.dxcluster.net/protocol-fi.html#webpage", "url": "https://www.dxcluster.net/protocol-fi.html", "name": "Protokolla · DX Cluster -verkko", "description": "DX Cluster -solmuprotokollan kenttäkohtainen ohje, joka kattaa alkuperäiset AK1A:n PC10–PC51-tietueet sekä uudemmat PC61-, PC92- ja PC93-laajennukset.", "inLanguage": "fi", "isPartOf": {"@id": "https://www.dxcluster.net/#website"}, "mainEntity": {"@type": "TechArticle", "headline": "Protokolla · DX Cluster -verkko", "description": "DX Cluster -solmuprotokollan kenttäkohtainen ohje, joka kattaa alkuperäiset AK1A:n PC10–PC51-tietueet sekä uudemmat PC61-, PC92- ja PC93-laajennukset.", "inLanguage": "fi", "mainEntityOfPage": {"@id": "https://www.dxcluster.net/protocol-fi.html#webpage"}}}]}</script>
+  <link rel="stylesheet" href="style.css?v=957c2d90e218">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="fi.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="Päävalikko">
+        <ul class="nav-list">
+          <li><a href="fi.html#overview">Yleiskatsaus</a></li>
+          <li><a href="fi.html#network">Toimintaperiaate</a></li>
+          <li><a href="protocol-fi.html" aria-current="page">Protokolla</a></li>
+          <li><a href="fi.html#software">Ohjelmistot</a></li>
+          <li><a class="nav-connect" href="fi.html#connect">Yhdistä <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Kieli </span><img src="flags/fi.png" alt="" width="20" height="14"> <span lang="fi">Suomi</span></summary>
+        <ul>
+          <li><a href="protocol-bn.html" lang="bn" hreflang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <span>বাংলা</span></a></li>
+          <li><a href="protocol-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <span>简体中文</span></a></li>
+          <li><a href="protocol.html" lang="en" hreflang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <span>English</span></a></li>
+          <li><a href="protocol-fi.html" lang="fi" hreflang="fi" aria-current="page"><img src="flags/fi.png" alt="" width="20" height="14"> <span>Suomi</span></a></li>
+          <li><a href="protocol-fr.html" lang="fr" hreflang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <span>Français</span></a></li>
+          <li><a href="protocol-de.html" lang="de" hreflang="de"><img src="flags/de.png" alt="" width="20" height="14"> <span>Deutsch</span></a></li>
+          <li><a href="protocol-hi.html" lang="hi" hreflang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <span>हिन्दी</span></a></li>
+          <li><a href="protocol-it.html" lang="it" hreflang="it"><img src="flags/it.png" alt="" width="20" height="14"> <span>Italiano</span></a></li>
+          <li><a href="protocol-ja.html" lang="ja" hreflang="ja"><img src="flags/jp.png" alt="" width="20" height="14"> <span>日本語</span></a></li>
+          <li><a href="protocol-pt.html" lang="pt" hreflang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <span>Português</span></a></li>
+          <li><a href="protocol-pa.html" lang="pa-Guru" hreflang="pa-Guru"><img src="flags/in.png" alt="" width="20" height="14"> <span>ਪੰਜਾਬੀ</span></a></li>
+          <li><a href="protocol-ru.html" lang="ru" hreflang="ru"><img src="flags/ru.png" alt="" width="20" height="14"> <span>Русский</span></a></li>
+          <li><a href="protocol-es.html" lang="es" hreflang="es"><img src="flags/es.png" alt="" width="20" height="14"> <span>Español</span></a></li>
+          <li><a href="protocol-sv.html" lang="sv" hreflang="sv"><img src="flags/se.png" alt="" width="20" height="14"> <span>Svenska</span></a></li>
+          <li><a href="protocol-tr.html" lang="tr" hreflang="tr"><img src="flags/tr.png" alt="" width="20" height="14"> <span>Türkçe</span></a></li>
+          <li><a href="protocol-uk.html" lang="uk" hreflang="uk"><img src="flags/ua.png" alt="" width="20" height="14"> <span>Українська</span></a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="hero protocol-hero">
+      <div class="container">
+        <p class="eyebrow hero-eyebrow">DX Clusterin tekninen ohje</p>
+        <h1>Protokolla</h1>
+        <p class="hero-intro">Miten vertaissolmut muodostavat yhteyden, vaihtavat spotteja ja seuraavat reittejä alkuperäisistä AK1A PacketCluster -tietueista DXSpiderin PC9x-laajennuksiin.</p>
+      </div>
+    </header>
+
+    <div class="container protocol-layout">
+      <nav class="protocol-contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">Tällä sivulla</h2>
+        <ul>
+          <li><a href="#packetcluster">Alkuperäinen PacketCluster</a>
+            <ul>
+              <li><a href="#framing">Tietuerajat ja kenttämerkinnät</a></li>
+              <li><a href="#classic-link">Linkin muodostaminen ja välitys</a></li>
+              <li><a href="#classic-records">PC10–PC51-tietueiden ohje</a></li>
+            </ul>
+          </li>
+          <li><a href="#extensions">Protokollalaajennukset</a>
+            <ul>
+              <li><a href="#pc61">PC61-spottiraportit</a></li>
+              <li><a href="#pc9x">PC9x-järjestys ja käynnistys</a></li>
+              <li><a href="#pc92">PC92-topologia</a></li>
+              <li><a href="#pc93">PC93-viestit</a></li>
+              <li><a href="#other-extensions">Muut tietueet ja yhteensopivuus</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="protocol-article">
+        <section class="protocol-section" aria-labelledby="packetcluster">
+          <p class="eyebrow">Alkuperäinen protokolla</p>
+          <h2 id="packetcluster">AK1A PacketCluster</h2>
+          <p class="protocol-lead">Dick Newell, AK1A, suunnitteli PC-protokollan pakettiradiolla yhdistetyille solmuille. Sen tekstitietueet ovat yhä eri toteutusten yhteinen perusta spottien vaihdolle. Kukin toteutus tukee omaa osajoukkoaan alkuperäisistä konferenssi-, posti-, tietokanta- ja ylläpitotoiminnoista.</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">Alkuperäinen PacketCluster-liite CLX-ohjeessa <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="framing">Tietuerajat ja kenttämerkinnät</h3>
+          <ul class="protocol-list">
+            <li>Tietueen raja. Vanha tietue alkaa ASCII-merkeillä <code>PC</code> ja kahdella numerolla. Alkuperäinen pakettilinkki lähettää yhden tietueen paketissa, rivin lopussa vaununpalautus (<code>CR</code>, tavu <code>0x0D</code>). TCP-luku voi sisältää osan tietueesta tai useita tietueita. Noudata linkin rivinpäätteitä, tarvittaessa myös <code>CRLF</code>. Pidä Telnet-neuvottelu tietueen sisällön ulkopuolella.</li>
+            <li>Kentän raja. Kenttiä erottaa sirkumfleksi (<code>^</code>, tavu <code>0x5E</code>). Tietueen lopussa on usein ennen rivinpäätettä <code>^</code> tai <code>^~</code>. Muodossa <code>^^</code> merkkien välinen kenttä on tyhjä. Muodossa <code>^ ^</code> siinä on yksi välilyönti. Pelkkä tilde voi nykytoteutuksissa kuulua spotin kommenttiin, joten sen sijainnilla on merkitystä.</li>
+            <li>Aika ja taajuus. Spottitaajuus ilmoitetaan kilohertseinä, vanhoissa linkeissä yleensä yhden desimaalin tarkkuudella. Spotin UTC-aikaleimoissa käytetään tavallisesti muotoja <code>DD-Mon-YYYY</code> ja <code>HHMMZ</code>. DXSpider täydentää yksinumeroisen päivän välilyönnillä, kuten muodossa <code>␠7-Dec-2026</code>, jossa <code>␠</code> kuvaa ASCII-välilyöntiä. Aurinkotietueessa on päivämäärä ja UTC-tunti väliltä <code>00</code>–<code>23</code>. Solmun kutsumerkki voi sisältää SSID:n, kuten <code>GB7AAA-2</code>.</li>
+            <li>Alla olevien muotojen lukeminen. Siirtomuodoissa nimet tarkoittavat kenttien arvoja. Aaltosulkeet ryhmittelevät toistuvat kentät, hakasulkeet merkitsevät valinnaisia osia ja kolme pistettä toistaa edeltävän ryhmän. Näitä merkintöjä ei lähetetä tietueessa. <code>hop</code> kirjoitetaan muodossa <code>H</code>, jota seuraa kymmenjärjestelmän luku.</li>
+          </ul>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Vanhat tietuerajat ja havaitut siirtomuodot <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-link">Linkin muodostaminen ja välitys</h3>
+          <p>Ylläpitäjät määrittävät vastapuolen kutsumerkin, protokollan ja yhteysreitin. TCP/Telnet-linkin avaava solmu voi joutua antamaan kutsumerkin ja salasanan. Vastaanottavan palvelimen on tunnistettava istunto vertaissolmun yhteydeksi. Tavallinen käyttäjä saa klusterin komentokehotteen ja luettavan spottinäkymän.</p>
+          <p>Tässä vastaanottajan ohjaamassa vaihdossa <code>GB7AAA-2</code> avaa yhteyden ja <code>N0XYZ-1</code> vastaanottaa sen. Nuolet ja merkinnät <code>CR</code> selittävät esimerkkiä.</p>
+          <figure class="wire-example">
+            <figcaption>Klassinen käynnistys ja ping alustuksen jälkeen</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^PacketCluster^5457^~        [CR]
+GB7AAA-2 → N0XYZ-1   PC19^1^GB7AAA-2^0^5457^H5^      [CR]
+GB7AAA-2 → N0XYZ-1   PC16^GB7AAA-2^G4ABC - 1^H5^     [CR]
+GB7AAA-2 → N0XYZ-1   PC20^                            [CR]
+N0XYZ-1 → GB7AAA-2   PC19^1^N0XYZ-1^0^5457^H5^       [CR]
+N0XYZ-1 → GB7AAA-2   PC22^                            [CR]
+GB7AAA-2 → N0XYZ-1   PC51^N0XYZ-1^GB7AAA-2^1^        [CR]
+N0XYZ-1 → GB7AAA-2   PC51^GB7AAA-2^N0XYZ-1^0^        [CR]</code></pre>
+          </figure>
+          <p><code>PC18</code> pyytää alustusta ja kertoo vastaanottajan ohjelmiston tai yhteensopivuusversion. Aloittaja lähettää sallitut määritykset ja päättää oman vaiheensa tietueella <code>PC20</code>. Vastaanottaja lähettää määrityksensä ja tietueen <code>PC22</code>. Tervehdykset, lisätietueet ja topologiatiedon määrä riippuvat ohjelmistosta ja linkin säännöistä. Sen jälkeen <code>PC51</code> voi testata tavoitettavuutta käyttäjämääristä riippumatta.</p>
+          <p>Yleislähetystietueet, kuten <code>PC11</code>, välitetään soveltuville linkeille. Välittäjä säilyttää yleensä alkuperäisen ilmoittajan ja solmun, jättää tulolinkin pois ja vähentää hyppylukua. Nollassa yleislähetys ei etene. Solmut voivat myös poistaa kaksoiskappaleita tai suodattaa viestityypin mukaan. Kohdennettu talk-viesti, posti tai ping käyttää saatavilla olevaa reittiä nimettyyn kohteeseen. Varhainen protokolla ilmoitti solmun näkemyksen tavoitettavista asemista ja toimi parhaiten puumaisessa verkossa. Kun vanhentuneet tai ristiriitaiset ilmoitukset kulkivat useita reittejä, kaksi solmua saattoi olla eri mieltä kolmannen tavoitettavuudesta.</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-3.html" target="_blank" rel="noopener noreferrer">CLX:n yleislähetys-, hyppy- ja linkkisäännöt <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-records">PC10–PC51-tietueiden ohje</h3>
+          <p>Taulukoissa ovat kaikki alkuperäisen julkaistun liitteen 42 tietuenumeroa. Muodot on merkitty, kun liite ja myöhemmät toteutukset poikkeavat toisistaan. Osoitteellisissa tietueissa <code>to-node</code> on kohde ja <code>from-node</code> lähde. Vastauksissa niiden paikat yleensä vaihtuvat.</p>
+
+          <h4 id="classic-spots">Spotit, aurinkoraportit ja historia</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-spots">
+              <thead><tr><th scope="col">Tietue</th><th scope="col">Siirtomuoto ja merkitys</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC11</code> Reaaliaikainen DX</th><td><code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>DXSpiderin dokumentoima ja käyttämä järjestys. AK1A:n liitteessä lukee <code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>comment^<wbr>date^<wbr>utc^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>Ilmoittaja kuuli DX-aseman. Alkuperäinen solmu hyväksyi spotin ja pysyy samana, kun muut solmut välittävät sen.</td></tr>
+                <tr><th scope="row"><code>PC23</code> WWV</th><td><code class="wire-format">PC23^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>origin-node^<wbr>hop^~</code>Auringon radiovuo ja geomagneettiset indeksit, sitten tekstiennuste sekä sen ilmoittanut asema ja solmu.</td></tr>
+                <tr><th scope="row"><code>PC25</code> Yhdistämispyyntö</th><td><code class="wire-format">PC25^<wbr>to-node^<wbr>from-node^<wbr>dx-count^<wbr>wwv-count^</code>Pyydä kumppanilta enintään ilmoitetut määrät uusimpia DX- ja WWV-tietueita. Nolla ohittaa kyseisen luokan. Solmu voi täyttää tällä vaihdolla yhteyskatkoksen aukot.</td></tr>
+                <tr><th scope="row"><code>PC26</code> DX-historia</th><td><code class="wire-format">PC26^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>node^~</code>Yksi aiempi DX-tietue. Alkuperäinen liite nimeää viimeisen kentän kohdeasemaksi. DXSpider hyväksyy muodon, joka päättyy osaan <code>^node^ ^~</code> ja sisältää kyseisen kentän jälkeen varatun välilyönnin. Sen yhdistämistoiminto lisää kenttään pyytäjän. Tulkitse kenttä yhdistämisen ja vertaissolmun murteen mukaan.</td></tr>
+                <tr><th scope="row"><code>PC27</code> WWV-historia</th><td><code class="wire-format">PC27^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>node^~</code>Yksi aiempi WWV-tietue. Alkuperäinen liite nimeää viimeisen kentän kohteeksi. DXSpiderin vastauksessa kentässä on pyytäjä, jota seuraa sama välilyöntikenttä kuin tietueessa <code>PC26</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="wire-example">
+            <figcaption>Sama DX-spotti vastaanotettuna ja välitettynä</figcaption>
+            <pre tabindex="0"><code>PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H5^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H4^~</code></pre>
+          </figure>
+
+          <h4 id="classic-routing">Topologia, läsnäolo ja linkin tila</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-routing">
+              <thead><tr><th scope="col">Tietue</th><th scope="col">Siirtomuoto ja merkitys</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC16</code> Käyttäjän lisäys</th><td><code class="wire-format">PC16^<wbr>host-node^<wbr>{user conference here}^<wbr>…^<wbr>hop^</code>Ilmoittaa yhden tai useamman isäntään kytkeytyneen käyttäjän. Kukin monikko on yksi sirkumfleksein rajattu kenttä, jossa on kolme välilyönnein erotettua arvoa. Konferenssissa arvo on <code>*</code>, muulloin <code>-</code>. Läsnäolossa arvo on <code>1</code> paikalla olevalle ja <code>0</code> poissa olevalle.</td></tr>
+                <tr><th scope="row"><code>PC17</code> Käyttäjän poisto</th><td><code class="wire-format">PC17^<wbr>user^<wbr>host-node^<wbr>hop^</code>Peruu tiedon käyttäjän kytkeytymisestä solmuun. Jotkin yhteenvedot vaihtavat kahden ensimmäisen kentän nimeä. Sekä AK1A:n liitteessä että DXSpiderin tietueessa käyttäjä on ensin.</td></tr>
+                <tr><th scope="row"><code>PC18</code> Alustuspyyntö</th><td><code class="wire-format">PC18^<wbr>software-description^<wbr>compat-version^~</code>Aloittaa alustuksen. Kuvaus on vapaata tekstiä. Numeerinen versio kertoo yhteensopivuuden. Uudempi tervehdys voi sisältää ominaisuusmerkintöjä ja päättyä pelkkään sirkumfleksiin.</td></tr>
+                <tr><th scope="row"><code>PC19</code> Solmun lisäys</th><td><code class="wire-format">PC19^<wbr>{here^<wbr>node^<wbr>talk-flag^<wbr>compat-version}^<wbr>…^<wbr>hop^</code>Ilmoittaa tavoitettavat solmut. Jokaista solmua kohti on neljä sirkumfleksein erotettua kenttää. Toista ryhmä kullekin solmulle ja lisää lopuksi yksi hyppykenttä.</td></tr>
+                <tr><th scope="row"><code>PC20</code> Alustus valmis</th><td><code class="wire-format">PC20^</code>Päättää yhteyden avaajan alkuperäisten määritysten lähetyksen yllä olevassa vaihdossa.</td></tr>
+                <tr><th scope="row"><code>PC21</code> Solmun poisto</th><td><code class="wire-format">PC21^<wbr>node^<wbr>reason^<wbr>hop^</code>Peruu reitin nimettyyn solmuun. Syykenttä on tekstiä.</td></tr>
+                <tr><th scope="row"><code>PC22</code> Määritys valmis</th><td><code class="wire-format">PC22^</code>Päättää vastaanottajan alkuperäisten määritysten lähetyksen ja yllä olevan vaihdon.</td></tr>
+                <tr><th scope="row"><code>PC24</code> Läsnäolo</th><td><code class="wire-format">PC24^<wbr>user^<wbr>here^<wbr>hop^</code>Muuttaa käyttäjän läsnäolomerkinnäksi <code>1</code> tai <code>0</code> poistamatta käyttäjää solmusta.</td></tr>
+                <tr><th scope="row"><code>PC38</code> Solmuluettelo</th><td><code class="wire-format">PC38^<wbr>node1,node2,…^~</code>Kytkettyjen solmujen luettelo tietyissä alustuksissa. Alkuperäinen liite näyttää pilkuin erotetun kentän. DXSpiderissa on myös generaattori, joka yhdistää kutsumerkit sirkumfleksein.</td></tr>
+                <tr><th scope="row"><code>PC39</code> Katkaisu</th><td><code class="wire-format">PC39^<wbr>node^<wbr>reason^</code>Solmun poisto linkkitasolla syineen. DXSpiderin generaattori voi lisätä hyppykentän.</td></tr>
+                <tr><th scope="row"><code>PC50</code> Käyttäjämäärä</th><td><code class="wire-format">PC50^<wbr>node^<wbr>users^<wbr>hop^</code>Ilmoittaa solmun paikallisten käyttäjien määrän. Joissakin toteutuksissa tietue toimii säännöllisenä elossaolosignaalina. Mukana ei ole kutsumerkkiluetteloa.</td></tr>
+                <tr><th scope="row"><code>PC51</code> Ping</th><td><code class="wire-format">PC51^<wbr>to-node^<wbr>from-node^<wbr>flag^</code><code>1</code> pyytää vastausta. <code>0</code> on vastaus, jossa solmujen kutsumerkkien paikat on vaihdettu. Ping voidaan lähettää suoraan linkitettyyn kohteeseen tai reititettyyn kohteeseen.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-messaging">Talk-viestit, ilmoitukset ja konferenssit</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-messaging">
+              <thead><tr><th scope="col">Tietue</th><th scope="col">Siirtomuoto ja merkitys</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC10</code> Talk-viesti</th><td><code class="wire-format">PC10^<wbr>sender^<wbr>target-or-via^<wbr>text^<wbr>bell^<wbr>recipient-slot^<wbr>origin-node^~</code>Suorassa talk-viestissä ensimmäinen kohde on vastaanottaja ja myöhempi vastaanottajakenttä on tyhjä, yleensä yksi välilyönti. Välikäsisolmua käytettäessä ensimmäinen kohde on välikäsi ja myöhempi kenttä lopullinen vastaanottaja. Liite ilmoittaa äänimerkin arvoksi <code>1</code> tai <code>0</code>. DXSpider lähettää siinä kentässä arvon <code>*</code>.</td></tr>
+                <tr><th scope="row"><code>PC12</code> Ilmoitus</th><td><code class="wire-format">PC12^<wbr>sender^<wbr>destination^<wbr>text^<wbr>sysop-flag^<wbr>origin-node^<wbr>wx-flag^<wbr>hop^~</code>Kohde <code>*</code> yleislähettää ilmoituksen. Solmun kutsumerkki kohdistaa sen. DXSpider käyttää ylläpitäjän ilmoituksissa ylläpitäjälipussa arvoa <code>*</code>, tavallisissa ilmoituksissa välilyöntiä ja säätietueissa säämerkinnän arvoa <code>1</code>.</td></tr>
+                <tr><th scope="row"><code>PC13</code> Konferenssiin liittyminen</th><td><code class="wire-format">PC13^<wbr>user^<wbr>hop^</code>Ilmoittaa nimetyn käyttäjän siirtyneen alkuperäiseen konferenssitilaan.</td></tr>
+                <tr><th scope="row"><code>PC14</code> Konferenssista poistuminen</th><td><code class="wire-format">PC14^<wbr>user^<wbr>hop^</code>Ilmoittaa saman käyttäjän poistuneen konferenssitilasta.</td></tr>
+                <tr><th scope="row"><code>PC15</code> Konferenssiteksti</th><td><code class="wire-format">PC15^<wbr>sender^<wbr>text^<wbr>hop^</code>Välittää viestin konferenssin osallistujille. Nykyaikainen ryhmäkeskustelu käyttää yleensä toista viestityyppiä.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-mail">Posti, tiedotteet ja tiedostonsiirto</h4>
+          <p>Lähde avaa siirron tietueella <code>PC28</code>. Kohde osoittaa virtanumeron tietueessa <code>PC30</code>. Lähde lähettää virrassa <code>PC29</code>-rivejä ja odottaa <code>PC31</code>-kuittauksia toteutuksen lohkokoon mukaan. <code>PC32</code> päättää sisällön, <code>PC33</code> kuittaa valmistumisen ja <code>PC42</code> voi keskeyttää siirron. Virtanumero kuuluu tälle vaihdolle, joten solmupari ja suunta ovat olennaisia.</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-mail">
+              <thead><tr><th scope="col">Tietue</th><th scope="col">Siirtomuoto ja merkitys</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC28</code> Aihe</th><td><code class="wire-format">PC28^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>sender^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^~</code>Ehdottaa viestin siirtoa. DXSpiderissa <code>1</code> merkitsee yksityistä postia ja <code>0</code> tiedotetta. DXSpider lisää aiheen perään otsakkeeseen seuraavat kentät tässä järjestyksessä: BBS, lohkon rivimäärä, vastaanottokuittauksen lippu, välityssolmu ja lähtösolmu.</td></tr>
+                <tr><th scope="row"><code>PC29</code> Tekstirivi</th><td><code class="wire-format">PC29^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>text^~</code>Kuljettaa yhden sisältörivin vastaanottajalle. Tyhjä rivi voidaan esittää yhdellä välilyönnillä.</td></tr>
+                <tr><th scope="row"><code>PC30</code> Aiheen kuittaus</th><td><code class="wire-format">PC30^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Hyväksyy otsakkeen ja lähettää virtanumeron vastauksena lähettäjälle.</td></tr>
+                <tr><th scope="row"><code>PC31</code> Tekstin kuittaus</th><td><code class="wire-format">PC31^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Kuittaa sisältörivien lohkon ja antaa lähettäjän jatkaa.</td></tr>
+                <tr><th scope="row"><code>PC32</code> Tekstin loppu</th><td><code class="wire-format">PC32^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Ilmoittaa lähettäjän lopettaneen sisällön lähetyksen.</td></tr>
+                <tr><th scope="row"><code>PC33</code> Loppukuittaus</th><td><code class="wire-format">PC33^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Palauttaa lähettäjälle lopullisen kuittauksen.</td></tr>
+                <tr><th scope="row"><code>PC40</code> Tiedoston välitys</th><td><code class="wire-format">PC40^<wbr>to-node^<wbr>from-node^<wbr>filename^<wbr>bulletin-flag^<wbr>lines^</code>Avaa nimetyn tiedoston siirron. Lippu kertoo tiedotteen käsittelystä. DXSpiderin generaattori kirjoittaa viimeiseen kenttään rivimäärän lohkoa kohti.</td></tr>
+                <tr><th scope="row"><code>PC42</code> Keskeytys</th><td><code class="wire-format">PC42^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Katkaisee käynnissä olevan nimetyn siirron.</td></tr>
+                <tr><th scope="row"><code>PC43</code> Ulkoinen posti</th><td><code class="wire-format">PC43^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^<wbr>line-count^~</code>Alkuperäinen ulkoisen postin aihetietue. Dokumentoidussa muodossa ei ole yksittäistä lähettäjää. CLX ja DXSpider eivät tue tätä historiallista postimuotoa.</td></tr>
+                <tr><th scope="row"><code>PC49</code> Tiedotteen poisto</th><td><code class="wire-format">PC49^<wbr>sender^<wbr>subject^<wbr>hop^~</code>Levittää nimetyn tiedotteen poistopyynnön. Oikeudet ja välityssäännöt riippuvat solmusta.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-services">Etäpalvelut ja käyttäjätiedot</h4>
+          <p>Tietueet osoitetaan solmulle tai ne levittävät käyttäjätietoa. Tuki on valinnainen. Etäkomennot ja tietokantapäivitykset riippuvat vastaanottavan solmun ylläpitäjän määrityksistä.</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-services">
+              <thead><tr><th scope="col">Tietue</th><th scope="col">Siirtomuoto ja merkitys</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC34</code> Komento</th><td><code class="wire-format">PC34^<wbr>to-node^<wbr>from-node^<wbr>command^~</code>Vanha pyyntö suorittaa sallittu etäkomento.</td></tr>
+                <tr><th scope="row"><code>PC35</code> Komennon vastaus</th><td><code class="wire-format">PC35^<wbr>to-node^<wbr>from-node^<wbr>output^~</code>Palauttaa komennon tuloksen pyytäneelle solmulle.</td></tr>
+                <tr><th scope="row"><code>PC36</code> Näyttökomento</th><td><code class="wire-format">PC36^<wbr>to-node^<wbr>from-node^<wbr>show-command^~</code>Pyytää etänäyttöä tai -kyselyä. DXSpider käsittelee sen samalla käsittelijällä kuin tietueen <code>PC34</code>.</td></tr>
+                <tr><th scope="row"><code>PC37</code> Tietokantatoiminto</th><td><code class="wire-format">PC37^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>command^~</code>Alkuperäisessä liitteessä tämä on tietokantapäivitykseen liittyvä komento. Myöhemmässä yhteenvedossa on ylimääräinen käyttäjäkenttä ennen virtaa. Kyseinen asettelu on versiokohtainen.</td></tr>
+                <tr><th scope="row"><code>PC41</code> Käyttäjätiedot</th><td><code class="wire-format">PC41^<wbr>user^<wbr>type^<wbr>value^<wbr>hop^~</code>Julkaisee kutsumerkin ominaisuuden. DXSpider tulkitsee tyypit näin: <code>1</code> nimi, <code>2</code> QTH, <code>3</code> leveys- ja pituusaste, <code>4</code> kotisolmu ja <code>5</code> lokaattori.</td></tr>
+                <tr><th scope="row"><code>PC44</code> Tietokantakysely</th><td><code class="wire-format">PC44^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>database^<wbr>key^<wbr>user^</code>Pyytää nimetyn käyttäjän puolesta avainta tarkenteella osoitetusta tietokannasta.</td></tr>
+                <tr><th scope="row"><code>PC45</code> Kyselyn tulos</th><td><code class="wire-format">PC45^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>result^~</code>Palauttaa pyyntövirran tiedot. DXSpiderin nykyinen generaattori päättää rivin pelkkään sirkumfleksiin.</td></tr>
+                <tr><th scope="row"><code>PC46</code> Kysely valmis</th><td><code class="wire-format">PC46^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Merkitsee virran tulosten loppua.</td></tr>
+                <tr><th scope="row"><code>PC47</code> Tietokannan päivitys</th><td><code class="wire-format">PC47^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>database^<wbr>key^<wbr>stream^<wbr>type^</code>Alkuperäinen tietokantapäivitystietue. Viimeinen tyyppikenttä näkyy AK1A:n liitteessä, mutta DXSpiderin historiallinen yhteenveto jättää sen pois.</td></tr>
+                <tr><th scope="row"><code>PC48</code> Käyttäjätietokanta</th><td><code class="wire-format">PC48^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>qualifier^<wbr>key^<wbr>user^</code>Käyttää käyttäjätietokannan toiminnossa samaa kenttäjärjestystä kuin <code>PC44</code>. Alkuperäinen liite kutsuu sitä päivitykseksi. Myöhempi dokumentaatio kutsuu sitä pyynnöksi.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">AK1A:n tietueluettelo ja CLX:n tukitaulukko <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">DXSpiderin tietuegeneraattorit <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXMsg.pm" target="_blank" rel="noopener noreferrer">DXSpiderin postin tilakone <span aria-hidden="true">↗</span></a></p>
+        </section>
+
+        <section class="protocol-section" aria-labelledby="extensions">
+          <p class="eyebrow">Myöhemmät protokollalaajennukset</p>
+          <h2 id="extensions">Laajennetut spotit ja PC9x-reititys</h2>
+          <p class="protocol-lead">CC Cluster lisäsi spotteihin osoitteen metatietona. DXSpider lisäsi alkuperään perustuvan reititysmallin ja yhteisen muodon talk-viesteille, ilmoituksille ja keskusteluille. Nykysolmut voivat neuvotella ominaisuuksista linkkikohtaisesti ja vaihtaa klassisia tietueita vanhempien solmujen kanssa.</p>
+
+          <h3 id="pc61">PC61-spottiraportit</h3>
+          <p>Lee Sawkins, VE7CC, toi käyttöön tietueen <code>PC61</code>. Se noudattaa yleistä <code>PC11</code>-kenttäjärjestystä ja lisää spotin laatijan IP-osoitteen lähtösolmun kutsumerkin ja hyppyluvun väliin. Osoite voi olla IPv4 tai IPv6. Osa versioista ja välittäjistä hyväksyy tyhjän osoitekentän. Tarkistus- ja välityssäännöt vaihtelevat. Ilmoittajan osoite on lähtöjärjestelmän antama tieto. TCP-kumppanin osoite kertoo vain välittömän yhteyden vastapuolen. PC61 voi välittää useampia desimaaleja. DXSpider Mojon paikallinen muodostaja lähettää edelleen vain yhden desimaalin, joten vastaanotettu tarkkuus voi poiketa solmun tuottamasta tarkkuudesta.</p>
+          <figure class="wire-example">
+            <figcaption>PC61 sitä tukevalla linkillä ja PC11 vanhalla linkillä</figcaption>
+            <pre tabindex="0"><code>PC61^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^192.0.2.17^H4^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H3^</code></pre>
+          </figure>
+          <p>Tässä DXSpider-tyylisessä muunnoksessa välittäjä poistaa osoitteen ja käyttää tietuetta <code>PC11</code>, jonka hyppylukua on vähennetty. Rivinpääte voi vaihdella toteutuksen mukaan. Molemmat muodot samasta havainnosta vastaanottava solmu voi poistaa kaksoiskappaleen ja säilyttää mahdollisuuksien mukaan osoitteellisen version. Esimerkin osoite on varattu dokumentaatiolle.</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">PC61- ja PC9x-protokollahuomiot <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProt.pm" target="_blank" rel="noopener noreferrer">Spottien välitys DXSpiderissä <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc9x">PC9x-järjestys ja käynnistys</h3>
+          <p>Reititys- ja viestikehykset alkavat lähtösolmun kutsumerkillä ja järjestysaikaleimalla. Kokonaisosa on sekunteja UTC-vuorokauden alusta väliltä <code>0</code>–<code>86399</code>. Jos sama lähde lähettää monta tietuetta sekunnissa, se lisää kasvavan loppuosan, kuten <code>.01</code> ja <code>.02</code>. Nykyinen DXSpider hyväksyy <code>PC92</code>-topologia- ja elossaolotunnisteisiin enintään kaksi loppuosan numeroa. Historiallinen kuvaus käyttää yleisempää murto-osajärjestystä. Vertailu kiertyy keskiyöllä takaisin alkuun. Solmu vertaa aikaleimaa omaan UTC-kelloonsa hylätäkseen epäuskottavat, vanhat tai uudelleen lähetetyt tietueet.</p>
+          <p>Solmu ylläpitää järjestys- ja kaksoiskappaletietoa lähteittäin, joten verkon kaksi reittiä kantaa samaa tapahtumatunnistetta. Välitettävät yleislähetykset säilyttävät kutsumerkin, aikaleiman ja hyötykuorman, mutta menettävät yhden hypyn. Näin verkko voi käyttää rinnakkaisia linkkejä käsittelemättä kiertävää ilmoitusta loputtomasti. Kohdennettu talk voi käyttää valittua reittiä. PC11:n ja PC61:n spoteilla on omat aikaleimansa ja kaksoiskappaleiden käsittelynsä.</p>
+          <figure class="wire-example">
+            <figcaption>DXSpiderin käynnistysesimerkki julkaistun vertaissolmujäljen perusteella</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^DXSpider Version: 1.57 Build: 569 pc9x^5457^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320^A^^5N0XYZ-1^H99^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320.01^K^5GB7AAA-2:5457:569^1^1^H99^
+GB7AAA-2 → N0XYZ-1   PC20^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320^A^^5GB7AAA-2^H99^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320.01^K^5N0XYZ-1:5457:569^1^0^H99^
+N0XYZ-1 → GB7AAA-2   PC22^</code></pre>
+          </figure>
+          <p>Vastaanottaja ilmoittaa ominaisuuden tietueessa <code>PC18</code>. Tässä DXSpider-vaihdossa määritetyn vertaissolmun kelvollinen ensimmäinen <code>PC92</code> vahvistaa nykyreitityksen kyseiselle istunnolle. <code>PC20</code> ja <code>PC22</code> rajaavat alustuksen edelleen. PC9x voidaan poistaa käytöstä linkin asetuksissa. DXSpider voi valita vanhan reitityksen, jos tarvittava vertaisliikenne puuttuu. Varmista neuvoteltu tila tutkimalla koko vaihto ja seuraavat kehykset.</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Dokumentoitu DXSpider-käynnistysjälki <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">Nykyinen järjestys- ja kättelylogiikka <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc92">PC92-topologia ja elossaoloviestit</h3>
+          <p>Kukin nykysolmu luo oman näkymänsä suorista naapureista ja käyttäjistä. Se voi välittää suoraan kytketyn klassisen solmun jäsenyyksiä. Muut solmut välittävät hyväksytyt ilmoitukset ja yhdistävät ne reititysnäkymäänsä säilyttäen kunkin raportin alkuperän.</p>
+
+          <h4 id="pc92-actions">PC92-alatyypit ja kenttäjärjestys</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="pc92-actions">
+              <thead><tr><th scope="col">Alatyyppi</th><th scope="col">Siirtomuoto ja merkitys</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>A</code> Lisäys</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>A^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>Lisää tai päivittää kohteelle luetellut kytkennät. Luettelosta puuttuvat kohteet jäävät nykyiseen jäsenistöön.</td></tr>
+                <tr><th scope="row"><code>C</code> Tilannekuva</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>C^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>Täydet määritykset kohteen ilmoittamille jäsenyyksille. Vastaanottaja vertaa lisäyksiä ja poistoja edelliseen tilannekuvaan. Nykyinen DXSpiderin oma C jättää välityskentän tyhjäksi ja aloittaa kohdeluettelon lähtösolmusta.</td></tr>
+                <tr><th scope="row"><code>D</code> Poisto</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>D^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>Peruu määritetyt kytkennät. Muut lähteet voivat yhä ilmoittaa reittejä kyseisiin kohteisiin. Nykyinen DXSpider voi tulkita vain välittäjän sisältävän D-tietueen myös klassisen välittäjän poistoksi lähtösolmulta.</td></tr>
+                <tr><th scope="row"><code>K</code> Elossaoloviesti</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>K^<wbr>node-object^<wbr>node-count^<wbr>user-count[^<wbr>address][^<wbr>build-id]^<wbr>hop^</code>Päivittää elossaolotiedon sekä välittää määrät ja valinnaisia ohjelmiston metatietoja. Solmuobjekti voi sisältää yhteensopivuusversion ja koontinumeron. Erilliset osoite- ja koontitunnuskentät ovat valinnaisia. Jos koontitunnus annetaan ilman osoitetta, osoitekenttä jätetään tyhjäksi.</td></tr>
+                <tr><th scope="row"><code>F</code> Reittihaku</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>F^<wbr>requester^<wbr>target^<wbr>hop^</code>Valinnainen DXSpiderin reittihakupyyntö. Tuki vaihtelee toteutuksittain ja versioittain.</td></tr>
+                <tr><th scope="row"><code>R</code> Reittihaun vastaus</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>R^<wbr>recipient^<wbr>target^<wbr>route-flag^<wbr>ping-ms^<wbr>hop^</code>Valinnainen vastaus ilmoittaa reitin ja viiveen millisekunteina. DXSpiderin käsittelijä erottaa suoran kytkennän (<code>1</code>) toisessa solmussa kulkevasta reitistä (<code>2</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Välityskenttä sekä solmu- ja käyttäjäobjektit</h4>
+          <p>Tietueissa <code>A</code>, <code>C</code> ja <code>D</code> alatyyppiä seuraava kenttä on varattu välittäjälle. Tyhjä kenttä näkyy kahtena peräkkäisenä sirkumfleksina ja tarkoittaa, että lähde on myös raportin kohde. Kun välittäjä on erillinen, lähde omistaa järjestystunnisteen ja raportti kuvaa välittäjän jäsenyyksiä. Vanhoissa kaappauksissa kenttä voi toistaa lähteen. Tietueessa <code>K</code> alatyyppiä seuraa nimenomainen solmuobjekti ja sen jälkeen kaksi määräkenttää.</p>
+          <p>Objekti alkaa numerolla, joka yhdistää kolme lippua. Lisää <code>1</code> läsnäololle, <code>2</code> perinteiselle ulkoiselle solmulle ja <code>4</code> solmulle. Näin <code>1G4ABC</code> on läsnä oleva käyttäjä, <code>4N0XYZ-1</code> solmu, jonka läsnäolobitti on nolla, <code>5N0XYZ-1</code> läsnä oleva solmu ja <code>7W1XYZ-3</code> läsnä oleva perinteinen solmu. Kutsumerkki seuraa numeroa ilman erotinta. Valinnaiset metatiedot seuraavat kaksoispistettä.</p>
+          <p>DXSpiderin A/C/D-tietueissa objektiin voi liittää version, osoitteen tai molemmat. Nykyinen dekooderi hyväksyy myös historiallisia versio- ja koontiyhdistelmiä. Esimerkiksi <code>7W1XYZ-3:5457</code> lisää versiotiedon ja <code>1G4ABC:192.0.2.17</code> sisältää IPv4-osoitteen. Upotetussa IPv6-osoitteessa kaksoispisteet korvataan pilkuilla. <code>2001,db8,,17</code> purkautuu muotoon <code>2001:db8::17</code>. Tietueiden <code>PC61</code> ja <code>PC92 K</code> erilliset osoitekentät käyttävät normaalia IP-osoitemerkintää.</p>
+          <figure class="wire-example">
+            <figcaption>Oma tilannekuva, käyttäjämuutokset, klassisen solmun tilannekuva ja elossaoloviesti</figcaption>
+            <pre tabindex="0"><code>PC92^GB7AAA-2^52321^C^^5GB7AAA-2:5457^5N0XYZ-1^1G4ABC:2001,db8,,17^H99^
+PC92^GB7AAA-2^52322^A^^1G4DEF^H99^
+PC92^GB7AAA-2^52323^D^^1G4ABC^H99^
+PC92^GB7AAA-2^52324^C^7W1XYZ-3:5457^1K1XYZ^H99^
+PC92^GB7AAA-2^52325^K^5GB7AAA-2:5457:940^2^1^^mojo/example^H99^</code></pre>
+          </figure>
+          <p>Ensimmäinen rivi on solmun <code>GB7AAA-2</code> oma tilannekuva. Seuraavat kaksi lisäävät <code>G4DEF</code> ja poistavat <code>G4ABC</code>. Neljäs kuvaa eri kohdetta, <code>W1XYZ-3</code>, joka tavoitetaan klassisen linkin kautta. Viimeinen elossaoloviesti kertoo kahdesta solmusta ja yhdestä käyttäjästä. Käyttäjämäärää seuraavat peräkkäiset sirkumfleksit jättävät erillisen osoitteen tyhjäksi.</p>
+          <p>Säännölliset <code>C</code>-tietueet sovittavat väliin jääneet muutokset, ja <code>K</code>-tietueet välittävät läsnäolon ja määrät tilannekuvien välillä. Vanhentunut tila poistetaan ohjelmiston asetusten mukaan. Tarkastettu DXSpider Mojon lähdekoodi ajoittaa oletuksena omat tilannekuvat neljän tunnin välein, ensimmäisen päivityksen linkin avauduttua nopeammin ja elossaoloviestit tunnin välein. Välit ovat paikallisia asetuksia. Klassisen linkin rajalla tuetut vanhat solmu- ja käyttäjätietueet voi muuntaa PC92:ksi tai takaisin vanhoiksi ilmoituksiksi. Klassisen kumppanin muualta oppima tieto etäsolmuista on epävarmempaa kuin sen suorat kytkennät.</p>
+          <p class="source-line"><a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">PC92-generaattorit ja kenttämuodot <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">PC92:n purku ja topologian käsittely <span aria-hidden="true">↗</span></a> · <a href="https://wiki.dxcluster.org/wiki/DXSpider_Variables_Reference" target="_blank" rel="noopener noreferrer">DXSpiderin ajoitusasetukset <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc93">PC93:n talk, ilmoitukset ja keskustelu</h3>
+          <code class="wire-format">PC93^<wbr>origin^<wbr>id^<wbr>destination^<wbr>sender^<wbr>via^<wbr>text[^<wbr>original-node][^<wbr>sender-ip]^<wbr>hop^</code>
+          <p><code>origin</code> ja <code>id</code> tunnistavat PC9x-kehyksen. Kohde määrää toimitustavan. Reititettävä kutsumerkki saa kohdennetun talk-viestin. <code>*</code> tarkoittaa yleistä ilmoitusta, <code>SYSOP</code> kohdistaa viestin ylläpitäjille ja <code>WX</code> tarkoittaa säätä. Ryhmänimi, kuten <code>#9000</code>, osoittaa keskustelun. Keskustelutekstin voi aloittaa sarjanumerolla väliltä <code>#1</code>–<code>#999</code> ja välilyönnillä, jotta vastaanottaja erottaa toistuvat tekstit. DXSpider hyväksyy <code>*</code> rajoittamattomaksi välitysarvoksi. Välityskenttä voi tuetuissa tapauksissa sisältää solmun tai paikallisen reititysrajoituksen.</p>
+          <p>Julkaistut PC93-ohjeet määrittävät tekstin sirkumfleksin merkinnäksi <code>%5E</code>. Tarkastettu Mojo-generaattori käyttää merkintää <code>~</code>, joten säilytä kumppanin koodaus välittäessäsi. Valinnainen alkuperäinen solmu kertoo yhdyskäytävän luoman kehyksen takana olevan vanhan lähteen, ja valinnainen IP-osoite kuvaa lähettäjää. Jos vain IP-osoite annetaan, alkuperäisen solmun kenttä jätetään tyhjäksi. IPv4 on normaalissa muodossa. IPv6:n käsittely riippuu toteutuksesta. Tarkastettu Mojo-generaattori vaihtaa ensimmäisen kaksoispisteen pilkuksi, mutta vastaanottaja tarkistaa kentän IP-osoitteena, joten osoitetieto voi kadota joidenkin solmujen välillä.</p>
+          <p>Solmu voi toimittaa viestin omille käyttäjilleen, välittää uuden kehyksen tai muuntaa sopivat viestit klassisella linkillä <code>PC10</code>-talk-viesteiksi ja <code>PC12</code>-ilmoituksiksi. Muunnoksessa uutta metatietoa voi jäädä pois.</p>
+          <figure class="wire-example">
+            <figcaption>Kohdennettu talk, osoitteen sisältävä yleislähetys ja ryhmäkeskustelu</figcaption>
+            <pre tabindex="0"><code>PC93^GB7AAA-2^52330^K1XYZ^G4ABC^*^Are you on 20m?^H99^
+PC93^GB7AAA-2^52331^*^G4ABC^*^Club net at 1800Z^^192.0.2.17^H99^
+PC93^GB7AAA-2^52332^#9000^G4ABC^*^#27 Good evening^H99^</code></pre>
+          </figure>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Julkaistut PC93-määritelmät <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">Mojon PC93-generaattori <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="other-extensions">Muut tietueet ja toteutusten erot</h3>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="other-extensions">
+              <thead><tr><th scope="col">Tietue</th><th scope="col">Siirtomuoto ja merkitys</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC73</code> WCY</th><td><code class="wire-format">PC73^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>expected-k^<wbr>sunspots^<wbr>solar-activity^<wbr>geomagnetic-field^<wbr>aurora^<wbr>reporter^<wbr>origin-node^<wbr>hop^</code>Laajennettu radiokelitiedote. WWV-tietueeseen verrattuna siinä on ennustettu K-indeksi, auringonpilkkuluku ja erilliset kentät auringon aktiivisuudelle, geomagneettiselle kentälle ja revontulille.</td></tr>
+                <tr><th scope="row"><code>PC75</code> Määrittelemätön sisältö</th><td>Pakettiyhteenveto ei määrittele hyötykuormaa. DXSpiderin käsittelijä käyttää ensimmäistä hyötykuormakenttää kohteena ja voi välittää tietueen. Tämä ei yksin määritä yhteentoimivaa hyötykuorman muotoa.</td></tr>
+                <tr><th scope="row"><code>PC84</code> / <code>PC85</code> CLX-komennot</th><td><code class="wire-format">PC84^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>command^~<br>PC85^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>output^~</code>CLX:n etäkomentopyyntö ja vastaus. Käyttäjäkenttä tunnistaa operaattorin kahden solmutunnisteen lisäksi. Nämä myöhemmät CLX-tietueet ovat alkuperäisen AK1A-alueen ulkopuolella.</td></tr>
+                <tr><th scope="row"><code>PC91</code> Spottimuunnos</th><td><code class="wire-format">PC91^<wbr>origin^<wbr>id^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>address^<wbr>hop^~</code>DXSpiderissa on aikaleimattu spottigeneraattori, ja sen tervehdys voi ilmoittaa tuen tietueelle <code>91</code>. Tarkastetussa Mojo-lähdekoodissa sen normaali välityshaara on poistettu käytöstä. Yhteentoimivat spotit käyttävät yhä tietuetta <code>PC11</code> tai <code>PC61</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="protocol-list">
+            <li>DXSpider neuvottelee PC9x:n vertaissolmukohtaisesti. Nykyaikaisissa istunnoissa PC92 välittää topologiaa ja PC93 viestejä tavallisten spottitietueiden rinnalla. Vanhat vertaissolmut voivat vaihtaa klassisia tietueita linkin määritysten mukaisesti.</li>
+            <li>CC Cluster toi käyttöön PC61:n. Yhteentoimivuustesteissä on dokumentoitu myös sen nykyreitityksen vaihdot. Istunto voi poiketa DXSpiderin vastaanottajan ohjaamasta kättelystä. <code>CC11</code> ja <code>CC61</code> ovat CC User -ohjeen laajennettuja asiakasmuotoja.</li>
+            <li>AR-Cluster 6.6 tarjoaa PCxx/PC9x-vertaistilan DXSpiderille ja CC Clusterille. Kaksi oikein määritettyä ARC6.6-solmua voi neuvotella PC9x:n ARC6:n omissa kehyksissä. Klassiset ARC6-määritykset voivat käyttää ARX:ää, ja ARC4:llä on oma yhteensopivuusreittinsä.</li>
+            <li>GoCluster dokumentoi PC92:n A/C/D/K-alatyypit sekä DXSpiderin ja CC Clusterin kättelyprofiilit. Dokumentaatio kattaa osan klassisen topologian siltauksesta. Tarkista ominaisuus- ja käynnistystuki vertaissolmun toteutuksen ja version mukaan.</li>
+          </ul>
+          <p class="source-line"><a href="https://www.g4ifb.com/CC_User_Manual.pdf#page=8" target="_blank" rel="noopener noreferrer">CC Userin siirtomuotojen yleiskatsaus <span aria-hidden="true">↗</span></a> · <a href="https://www.arcluster.org/sysop-guide/" target="_blank" rel="noopener noreferrer">AR-Clusterin vertaistilat <span aria-hidden="true">↗</span></a> · <a href="https://github.com/N2WQ/GoCluster/blob/main/peer/README.md" target="_blank" rel="noopener noreferrer">GoClusterin vertaissolmujen ohje <span aria-hidden="true">↗</span></a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="fi.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="Sivuston käytännöt">
+        <ul class="footer-links">
+          <li><a href="about-fi.php">Tietoa sivustosta</a></li>
+          <li><a href="cookies-fi.html">Evästeet</a></li>
+          <li><a href="privacy-fi.html">Tietosuoja</a></li>
+          <li><a href="terms-of-use-fi.html">Käyttöehdot</a></li>
+        </ul>
+      </nav>
+      <a class="back-to-top" href="#top">Takaisin alkuun <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

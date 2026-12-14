@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>Protokoll · DX Cluster-nätet</title>
+  <meta name="description" content="En fältvis referens till DX Cluster-nodprotokollet, från AK1A:s ursprungliga PC10–PC51-poster till tilläggen PC61, PC92 och PC93.">
+  <link rel="canonical" href="https://www.dxcluster.net/protocol-sv.html">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="bn" href="https://www.dxcluster.net/protocol-bn.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.dxcluster.net/protocol-zh-hans.html">
+  <link rel="alternate" hreflang="en" href="https://www.dxcluster.net/protocol.html">
+  <link rel="alternate" hreflang="fi" href="https://www.dxcluster.net/protocol-fi.html">
+  <link rel="alternate" hreflang="fr" href="https://www.dxcluster.net/protocol-fr.html">
+  <link rel="alternate" hreflang="de" href="https://www.dxcluster.net/protocol-de.html">
+  <link rel="alternate" hreflang="hi" href="https://www.dxcluster.net/protocol-hi.html">
+  <link rel="alternate" hreflang="it" href="https://www.dxcluster.net/protocol-it.html">
+  <link rel="alternate" hreflang="ja" href="https://www.dxcluster.net/protocol-ja.html">
+  <link rel="alternate" hreflang="pt" href="https://www.dxcluster.net/protocol-pt.html">
+  <link rel="alternate" hreflang="pa-Guru" href="https://www.dxcluster.net/protocol-pa.html">
+  <link rel="alternate" hreflang="ru" href="https://www.dxcluster.net/protocol-ru.html">
+  <link rel="alternate" hreflang="es" href="https://www.dxcluster.net/protocol-es.html">
+  <link rel="alternate" hreflang="sv" href="https://www.dxcluster.net/protocol-sv.html">
+  <link rel="alternate" hreflang="tr" href="https://www.dxcluster.net/protocol-tr.html">
+  <link rel="alternate" hreflang="uk" href="https://www.dxcluster.net/protocol-uk.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.dxcluster.net/protocol.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DXCluster.net">
+  <meta property="og:title" content="Protokoll · DX Cluster-nätet">
+  <meta property="og:description" content="Det ursprungliga PacketCluster-protokollet mellan noder och de tillägg som används av DXSpider, CC Cluster, AR-Cluster och andra noder.">
+  <meta property="og:url" content="https://www.dxcluster.net/protocol-sv.html">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:image" content="https://www.dxcluster.net/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DXCluster.net">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.dxcluster.net/protocol-sv.html#webpage", "url": "https://www.dxcluster.net/protocol-sv.html", "name": "Protokoll · DX Cluster-nätet", "description": "En fältvis referens till DX Cluster-nodprotokollet, från AK1A:s ursprungliga PC10–PC51-poster till tilläggen PC61, PC92 och PC93.", "inLanguage": "sv", "isPartOf": {"@id": "https://www.dxcluster.net/#website"}, "mainEntity": {"@type": "TechArticle", "headline": "Protokoll · DX Cluster-nätet", "description": "En fältvis referens till DX Cluster-nodprotokollet, från AK1A:s ursprungliga PC10–PC51-poster till tilläggen PC61, PC92 och PC93.", "inLanguage": "sv", "mainEntityOfPage": {"@id": "https://www.dxcluster.net/protocol-sv.html#webpage"}}}]}</script>
+  <link rel="stylesheet" href="style.css?v=957c2d90e218">
+  <script src="language.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="sv.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="Huvudmeny">
+        <ul class="nav-list">
+          <li><a href="sv.html#overview">Översikt</a></li>
+          <li><a href="sv.html#network">Så fungerar det</a></li>
+          <li><a href="protocol-sv.html" aria-current="page">Protokoll</a></li>
+          <li><a href="sv.html#software">Programvara</a></li>
+          <li><a class="nav-connect" href="sv.html#connect">Anslut <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Språk </span><img src="flags/se.png" alt="" width="20" height="14"> <span lang="sv">Svenska</span></summary>
+        <ul>
+          <li><a href="protocol-bn.html" lang="bn" hreflang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <span>বাংলা</span></a></li>
+          <li><a href="protocol-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <span>简体中文</span></a></li>
+          <li><a href="protocol.html" lang="en" hreflang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <span>English</span></a></li>
+          <li><a href="protocol-fi.html" lang="fi" hreflang="fi"><img src="flags/fi.png" alt="" width="20" height="14"> <span>Suomi</span></a></li>
+          <li><a href="protocol-fr.html" lang="fr" hreflang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <span>Français</span></a></li>
+          <li><a href="protocol-de.html" lang="de" hreflang="de"><img src="flags/de.png" alt="" width="20" height="14"> <span>Deutsch</span></a></li>
+          <li><a href="protocol-hi.html" lang="hi" hreflang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <span>हिन्दी</span></a></li>
+          <li><a href="protocol-it.html" lang="it" hreflang="it"><img src="flags/it.png" alt="" width="20" height="14"> <span>Italiano</span></a></li>
+          <li><a href="protocol-ja.html" lang="ja" hreflang="ja"><img src="flags/jp.png" alt="" width="20" height="14"> <span>日本語</span></a></li>
+          <li><a href="protocol-pt.html" lang="pt" hreflang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <span>Português</span></a></li>
+          <li><a href="protocol-pa.html" lang="pa-Guru" hreflang="pa-Guru"><img src="flags/in.png" alt="" width="20" height="14"> <span>ਪੰਜਾਬੀ</span></a></li>
+          <li><a href="protocol-ru.html" lang="ru" hreflang="ru"><img src="flags/ru.png" alt="" width="20" height="14"> <span>Русский</span></a></li>
+          <li><a href="protocol-es.html" lang="es" hreflang="es"><img src="flags/es.png" alt="" width="20" height="14"> <span>Español</span></a></li>
+          <li><a href="protocol-sv.html" lang="sv" hreflang="sv" aria-current="page"><img src="flags/se.png" alt="" width="20" height="14"> <span>Svenska</span></a></li>
+          <li><a href="protocol-tr.html" lang="tr" hreflang="tr"><img src="flags/tr.png" alt="" width="20" height="14"> <span>Türkçe</span></a></li>
+          <li><a href="protocol-uk.html" lang="uk" hreflang="uk"><img src="flags/ua.png" alt="" width="20" height="14"> <span>Українська</span></a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="hero protocol-hero">
+      <div class="container">
+        <p class="eyebrow hero-eyebrow">Teknisk referens för DX Cluster</p>
+        <h1>Protokoll</h1>
+        <p class="hero-intro">Så upprättar noder en länk, utbyter spottar och håller reda på rutter, från de ursprungliga AK1A PacketCluster-posterna till DXSpiders PC9x-tillägg.</p>
+      </div>
+    </header>
+
+    <div class="container protocol-layout">
+      <nav class="protocol-contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">På den här sidan</h2>
+        <ul>
+          <li><a href="#packetcluster">Ursprungligt PacketCluster</a>
+            <ul>
+              <li><a href="#framing">Postavgränsning och fältnotation</a></li>
+              <li><a href="#classic-link">Länketablering och vidarebefordran</a></li>
+              <li><a href="#classic-records">Referens för posterna PC10–PC51</a></li>
+            </ul>
+          </li>
+          <li><a href="#extensions">Protokolltillägg</a>
+            <ul>
+              <li><a href="#pc61">Spottrapporter med PC61</a></li>
+              <li><a href="#pc9x">Sekvenshantering och uppstart med PC9x</a></li>
+              <li><a href="#pc92">Topologi med PC92</a></li>
+              <li><a href="#pc93">Meddelanden med PC93</a></li>
+              <li><a href="#other-extensions">Övriga poster och kompatibilitet</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="protocol-article">
+        <section class="protocol-section" aria-labelledby="packetcluster">
+          <p class="eyebrow">Ursprungligt protokoll</p>
+          <h2 id="packetcluster">AK1A PacketCluster</h2>
+          <p class="protocol-lead">Dick Newell, AK1A, utformade PC-protokollet för noder anslutna via paketradio. Textposterna utgör fortfarande den gemensamma grunden för spottutbyte mellan olika implementationer. Varje implementation stöder sin delmängd av de ursprungliga funktionerna för konferens, post, databas och administration.</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">Ursprunglig PacketCluster-bilaga, bevarad i CLX-manualen <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="framing">Postavgränsning och fältnotation</h3>
+          <ul class="protocol-list">
+            <li>Postgräns. En äldre post börjar med ASCII <code>PC</code> och två siffror. Den ursprungliga paketlänken skickar en post per paket och avslutar den med vagnretur (<code>CR</code>, byte <code>0x0D</code>). En TCP-läsning kan ge en delpost eller flera poster. Tolka länkens radslut, inklusive <code>CRLF</code> där det används. Håll all Telnetförhandling utanför postens nyttolast.</li>
+            <li>Fältgräns. Ett cirkumflextecken (<code>^</code>, byte <code>0x5E</code>) skiljer fälten åt. Poster slutar ofta med <code>^</code> eller <code>^~</code> före radslutet. I <code>^^</code> är fältet mellan cirkumflextecknen tomt. I <code>^ ^</code> innehåller det ett blanksteg. Ett ensamt tilde kan ingå i en spottkommentar i moderna implementationer, så placeringen spelar roll.</li>
+            <li>Tid och frekvens. Spottfrekvensen anges i kHz, vanligen med en decimal på äldre länkar. Tidsstämplar för spottar använder normalt <code>DD-Mon-YYYY</code> och <code>HHMMZ</code> i UTC. DXSpider fyller ut ensiffriga dagar med mellanslag, som i <code>␠7-Dec-2026</code>, där <code>␠</code> betecknar ett ASCII-blanksteg. Solposter innehåller ett datum och en timme från <code>00</code> till <code>23</code> UTC. En nods anropssignal kan innehålla ett SSID, exempelvis <code>GB7AAA-2</code>.</li>
+            <li>Så läser du formaten nedan. Namnen i formatbeskrivningarna står för värden. Klammerparenteser grupperar upprepade fält, hakparenteser markerar valfria delar och tre punkter upprepar föregående grupp. De tecknen skickas aldrig i posten. <code>hop</code> skrivs som <code>H</code> följt av ett tal i decimal form.</li>
+          </ul>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Äldre postavgränsning och observerade överföringsformat <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-link">Länketablering och vidarebefordran</h3>
+          <p>De nodansvariga konfigurerar motpartens anropssignal, protokoll och anslutningsväg. På en TCP/Telnet-länk kan den anropande noden behöva ange anropssignal och lösenord. Den mottagande servern måste känna igen sessionen som en nodlänk. En vanlig användarinloggning får klustrets kommandoprompt och ett formaterat spottflöde.</p>
+          <p>I det här utbytet, som styrs från mottagarsidan, öppnar <code>GB7AAA-2</code> länken och <code>N0XYZ-1</code> tar emot den. Pilarna och markeringarna <code>CR</code> förklarar exemplet.</p>
+          <figure class="wire-example">
+            <figcaption>Klassisk uppstart och ping efter initieringen</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^PacketCluster^5457^~        [CR]
+GB7AAA-2 → N0XYZ-1   PC19^1^GB7AAA-2^0^5457^H5^      [CR]
+GB7AAA-2 → N0XYZ-1   PC16^GB7AAA-2^G4ABC - 1^H5^     [CR]
+GB7AAA-2 → N0XYZ-1   PC20^                            [CR]
+N0XYZ-1 → GB7AAA-2   PC19^1^N0XYZ-1^0^5457^H5^       [CR]
+N0XYZ-1 → GB7AAA-2   PC22^                            [CR]
+GB7AAA-2 → N0XYZ-1   PC51^N0XYZ-1^GB7AAA-2^1^        [CR]
+N0XYZ-1 → GB7AAA-2   PC51^GB7AAA-2^N0XYZ-1^0^        [CR]</code></pre>
+          </figure>
+          <p><code>PC18</code> begär initiering och identifierar mottagarens programvara eller kompatibilitetsversion. Den anropande noden skickar den konfiguration som får delas och avslutar sin fas med <code>PC20</code>. Mottagaren skickar sin konfiguration och <code>PC22</code>. Hälsningstexter, extra poster och mängden topologi som utbyts beror på programvara och länkregler. Sedan kan <code>PC51</code> testa nåbarheten oberoende av användarantalet.</p>
+          <p>Utsändningsposter som <code>PC11</code> sprids över behöriga länkar. En vidarebefordrande nod behåller normalt rapportens ursprungliga rapportör och nod, hoppar över den inkommande länken och minskar antalet återstående hopp. Vid noll sprids utsändningen inte vidare. Noder kan också kasta dubbletter eller filtrera efter meddelandetyp. Riktad trafik som talk, post eller ping följer en tillgänglig väg mot mottagaren. Det tidiga protokollet tillkännagav varje nods bild av nåbara stationer och fungerade bäst i ett träd av länkar. När gamla eller motstridiga annonser cirkulerade på flera vägar kunde två noder bedöma en tredje nods nåbarhet olika.</p>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-3.html" target="_blank" rel="noopener noreferrer">CLX-regler för utsändning, hopp och länkar <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="classic-records">Referens för posterna PC10–PC51</h3>
+          <p>Tabellerna omfattar alla 42 postnummer i den publicerade originalbilagan. Formaten är märkta när bilagan och senare implementationer skiljer sig åt. I adresserade poster anger <code>to-node</code> och <code>from-node</code> destination och källa. I svar är ordningen normalt omvänd.</p>
+
+          <h4 id="classic-spots">Spottar, solrapporter och historik</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-spots">
+              <thead><tr><th scope="col">Post</th><th scope="col">Överföringsformat och betydelse</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC11</code> DX i realtid</th><td><code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>Den ordning som DXSpider dokumenterar och använder. AK1A-bilagan anger <code class="wire-format">PC11^<wbr>kHz^<wbr>dx-call^<wbr>comment^<wbr>date^<wbr>utc^<wbr>spotter^<wbr>origin-node^<wbr>hop^~</code>Rapportören hörde DX-stationen. Ursprungsnoden accepterade rapporten och förblir densamma när spotten passerar andra noder.</td></tr>
+                <tr><th scope="row"><code>PC23</code> WWV</th><td><code class="wire-format">PC23^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>origin-node^<wbr>hop^~</code>Solflöde och geomagnetiska index, följda av en textprognos samt stationen och noden som rapporterade den.</td></tr>
+                <tr><th scope="row"><code>PC25</code> Begäran om sammanslagning</th><td><code class="wire-format">PC25^<wbr>to-node^<wbr>from-node^<wbr>dx-count^<wbr>wwv-count^</code>Ber motparten om högst det angivna antalet senaste DX- och WWV-poster. Noll hoppar över den kategorin. Noden kan fylla luckor med utbytet efter en bruten länk.</td></tr>
+                <tr><th scope="row"><code>PC26</code> DX-historik</th><td><code class="wire-format">PC26^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>node^~</code>En historisk DX-post. Originalbilagan anger sista fältet som destinationsstation. DXSpider godtar ett format som slutar med <code>^node^ ^~</code>, med ett reserverat blanksteg efter fältet, och sätter den frågande noden där i sammanslagningshanteraren. Tolka det utifrån sammanslagningen och motpartens protokollvariant.</td></tr>
+                <tr><th scope="row"><code>PC27</code> WWV-historik</th><td><code class="wire-format">PC27^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>forecast^<wbr>reporter^<wbr>node^~</code>En historisk WWV-post. Originalbilagan anger det sista fältet som destination. DXSpider sätter den frågande noden där i svaret och lägger till samma blankstegsfält som <code>PC26</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="wire-example">
+            <figcaption>Samma DX-spott mottagen och vidarebefordrad</figcaption>
+            <pre tabindex="0"><code>PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H5^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H4^~</code></pre>
+          </figure>
+
+          <h4 id="classic-routing">Topologi, närvaro och länkstatus</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-routing">
+              <thead><tr><th scope="col">Post</th><th scope="col">Överföringsformat och betydelse</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC16</code> Lägg till användare</th><td><code class="wire-format">PC16^<wbr>host-node^<wbr>{user conference here}^<wbr>…^<wbr>hop^</code>Tillkännager en eller flera användare på värdnoden. Varje trippel är ett enda cirkumflexavgränsat fält med tre blankstegsseparerade värden. Konferenstillståndet är <code>*</code> för i konferens eller <code>-</code> annars. Närvaron är <code>1</code> för här och <code>0</code> för borta.</td></tr>
+                <tr><th scope="row"><code>PC17</code> Ta bort användare</th><td><code class="wire-format">PC17^<wbr>user^<wbr>host-node^<wbr>hop^</code>Drar tillbaka användarens anknytning till noden. Vissa sammanställningar kastar om de två första etiketterna. Både AK1A-bilagan och DXSpiders generator sätter användaren först.</td></tr>
+                <tr><th scope="row"><code>PC18</code> Begär initiering</th><td><code class="wire-format">PC18^<wbr>software-description^<wbr>compat-version^~</code>Startar initieringen. Beskrivningen är fritext. Det numeriska versionsvärdet anger kompatibilitet. Nyare hälsningstexter kan innehålla kapacitetsmarkörer och sluta med ett ensamt cirkumflextecken.</td></tr>
+                <tr><th scope="row"><code>PC19</code> Lägg till nod</th><td><code class="wire-format">PC19^<wbr>{here^<wbr>node^<wbr>talk-flag^<wbr>compat-version}^<wbr>…^<wbr>hop^</code>Tillkännager nåbara noder. Varje nod använder fyra cirkumflexseparerade fält. Upprepa fälten för varje nod och lägg ett enda hoppfält sist.</td></tr>
+                <tr><th scope="row"><code>PC20</code> Initiering klar</th><td><code class="wire-format">PC20^</code>Markerar slutet på den anropande nodens inledande konfiguration i utbytet ovan.</td></tr>
+                <tr><th scope="row"><code>PC21</code> Ta bort nod</th><td><code class="wire-format">PC21^<wbr>node^<wbr>reason^<wbr>hop^</code>Drar tillbaka rutten till den angivna noden. Orsaksfältet är text.</td></tr>
+                <tr><th scope="row"><code>PC22</code> Konfiguration klar</th><td><code class="wire-format">PC22^</code>Markerar slutet på mottagarens inledande konfiguration och slutför utbytet ovan.</td></tr>
+                <tr><th scope="row"><code>PC24</code> Närvaro</th><td><code class="wire-format">PC24^<wbr>user^<wbr>here^<wbr>hop^</code>Ändrar användarens närvaroflagga till <code>1</code> eller <code>0</code> utan att ta bort användaren från noden.</td></tr>
+                <tr><th scope="row"><code>PC38</code> Nodlista</th><td><code class="wire-format">PC38^<wbr>node1,node2,…^~</code>Lista över anslutna noder i vissa initieringsutbyten. Originalbilagan visar ett kommaseparerat fält. DXSpider har även en generator som sammanfogar anropssignaler med cirkumflextecken.</td></tr>
+                <tr><th scope="row"><code>PC39</code> Frånkoppling</th><td><code class="wire-format">PC39^<wbr>node^<wbr>reason^</code>Borttagning av en nod på länknivå med angiven orsak. DXSpiders generator kan lägga till ett hoppfält.</td></tr>
+                <tr><th scope="row"><code>PC50</code> Antal användare</th><td><code class="wire-format">PC50^<wbr>node^<wbr>users^<wbr>hop^</code>Tillkännager antalet lokala användare och fungerar i vissa implementationer som en regelbunden livssignal. Antalet åtföljs inte av någon lista över anropssignaler.</td></tr>
+                <tr><th scope="row"><code>PC51</code> Ping</th><td><code class="wire-format">PC51^<wbr>to-node^<wbr>from-node^<wbr>flag^</code><code>1</code> begär svar. <code>0</code> är svaret, med nodernas anropssignaler omkastade. En nod kan pinga en direktansluten eller routad destination.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-messaging">Talk, meddelanden och konferens</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-messaging">
+              <thead><tr><th scope="col">Post</th><th scope="col">Överföringsformat och betydelse</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC10</code> Talkmeddelande</th><td><code class="wire-format">PC10^<wbr>sender^<wbr>target-or-via^<wbr>text^<wbr>bell^<wbr>recipient-slot^<wbr>origin-node^~</code>Vid direkt talk är första målet mottagaren och det senare mottagarfältet är tomt, vanligen ett blanksteg. Med en mellannod är första målet den noden och det senare fältet slutmottagaren. I bilagan anges ljudsignalen som <code>1</code> eller <code>0</code>. DXSpider skriver <code>*</code> i det fältet.</td></tr>
+                <tr><th scope="row"><code>PC12</code> Meddelande</th><td><code class="wire-format">PC12^<wbr>sender^<wbr>destination^<wbr>text^<wbr>sysop-flag^<wbr>origin-node^<wbr>wx-flag^<wbr>hop^~</code>Destinationen <code>*</code> gör meddelandet till en utsändning. En nodanropssignal gör det riktat. DXSpider använder <code>*</code> i sysopflaggan för sysopmeddelanden, ett blanksteg för vanliga meddelanden och <code>1</code> i väderflaggan för vädertrafik.</td></tr>
+                <tr><th scope="row"><code>PC13</code> Gå med i konferens</th><td><code class="wire-format">PC13^<wbr>user^<wbr>hop^</code>Tillkännager att den angivna användaren har gått in i det ursprungliga konferensläget.</td></tr>
+                <tr><th scope="row"><code>PC14</code> Lämna konferens</th><td><code class="wire-format">PC14^<wbr>user^<wbr>hop^</code>Tillkännager att samma användare har lämnat konferensläget.</td></tr>
+                <tr><th scope="row"><code>PC15</code> Konferenstext</th><td><code class="wire-format">PC15^<wbr>sender^<wbr>text^<wbr>hop^</code>Förmedlar ett meddelande till konferensdeltagarna. Modern gruppchatt använder vanligen en annan meddelandetyp.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-mail">Post, bulletiner och filöverföring</h4>
+          <p>Källan öppnar en överföring med <code>PC28</code>. Destinationen tilldelar ett strömnummer i <code>PC30</code>. Källan skickar <code>PC29</code>-rader på strömmen och väntar på <code>PC31</code>-kvittens enligt implementationens blockstorlek. <code>PC32</code> avslutar innehållet, <code>PC33</code> bekräftar att det är klart och <code>PC42</code> kan avbryta överföringen. Strömnumret hör till det här utbytet, så både nodparet och riktningen spelar roll.</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-mail">
+              <thead><tr><th scope="col">Post</th><th scope="col">Överföringsformat och betydelse</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC28</code> Ämne</th><td><code class="wire-format">PC28^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>sender^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^~</code>Föreslår överföring av ett meddelande. I DXSpider markerar <code>1</code> privat post och <code>0</code> en bulletin. Efter ämnet lägger DXSpider till BBS, antal rader per block, flagga för mottagningskvitto, mellannod och ursprungsnod, i den ordningen.</td></tr>
+                <tr><th scope="row"><code>PC29</code> Textrad</th><td><code class="wire-format">PC29^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>text^~</code>Skickar en rad av innehållet till destinationen. En tom rad kan representeras av ett blanksteg.</td></tr>
+                <tr><th scope="row"><code>PC30</code> Ämneskvittens</th><td><code class="wire-format">PC30^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Godtar huvudet och skickar strömnumret i svaret till avsändaren.</td></tr>
+                <tr><th scope="row"><code>PC31</code> Textkvittens</th><td><code class="wire-format">PC31^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Kvitterar ett block av rader och låter avsändaren fortsätta.</td></tr>
+                <tr><th scope="row"><code>PC32</code> Textslut</th><td><code class="wire-format">PC32^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Signalerar att avsändaren har skickat hela innehållet.</td></tr>
+                <tr><th scope="row"><code>PC33</code> Slutkvittens</th><td><code class="wire-format">PC33^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Skickar slutkvittensen till avsändaren.</td></tr>
+                <tr><th scope="row"><code>PC40</code> Vidarebefordran av fil</th><td><code class="wire-format">PC40^<wbr>to-node^<wbr>from-node^<wbr>filename^<wbr>bulletin-flag^<wbr>lines^</code>Öppnar en filöverföring med angivet filnamn. Flaggan anger hantering som bulletin. DXSpiders generator använder blockstorleken i rader i sista fältet.</td></tr>
+                <tr><th scope="row"><code>PC42</code> Avbrott</th><td><code class="wire-format">PC42^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Avbryter den angivna pågående överföringen.</td></tr>
+                <tr><th scope="row"><code>PC43</code> Extern post</th><td><code class="wire-format">PC43^<wbr>to-node^<wbr>from-node^<wbr>recipient^<wbr>date^<wbr>utc^<wbr>private^<wbr>subject^<wbr>line-count^~</code>Ursprunglig ämnespost för extern post. Det dokumenterade formatet saknar en individuell avsändare. CLX och DXSpider stöder inte detta historiska postformat.</td></tr>
+                <tr><th scope="row"><code>PC49</code> Radera bulletin</th><td><code class="wire-format">PC49^<wbr>sender^<wbr>subject^<wbr>hop^~</code>Sprider en begäran om att ta bort den angivna bulletinen. Behörigheter och vidarebefordringsregler varierar mellan noder.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="classic-services">Fjärrtjänster och användardata</h4>
+          <p>Posterna adresserar en nod eller sprider användaruppgifter. Stödet är valfritt. Åtkomst till fjärrkommandon och databasuppdateringar beror på mottagarens sysopinställningar.</p>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="classic-services">
+              <thead><tr><th scope="col">Post</th><th scope="col">Överföringsformat och betydelse</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC34</code> Kommando</th><td><code class="wire-format">PC34^<wbr>to-node^<wbr>from-node^<wbr>command^~</code>Äldre begäran om att köra ett godkänt fjärrkommando.</td></tr>
+                <tr><th scope="row"><code>PC35</code> Kommandosvar</th><td><code class="wire-format">PC35^<wbr>to-node^<wbr>from-node^<wbr>output^~</code>Returnerar kommandots utdata till den frågande noden.</td></tr>
+                <tr><th scope="row"><code>PC36</code> Visningskommando</th><td><code class="wire-format">PC36^<wbr>to-node^<wbr>from-node^<wbr>show-command^~</code>Begär fjärrvisning eller en fjärrfråga. DXSpider använder samma hanterare som för <code>PC34</code>.</td></tr>
+                <tr><th scope="row"><code>PC37</code> Databasåtgärd</th><td><code class="wire-format">PC37^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>command^~</code>Originalbilagan beskriver det som ett kommando kopplat till en databasuppdatering. En senare sammanfattning visar en extra användare före strömmen. Det formatet är versionsspecifikt.</td></tr>
+                <tr><th scope="row"><code>PC41</code> Användaruppgifter</th><td><code class="wire-format">PC41^<wbr>user^<wbr>type^<wbr>value^<wbr>hop^~</code>Publicerar en egenskap för en anropssignal. DXSpider tolkar typerna <code>1</code> som namn, <code>2</code> som QTH, <code>3</code> som latitud och longitud, <code>4</code> som hemnod och <code>5</code> som lokatorruta.</td></tr>
+                <tr><th scope="row"><code>PC44</code> Databasfråga</th><td><code class="wire-format">PC44^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>database^<wbr>key^<wbr>user^</code>Begär en nyckel ur databasen som kvalificeraren anger, för den angivna användarens räkning.</td></tr>
+                <tr><th scope="row"><code>PC45</code> Sökresultat</th><td><code class="wire-format">PC45^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>result^~</code>Returnerar data för frågeströmmen. DXSpiders nuvarande generator avslutar raden med ett ensamt cirkumflextecken.</td></tr>
+                <tr><th scope="row"><code>PC46</code> Fråga klar</th><td><code class="wire-format">PC46^<wbr>to-node^<wbr>from-node^<wbr>stream^</code>Markerar slutet på strömmens resultat.</td></tr>
+                <tr><th scope="row"><code>PC47</code> Databasuppdatering</th><td><code class="wire-format">PC47^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>database^<wbr>key^<wbr>stream^<wbr>type^</code>Ursprunglig databasuppdateringspost. Det sista typfältet finns i AK1A-bilagan men saknas i DXSpiders historiska sammanfattning.</td></tr>
+                <tr><th scope="row"><code>PC48</code> Användardatabas</th><td><code class="wire-format">PC48^<wbr>to-node^<wbr>from-node^<wbr>stream^<wbr>qualifier^<wbr>key^<wbr>user^</code>Använder samma fältordning som <code>PC44</code> för en användardatabasåtgärd. Originalbilagan kallar den en uppdatering. Senare dokumentation kallar den en begäran.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-line"><a href="https://www.febo.com/packet/clx/clx-7.html" target="_blank" rel="noopener noreferrer">AK1A:s postlista och CLX:s stödmatris <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">DXSpiders postgeneratorer <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXMsg.pm" target="_blank" rel="noopener noreferrer">DXSpiders tillståndsmaskin för post <span aria-hidden="true">↗</span></a></p>
+        </section>
+
+        <section class="protocol-section" aria-labelledby="extensions">
+          <p class="eyebrow">Senare protokolltillägg</p>
+          <h2 id="extensions">Utökade spottar och PC9x-routning</h2>
+          <p class="protocol-lead">CC Cluster lade till adressmetadata i spottar. DXSpider lade till en ursprungsbaserad routningsmodell och ett gemensamt format för talk, meddelanden och chatt. Moderna noder kan förhandla om de funktionerna per länk och fortsätta utbyta klassiska poster med äldre noder.</p>
+
+          <h3 id="pc61">Spottrapporter med PC61</h3>
+          <p>Lee Sawkins, VE7CC, införde <code>PC61</code>. Det följer den vanliga fältordningen i <code>PC11</code> och sätter den ursprungliga rapportörens IP-adress mellan ursprungsnodens anropssignal och hoppräknaren. Adressen kan vara IPv4 eller IPv6. Vissa versioner och relän godtar ett tomt adressfält. Validerings- och vidarebefordringsregler kan skilja sig. Rapportörens adress är en uppgift från ursprungssystemet. TCP-motpartens adress identifierar bara den direkta förbindelsen. PC61 kan bära en frekvens med fler decimaler. DXSpider Mojos lokala formatering skickar fortfarande en decimal, så mottagen precision kan skilja sig från den som noden själv skapar.</p>
+          <figure class="wire-example">
+            <figcaption>PC61 på en länk med stöd och PC11 på en äldre länk</figcaption>
+            <pre tabindex="0"><code>PC61^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^192.0.2.17^H4^~
+PC11^14025.0^3Y0J^13-Dec-2026^1427Z^CW UP 2^G4ABC^GB7AAA-2^H3^</code></pre>
+          </figure>
+          <p>Vid den här nedgraderingen i DXSpider-stil tar relänoden bort adressen och använder <code>PC11</code> med minskad hoppräknare. Radslutet kan variera mellan implementationer. En nod som får båda formaten för en observation kan kasta dubbletten och om möjligt behålla versionen med adress. Adressen i exemplet är reserverad för dokumentation.</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Protokollanteckningar för PC61 och PC9x <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProt.pm" target="_blank" rel="noopener noreferrer">Vidarebefordran av spottar i DXSpider <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc9x">Sekvenshantering och uppstart med PC9x</h3>
+          <p>Ramar för routning och meddelanden börjar med ursprungsnodens anropssignal och en tidsstämpel för sekvensen. Heltalsdelen är sekunder sedan midnatt UTC, från <code>0</code> till <code>86399</code>. Om samma ursprung skapar flera poster på en sekund läggs stigande suffix till, som <code>.01</code> och <code>.02</code>. Nuvarande DXSpider validerar <code>PC92</code>-ID:n för topologi och livstecken med högst två suffixsiffror. Äldre dokumentation beskriver en mer allmän sekvens med bråkdelar. Vid midnatt börjar jämförelsen om. Noder jämför med sin egen UTC-klocka för att avvisa orimliga, inaktuella eller återuppspelade poster.</p>
+          <p>En nod håller sekvenstillstånd och dubblettstatus per ursprung, så två vägar genom nätet bär samma händelseidentitet. Godkända utsändningar i transit behåller anropssignal, tidsstämpel och nyttolast och förlorar ett hopp. På så vis kan nätet ha redundanta länkar utan att ständigt behandla om en cirkulerande annons. Riktad talk kan använda en vald rutt. PC11 och PC61 behåller egna spottidsstämplar och egen dubbletthantering.</p>
+          <figure class="wire-example">
+            <figcaption>Exempel på DXSpider-uppstart baserat på publicerad nodspårning</figcaption>
+            <pre tabindex="0"><code>N0XYZ-1 → GB7AAA-2   PC18^DXSpider Version: 1.57 Build: 569 pc9x^5457^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320^A^^5N0XYZ-1^H99^
+GB7AAA-2 → N0XYZ-1   PC92^GB7AAA-2^52320.01^K^5GB7AAA-2:5457:569^1^1^H99^
+GB7AAA-2 → N0XYZ-1   PC20^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320^A^^5GB7AAA-2^H99^
+N0XYZ-1 → GB7AAA-2   PC92^N0XYZ-1^52320.01^K^5N0XYZ-1:5457:569^1^0^H99^
+N0XYZ-1 → GB7AAA-2   PC22^</code></pre>
+          </figure>
+          <p>Mottagaren tillkännager stöd i <code>PC18</code>. I det här DXSpider-flödet bekräftar en giltig inledande <code>PC92</code> från den konfigurerade motparten modern routning för sessionen. <code>PC20</code> och <code>PC22</code> avgränsar fortfarande initieringen. PC9x kan stängas av i nodinställningarna och DXSpider kan välja äldre routning om den nödvändiga trafiken saknas. Kontrollera hela utbytet och efterföljande ramar när du felsöker det förhandlade läget.</p>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Dokumenterad uppstartsspårning för DXSpider <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">Aktuell sekvens- och handskakningslogik <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc92">PC92-topologi och livstecken</h3>
+          <p>Varje modern nod skapar sin egen bild av direktanslutna grannar och användare. Den kan också ange medlemskap för en direktansluten klassisk nod. Andra noder vidarebefordrar godkända annonser och sammanställer sin routningsbild med varje rapports ursprung bevarat.</p>
+
+          <h4 id="pc92-actions">PC92-undertyper och fältordning</h4>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="pc92-actions">
+              <thead><tr><th scope="col">Undertyp</th><th scope="col">Överföringsformat och betydelse</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>A</code> Lägg till</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>A^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>Lägger till eller uppdaterar angivna anknytningar för subjektet. Utelämnade objekt ligger kvar i det befintliga medlemskapet.</td></tr>
+                <tr><th scope="row"><code>C</code> Ögonblicksbild</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>C^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>Fullständig konfiguration av subjektets annonserade medlemskap. Mottagaren stämmer av tillägg och återkallelser mot föregående ögonblicksbild. En inbyggd C-post från en aktuell DXSpider lämnar reläfältet tomt och börjar objektlistan med ursprungsnoden.</td></tr>
+                <tr><th scope="row"><code>D</code> Ta bort</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>D^<wbr>relay^<wbr>object^<wbr>…^<wbr>hop^</code>Drar tillbaka angivna anknytningar. Andra källor kan fortfarande annonsera vägar till objekten. Nuvarande DXSpider kan även tolka en D-post som bara anger relät som att det klassiska relät dras tillbaka från ursprunget.</td></tr>
+                <tr><th scope="row"><code>K</code> Livstecken</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>K^<wbr>node-object^<wbr>node-count^<wbr>user-count[^<wbr>address][^<wbr>build-id]^<wbr>hop^</code>Uppdaterar livsstatus och förmedlar antal och valfria programmetadata. Nodobjektet kan innehålla en kompatibilitetsversion och ett byggnummer. De separata fälten för adress och bygg-ID är valfria. Om bygg-ID anges utan adress ska adressfältet vara kvar tomt.</td></tr>
+                <tr><th scope="row"><code>F</code> Sök rutt</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>F^<wbr>requester^<wbr>target^<wbr>hop^</code>Valfri begäran om att hitta en rutt i DXSpider. Stödet varierar mellan implementationer och versioner.</td></tr>
+                <tr><th scope="row"><code>R</code> Svar på ruttsökning</th><td><code class="wire-format">PC92^<wbr>origin^<wbr>id^<wbr>R^<wbr>recipient^<wbr>target^<wbr>route-flag^<wbr>ping-ms^<wbr>hop^</code>Valfritt svar som återger rapporterad rutt och fördröjning i millisekunder. DXSpiders hanterare skiljer en direkt anknytning (<code>1</code>) från en rutt via en annan nod (<code>2</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Reläfältet och nod- eller användarobjekt</h4>
+          <p>För <code>A</code>, <code>C</code> och <code>D</code> är fältet direkt efter undertypen reserverat för relät. Ett tomt reläfält syns som två cirkumflextecken i följd och betyder att ursprunget är subjektet. Med ett separat relä hör sekvens-ID:t till ursprunget, medan relät är det subjekt vars medlemskap beskrivs. Äldre inspelningar kan upprepa ursprunget i det reserverade fältet. I <code>K</code> är fältet direkt efter undertypen det explicita nodobjektet, följt av de två antalsfälten.</p>
+          <p>Ett objekt börjar med en siffra som kodar tre flaggor. Lägg till <code>1</code> för närvaro, <code>2</code> för en traditionell extern nod och <code>4</code> för en nod. Då är <code>1G4ABC</code> en närvarande användare, <code>4N0XYZ-1</code> en nod med närvarobiten av, <code>5N0XYZ-1</code> en närvarande nod och <code>7W1XYZ-3</code> en närvarande traditionell nod. Anropssignalen följer direkt på siffran. Valfria metadata följer efter ett kolon.</p>
+          <p>I DXSpiders A/C/D-poster kan ett objekt ha en version, en adress eller båda. Dagens avkodare godtar också historiska kombinationer av version och byggnummer. Exempelvis lägger <code>7W1XYZ-3:5457</code> till versionsmetadata och <code>1G4ABC:192.0.2.17</code> innehåller en IPv4-adress. Inbäddad IPv6 använder kommatecken i stället för kolon. <code>2001,db8,,17</code> avkodas som <code>2001:db8::17</code>. De separata adressfälten i <code>PC61</code> och <code>PC92 K</code> använder normal IP-adressnotation.</p>
+          <figure class="wire-example">
+            <figcaption>Egen ögonblicksbild, användarändringar, klassisk nodbild och livstecken</figcaption>
+            <pre tabindex="0"><code>PC92^GB7AAA-2^52321^C^^5GB7AAA-2:5457^5N0XYZ-1^1G4ABC:2001,db8,,17^H99^
+PC92^GB7AAA-2^52322^A^^1G4DEF^H99^
+PC92^GB7AAA-2^52323^D^^1G4ABC^H99^
+PC92^GB7AAA-2^52324^C^7W1XYZ-3:5457^1K1XYZ^H99^
+PC92^GB7AAA-2^52325^K^5GB7AAA-2:5457:940^2^1^^mojo/example^H99^</code></pre>
+          </figure>
+          <p>Första raden visar <code>GB7AAA-2</code>:s egen ögonblicksbild. De två följande lägger till <code>G4DEF</code> och tar bort <code>G4ABC</code>. Fjärde raden beskriver ett annat subjekt, <code>W1XYZ-3</code>, som nås via en klassisk länk. Det sista livstecknet anger två noder och en användare. De intilliggande cirkumflextecknen efter användarantalet lämnar det separata adressfältet tomt.</p>
+          <p>Periodiska <code>C</code>-poster stämmer av missade ändringar, och <code>K</code>-poster förmedlar närvaro och antal mellan ögonblicksbilder. Gammalt tillstånd åldras ut enligt programvara och konfiguration. Den granskade DXSpider Mojo-källkoden schemalägger som standard egna ögonblicksbilder var fjärde timme, med en snabbare uppdatering efter länkstart, och livstecken varje timme. Intervallen är lokala inställningar. Vid gränsen till en klassisk länk kan äldre nod- och användarposter som stöds översättas till PC92 eller återges som äldre annonser. En klassisk nods inlärda bild av avlägsna noder är svagare belägg än dess direkta anknytningar.</p>
+          <p class="source-line"><a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">PC92-generatorer och fältformat <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtHandle.pm" target="_blank" rel="noopener noreferrer">PC92-avkodning och topologihantering <span aria-hidden="true">↗</span></a> · <a href="https://wiki.dxcluster.org/wiki/DXSpider_Variables_Reference" target="_blank" rel="noopener noreferrer">DXSpiders tidsvariabler <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="pc93">Talk, meddelanden och chatt med PC93</h3>
+          <code class="wire-format">PC93^<wbr>origin^<wbr>id^<wbr>destination^<wbr>sender^<wbr>via^<wbr>text[^<wbr>original-node][^<wbr>sender-ip]^<wbr>hop^</code>
+          <p><code>origin</code> och <code>id</code> identifierar PC9x-höljet. Destinationen styr leveransen. En routbar anropssignal får riktad talk. <code>*</code> betecknar ett allmänt meddelande, <code>SYSOP</code> riktar det till sysoppar och <code>WX</code> betecknar väder. Gruppnamn som <code>#9000</code> identifierar chatt. Chatttext kan inledas med ett löpnummer från <code>#1</code> till <code>#999</code> och ett blanksteg så att mottagare kan skilja upprepad text åt. DXSpider godtar <code>*</code> som obegränsat via-värde. I de fall det stöds kan viafältet innehålla en nod eller en lokal routningsbegränsning.</p>
+          <p>De publicerade PC93-anteckningarna anger <code>%5E</code> för cirkumflex i text. Den granskade Mojo-generatorn ersätter det med <code>~</code>, så bevara motpartens kodning vid vidarebefordran. Fältet för ursprunglig nod identifierar en äldre källa bakom en ram som skapats av en gateway, och det valfria IP-fältet beskriver avsändaren. Om bara IP anges lämnas fältet för ursprunglig nod tomt. IPv4 anges normalt. IPv6-hantering varierar mellan implementationer. I den granskade Mojo-källan ersätter generatorn första kolonet med ett kommatecken, medan mottagaren kontrollerar fältet som IP-adress, så adressmetadata kan gå förlorade mellan vissa noder.</p>
+          <p>En nod kan leverera meddelandet till egna användare, vidarebefordra den moderna ramen eller översätta lämpliga meddelanden till <code>PC10</code>-talk och <code>PC12</code>-meddelanden på klassiska länkar. Nyare metadata kan utelämnas vid översättningen.</p>
+          <figure class="wire-example">
+            <figcaption>Riktad talk, utsändning med adress och gruppchatt</figcaption>
+            <pre tabindex="0"><code>PC93^GB7AAA-2^52330^K1XYZ^G4ABC^*^Are you on 20m?^H99^
+PC93^GB7AAA-2^52331^*^G4ABC^*^Club net at 1800Z^^192.0.2.17^H99^
+PC93^GB7AAA-2^52332^#9000^G4ABC^*^#27 Good evening^H99^</code></pre>
+          </figure>
+          <p class="source-line"><a href="https://wiki.dxcluster.org/wiki/DXSpider_PC_Packet_Cluster_Protocol" target="_blank" rel="noopener noreferrer">Publicerade PC93-definitioner <span aria-hidden="true">↗</span></a> · <a href="https://github.com/EA3CV/dxspider/blob/mojo/perl/DXProtout.pm" target="_blank" rel="noopener noreferrer">Mojos PC93-generator <span aria-hidden="true">↗</span></a></p>
+
+          <h3 id="other-extensions">Övriga poster och implementationsskillnader</h3>
+          <div class="table-frame">
+            <table class="protocol-table" aria-labelledby="other-extensions">
+              <thead><tr><th scope="col">Post</th><th scope="col">Överföringsformat och betydelse</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>PC73</code> WCY</th><td><code class="wire-format">PC73^<wbr>date^<wbr>utc-hour^<wbr>sfi^<wbr>a-index^<wbr>k-index^<wbr>expected-k^<wbr>sunspots^<wbr>solar-activity^<wbr>geomagnetic-field^<wbr>aurora^<wbr>reporter^<wbr>origin-node^<wbr>hop^</code>Utökad vågutbredningsbulletin. Jämfört med WWV-posten ingår förväntat K, solfläckstal och separata fält för solaktivitet, geomagnetiskt fält och norrsken.</td></tr>
+                <tr><th scope="row"><code>PC75</code> Odefinierad nyttolast</th><td>Paketsammanfattningen definierar inte nyttolasten. DXSpiders hanterare använder nyttolastens första fält som destination och kan vidarebefordra posten. Det beteendet definierar i sig inget portabelt nyttolastformat.</td></tr>
+                <tr><th scope="row"><code>PC84</code> / <code>PC85</code> CLX-kommandon</th><td><code class="wire-format">PC84^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>command^~<br>PC85^<wbr>to-node^<wbr>from-node^<wbr>user^<wbr>output^~</code>CLX-begäran och svar för fjärrkommando. Användarfältet identifierar operatören utöver de två nodidentiteterna. Det är senare CLX-poster utanför AK1A:s ursprungliga intervall.</td></tr>
+                <tr><th scope="row"><code>PC91</code> Spottvariant</th><td><code class="wire-format">PC91^<wbr>origin^<wbr>id^<wbr>kHz^<wbr>dx-call^<wbr>date^<wbr>utc^<wbr>comment^<wbr>spotter^<wbr>address^<wbr>hop^~</code>DXSpider har en tidsstämplad spottgenerator och kan annonsera <code>91</code> i sin hälsningstext. I den granskade Mojo-källan är dess vanliga gren för spottvidarebefordran avstängd. Kompatibel spottrafik använder fortfarande <code>PC11</code> eller <code>PC61</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="protocol-list">
+            <li>DXSpider förhandlar PC9x per motpart. Moderna sessioner använder PC92 för topologi och PC93 för meddelanden vid sidan av vanliga spottrapporter. Äldre motparter kan fortfarande utbyta klassiska ramar enligt länkkonfigurationen.</li>
+            <li>CC Cluster införde PC61 och har även moderna routningsutbyten i dokumenterade interoperabilitetstester. En CC Cluster-session kan skilja sig från DXSpiders mottagarstyrda handskakning. <code>CC11</code> och <code>CC61</code> är utökade klientformat som beskrivs i CC User-manualen.</li>
+            <li>AR-Cluster 6.6 erbjuder ett PCxx/PC9x-läge för nodlänkar till DXSpider och CC Cluster. Två lämpligt konfigurerade ARC6.6-noder kan också förhandla PC9x över ARC6:s eget ramformat. Klassiska ARC6-konfigurationer kan använda ARX, och ARC4 har en egen kompatibilitetsväg.</li>
+            <li>GoCluster dokumenterar PC92 A/C/D/K och särskilda handskakningsprofiler för DXSpider och CC Cluster. Dokumentationen omfattar delar av bryggningen till klassisk topologi. Kontrollera stöd för funktioner och uppstart mot motpartens implementation och version.</li>
+          </ul>
+          <p class="source-line"><a href="https://www.g4ifb.com/CC_User_Manual.pdf#page=8" target="_blank" rel="noopener noreferrer">Översikt över CC Users överföringsformat <span aria-hidden="true">↗</span></a> · <a href="https://www.arcluster.org/sysop-guide/" target="_blank" rel="noopener noreferrer">AR-Clusters nodlägen <span aria-hidden="true">↗</span></a> · <a href="https://github.com/N2WQ/GoCluster/blob/main/peer/README.md" target="_blank" rel="noopener noreferrer">Referens för GoClusters nodlänkar <span aria-hidden="true">↗</span></a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="sv.html">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>DX<span class="brand-accent">Cluster</span><span class="brand-domain">.net</span></span>
+      </a>
+      <nav aria-label="Webbplatsens villkor och policyer">
+        <ul class="footer-links">
+          <li><a href="about-sv.php">Om webbplatsen</a></li>
+          <li><a href="cookies-sv.html">Kakor</a></li>
+          <li><a href="privacy-sv.html">Integritet</a></li>
+          <li><a href="terms-of-use-sv.html">Användarvillkor</a></li>
+        </ul>
+      </nav>
+      <a class="back-to-top" href="#top">Tillbaka till toppen <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
