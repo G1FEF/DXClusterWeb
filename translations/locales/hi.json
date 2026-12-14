@@ -337,7 +337,7 @@
   "contact-email": "संपर्क ईमेल पता",
   "contact-subject": "विषय",
   "contact-message": "संदेश",
-  "contact-captcha-label": "गणित के सवाल का जवाब दें",
+  "contact-captcha-label": "गणित का सवाल:",
   "contact-submit": "संदेश भेजें",
   "about-hosting": "{1} इस साइट की होस्टिंग निःशुल्क उपलब्ध कराता है।",
   "contact-sent": "धन्यवाद। आपका संदेश जमा हो गया है।",

@@ -337,7 +337,7 @@
   "contact-email": "連絡先メールアドレス",
   "contact-subject": "件名",
   "contact-message": "お問い合わせ内容",
-  "contact-captcha-label": "計算問題に答えてください",
+  "contact-captcha-label": "計算チェック：",
   "contact-submit": "送信する",
   "about-hosting": "このサイトは {1} により無料でホスティングされています。",
   "contact-sent": "お問い合わせを受け付けました。ありがとうございます。",

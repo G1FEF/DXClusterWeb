@@ -337,7 +337,7 @@
   "contact-email": "যোগাযোগের ইমেইল ঠিকানা",
   "contact-subject": "বিষয়",
   "contact-message": "বার্তা",
-  "contact-captcha-label": "অঙ্কের প্রশ্নের উত্তর দিন",
+  "contact-captcha-label": "অঙ্কের প্রশ্ন:",
   "contact-submit": "বার্তা পাঠান",
   "about-hosting": "এই সাইটটি বিনা খরচে হোস্ট করে {1}।",
   "contact-sent": "ধন্যবাদ। আপনার বার্তা জমা হয়েছে।",

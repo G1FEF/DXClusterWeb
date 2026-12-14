@@ -337,7 +337,7 @@
   "contact-email": "İletişim e-posta adresi",
   "contact-subject": "Konu",
   "contact-message": "Mesaj",
-  "contact-captcha-label": "İşlemin sonucunu yazın",
+  "contact-captcha-label": "İşlem kontrolü:",
   "contact-submit": "Mesajı gönder",
   "about-hosting": "Bu site {1} tarafından ücretsiz olarak barındırılır.",
   "contact-sent": "Teşekkürler. Mesajınız gönderildi.",

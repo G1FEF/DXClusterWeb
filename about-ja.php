@@ -129,13 +129,10 @@ $fields = $contact['fields'];
               <textarea id="contact-message" name="message" rows="7"
                         maxlength="<?= DXCLUSTER_CONTACT_LIMITS['message'] ?>" required><?= dxcluster_contact_escape($fields['message']) ?></textarea>
             </div>
-            <div class="contact-wide">
-              <label for="contact-captcha">計算問題に答えてください</label>
-              <div class="contact-captcha">
-                <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span>
-                <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
-                       autocomplete="off" aria-describedby="contact-question" required>
-              </div>
+            <div class="contact-wide contact-captcha">
+              <label for="contact-captcha">計算チェック： <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span></label>
+              <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
+                     autocomplete="off" required>
             </div>
             <div class="contact-wide">
               <button type="submit" class="button button-primary">送信する</button>

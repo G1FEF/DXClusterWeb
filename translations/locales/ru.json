@@ -337,7 +337,7 @@
   "contact-email": "Адрес электронной почты для связи",
   "contact-subject": "Тема",
   "contact-message": "Сообщение",
-  "contact-captcha-label": "Решите пример",
+  "contact-captcha-label": "Решите пример:",
   "contact-submit": "Отправить сообщение",
   "about-hosting": "{1} бесплатно предоставляет хостинг для этого сайта.",
   "contact-sent": "Спасибо. Ваше сообщение отправлено.",

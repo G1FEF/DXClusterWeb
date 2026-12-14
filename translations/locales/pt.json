@@ -337,7 +337,7 @@
   "contact-email": "E-mail de contato",
   "contact-subject": "Assunto",
   "contact-message": "Mensagem",
-  "contact-captcha-label": "Resolva a conta",
+  "contact-captcha-label": "Faça a conta:",
   "contact-submit": "Enviar mensagem",
   "about-hosting": "O site é hospedado gratuitamente pela {1}.",
   "contact-sent": "Obrigado. Sua mensagem foi enviada.",

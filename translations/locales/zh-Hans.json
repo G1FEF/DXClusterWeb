@@ -337,7 +337,7 @@
   "contact-email": "联系邮箱",
   "contact-subject": "主题",
   "contact-message": "留言",
-  "contact-captcha-label": "请回答算术题",
+  "contact-captcha-label": "算术验证：",
   "contact-submit": "发送留言",
   "about-hosting": "本站由 {1} 免费托管。",
   "contact-sent": "谢谢，您的留言已提交。",

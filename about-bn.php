@@ -129,13 +129,10 @@ $fields = $contact['fields'];
               <textarea id="contact-message" name="message" rows="7"
                         maxlength="<?= DXCLUSTER_CONTACT_LIMITS['message'] ?>" required><?= dxcluster_contact_escape($fields['message']) ?></textarea>
             </div>
-            <div class="contact-wide">
-              <label for="contact-captcha">অঙ্কের প্রশ্নের উত্তর দিন</label>
-              <div class="contact-captcha">
-                <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span>
-                <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
-                       autocomplete="off" aria-describedby="contact-question" required>
-              </div>
+            <div class="contact-wide contact-captcha">
+              <label for="contact-captcha">অঙ্কের প্রশ্ন: <span id="contact-question"><?= $contact['left'] ?> + <?= $contact['right'] ?> =</span></label>
+              <input type="number" id="contact-captcha" name="captcha" min="2" max="18" inputmode="numeric"
+                     autocomplete="off" required>
             </div>
             <div class="contact-wide">
               <button type="submit" class="button button-primary">বার্তা পাঠান</button>

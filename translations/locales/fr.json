@@ -337,7 +337,7 @@
   "contact-email": "Adresse e-mail de contact",
   "contact-subject": "Objet",
   "contact-message": "Message",
-  "contact-captcha-label": "Résolvez le calcul",
+  "contact-captcha-label": "Calcul de contrôle :",
   "contact-submit": "Envoyer le message",
   "about-hosting": "Ce site est hébergé gratuitement par {1}.",
   "contact-sent": "Merci. Votre message a été transmis.",
