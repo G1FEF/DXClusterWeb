@@ -249,11 +249,11 @@ code {
   z-index: 3;
   inset-block-start: calc(100% + .4rem);
   inset-inline-end: 0;
-  min-width: 10rem;
-  max-height: min(65vh, 29rem);
+  inline-size: min(19rem, 100vw - 2rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .1rem .35rem;
   margin: 0;
   padding: .3rem;
-  overflow: auto;
   border: 1px solid #476575;
   border-radius: .4rem;
   background: var(--navy-deep);
@@ -261,11 +261,15 @@ code {
   list-style: none;
 }
 
+.language-picker[open] ul {
+  display: grid;
+}
+
 .language-picker a {
   display: flex;
   align-items: center;
   gap: .55rem;
-  padding: .4rem .58rem;
+  padding: .32rem .48rem;
   border-radius: .25rem;
   color: #e7eff8;
   font-size: .9rem;
@@ -287,6 +291,20 @@ code {
 .language-picker a[aria-current="page"] {
   color: var(--mint);
   font-weight: 700;
+}
+
+@media (max-height: 24rem) {
+  .language-picker a {
+    padding-block: .24rem;
+    line-height: 1.4;
+  }
+}
+
+@media (min-width: 30rem) and (max-height: 27rem) {
+  .language-picker ul {
+    inline-size: 27rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .hero {
