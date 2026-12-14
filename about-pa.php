@@ -47,8 +47,8 @@ $fields = $contact['fields'];
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DXCluster.net">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["AboutPage", "ContactPage"], "@id": "https://www.dxcluster.net/about-pa.php#webpage", "url": "https://www.dxcluster.net/about-pa.php", "name": "ਸਾਈਟ ਬਾਰੇ | DXCluster.net", "description": "DXCluster.net, ਇਸ ਦੀ ਦੇਖਭਾਲ ਕਰਨ ਵਾਲੇ ਸਵੈਸੇਵਕਾਂ ਅਤੇ ਉਨ੍ਹਾਂ ਨਾਲ ਸੰਪਰਕ ਕਰਨ ਬਾਰੇ ਜਾਣਕਾਰੀ।", "inLanguage": "pa-Guru", "isPartOf": {"@id": "https://www.dxcluster.net/#website"}}]}</script>
-  <link rel="stylesheet" href="style.css?v=758eb72ec200">
-  <script src="language.js?v=223fd6647864" defer></script>
+  <link rel="stylesheet" href="style.css?v=806d5b6d4976">
+  <script src="language.js?v=dced2fb67a14" defer></script>
 </head>
 <body id="top" class="policy-page">
   <a class="skip-link" href="#main">ਮੁੱਖ ਸਮੱਗਰੀ ’ਤੇ ਜਾਓ</a>
